@@ -1,0 +1,36 @@
+package com.kiettran.cuoikiweb.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+
+import java.math.BigDecimal;
+
+/** Dữ liệu thêm / sửa dịch vụ (R6). */
+public record ServiceRequest(
+
+        @NotBlank(message = "Vui lòng nhập mã dịch vụ")
+        @Size(max = 20, message = "Mã dịch vụ tối đa 20 ký tự")
+        String code,
+
+        @NotBlank(message = "Vui lòng nhập tên dịch vụ")
+        @Size(max = 100, message = "Tên dịch vụ tối đa 100 ký tự")
+        String name,
+
+        @NotBlank(message = "Vui lòng nhập đơn vị tính")
+        @Size(max = 20, message = "Đơn vị tính tối đa 20 ký tự")
+        String unit,
+
+        @NotNull(message = "Vui lòng nhập đơn giá")
+        @Positive(message = "Đơn giá phải lớn hơn 0")
+        BigDecimal unitPrice,
+
+        @NotNull(message = "Vui lòng nhập thời gian xử lý dự kiến")
+        @Positive(message = "Thời gian xử lý phải lớn hơn 0")
+        Integer processingHours,
+
+        // Không gửi thì mặc định là true (đang cung cấp)
+        Boolean active
+) {
+}

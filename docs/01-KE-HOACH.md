@@ -49,20 +49,22 @@
 
 ### Kế hoạch code BE (từng bước nhỏ, xong bước nào review + chạy thử bước đó)
 
+> Nhánh `be-full` đã code xong toàn bộ các bước dưới đây và đã chạy thử đủ các luồng (xem `api-test.http`).
+
 | Bước | Làm gì | File | Kiểm tra bằng cách | Học được gì |
 |---|---|---|---|---|
 | ✅ 0 | Cấu hình + 4 entity đầu | `application.properties`, `Role`, `User`, `LaundryService`, `PickupSlot` | – | `@Entity`, `@Column`, enum |
 | ✅ 1 | 4 entity còn lại | `OrderStatus`, `ServiceOrder`, `OrderItem`, `OrderHistory` | Chạy app → MySQL tự tạo **6 bảng** | `@ManyToOne`, `@OneToMany`, `cascade`, enum có hàm `next()` |
-| 2 | Repository | 4 interface `...Repository` | Biên dịch được | Đặt tên hàm để Spring tự sinh query, `@Query`, `@Modifying` (giữ chỗ khung) |
-| 3 | Xử lý lỗi chung | `ApiException`, `ApiError`, `GlobalExceptionHandler` | Biên dịch được | `@RestControllerAdvice`, cách trả lỗi có lý do |
-| 4 | Bảo mật JWT | `JwtService`, `JwtAuthFilter`, `SecurityConfig` | Gọi API không có token → **401 dạng JSON** | Tạo/đọc JWT, filter, phân quyền theo URL, CORS, BCrypt |
-| 5 | Đăng ký, đăng nhập, đăng xuất, hồ sơ | DTO auth/user, `AuthService`, `UserService`, 2 controller, `DataInitializer` (tài khoản mẫu), `api-test.http` | Đăng ký → đăng nhập lấy token → `/me` → đăng xuất → token cũ **401** | DTO + validation, luồng Controller → Service → Repository |
-| 6 | Dịch vụ (bảng giá) | DTO, `CatalogService`, `CatalogController` | Khách thêm dịch vụ → **403**; nhân viên thêm được | CRUD trọn vẹn, kiểm tra trùng mã |
-| 7 | Khung nhận đồ | DTO, `SlotService`, `SlotController` | Tạo khung với giờ sai → 400 kèm lý do | Kiểm tra ngày giờ, `reserve()` / `release()` |
-| 8 | Đơn – phía khách | DTO, `OrderService` (phần khách), `OrderController` | Tính tiền tạm, đặt đơn, đặt khung đầy → 409, hủy đơn → khung được trả chỗ | `@Transactional`, lưu đơn giá lúc đặt, kiểm tra chủ đơn |
-| 9 | Đơn – phía nhân viên | Thêm vào `OrderService`, `StaffOrderController` | Chuyển nhảy bước → 409; chuyển đúng từng bước → Hoàn thành | Luồng trạng thái, lưu lịch sử |
-| 10 | Thống kê | DTO, `StatsService`, `StatsController` | Hoàn thành vài đơn → xem doanh thu, top 5 | Java Stream: group, sum, sort |
-| 11 | Hoàn thiện | Dữ liệu mẫu đầy đủ, `README.md`, đọc lại toàn bộ, commit lên GitHub | Bạn clone về chạy được | – |
+| ✅ 2 | Repository | 4 interface `...Repository` | Biên dịch được | Đặt tên hàm để Spring tự sinh query, `@Query`, `@Modifying` (giữ chỗ khung) |
+| ✅ 3 | Xử lý lỗi chung | `ApiException`, `ApiError`, `GlobalExceptionHandler` | Biên dịch được | `@RestControllerAdvice`, cách trả lỗi có lý do |
+| ✅ 4 | Bảo mật JWT | `JwtService`, `JwtAuthFilter`, `SecurityConfig` | Gọi API không có token → **401 dạng JSON** | Tạo/đọc JWT, filter, phân quyền theo URL, CORS, BCrypt |
+| ✅ 5 | Đăng ký, đăng nhập, đăng xuất, hồ sơ | DTO auth/user, `AuthService`, `UserService`, 2 controller, `DataInitializer` (tài khoản mẫu), `api-test.http` | Đăng ký → đăng nhập lấy token → `/me` → đăng xuất → token cũ **401** | DTO + validation, luồng Controller → Service → Repository |
+| ✅ 6 | Dịch vụ (bảng giá) | DTO, `CatalogService`, `CatalogController` | Khách thêm dịch vụ → **403**; nhân viên thêm được | CRUD trọn vẹn, kiểm tra trùng mã |
+| ✅ 7 | Khung nhận đồ | DTO, `SlotService`, `SlotController` | Tạo khung với giờ sai → 400 kèm lý do | Kiểm tra ngày giờ, `reserve()` / `release()` |
+| ✅ 8 | Đơn – phía khách | DTO, `OrderService` (phần khách), `OrderController` | Tính tiền tạm, đặt đơn, đặt khung đầy → 409, hủy đơn → khung được trả chỗ | `@Transactional`, lưu đơn giá lúc đặt, kiểm tra chủ đơn |
+| ✅ 9 | Đơn – phía nhân viên | Thêm vào `OrderService`, `StaffOrderController` | Chuyển nhảy bước → 409; chuyển đúng từng bước → Hoàn thành | Luồng trạng thái, lưu lịch sử |
+| ✅ 10 | Thống kê | DTO, `StatsService`, `StatsController` | Hoàn thành vài đơn → xem doanh thu, top 5 | Vòng lặp cộng dồn, sắp xếp top 5 |
+| ✅ 11 | Hoàn thiện | Dữ liệu mẫu đầy đủ, `README.md`, đọc lại toàn bộ, commit lên GitHub | Bạn clone về chạy được | – |
 
 Bước 4, 5 và 8 là quan trọng nhất, cần đọc kỹ.
 
@@ -81,7 +83,7 @@ Bước 4, 5 và 8 là quan trọng nhất, cần đọc kỹ.
 6. **Một CRUD đơn giản**: dịch vụ (`CatalogService`).
 7. **Nghiệp vụ chính**: đặt đơn (`OrderService.createOrder`) – kiểm tra khung, lưu đơn giá lúc đặt, giữ chỗ khung trong `@Transactional`.
 8. **Luồng trạng thái**: `OrderStatus.next()` – chỉ được chuyển sang bước kế tiếp.
-9. **Thống kê**: `StatsService` – lấy đơn hoàn thành rồi tính bằng Java Stream.
+9. **Thống kê**: `StatsService` – lấy đơn hoàn thành rồi dùng vòng lặp cộng dồn theo tháng / dịch vụ.
 
 ## 5. Lộ trình học Front-end (React, từ con số 0)
 

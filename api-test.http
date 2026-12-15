@@ -1,0 +1,245 @@
+### =====================================================================
+### File test API – chạy trong IntelliJ (bấm nút ▶ bên trái mỗi request).
+### Chạy lần lượt TỪ TRÊN XUỐNG: các request đăng nhập tự lưu token vào biến
+### {{customerToken}}, {{staffToken}}; request đặt đơn tự lưu {{orderId}}.
+### Tài khoản mẫu: Nhân viên 0900000001 / 123456 · Khách 0911111111 / 123456
+### =====================================================================
+
+@host = http://localhost:8080/api
+
+### ---------- 1. CÔNG KHAI ----------
+
+### Bảng giá (chỉ dịch vụ đang cung cấp)
+GET {{host}}/services
+
+### Tìm dịch vụ theo tên
+GET {{host}}/services?keyword=giặt
+
+### Khung nhận đồ 7 ngày tới
+GET {{host}}/slots
+
+### Tính tiền tạm: 2.5kg giặt thường + 2 chăn → 62.500 + 160.000 = 222.500
+POST {{host}}/orders/estimate
+Content-Type: application/json
+
+{ "items": [ { "serviceId": 1, "quantity": 2.5 }, { "serviceId": 3, "quantity": 2 } ] }
+
+### ---------- 2. TÀI KHOẢN ----------
+
+### Đăng ký (chạy lần 2 sẽ báo 409 trùng SĐT)
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{ "phone": "0912345678", "password": "123456", "fullName": "Nguyễn Văn A", "address": "12 Lê Lợi, Q1" }
+
+### Đăng ký sai dữ liệu → 400 kèm "errors" từng trường
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{ "phone": "123", "password": "1", "fullName": "" }
+
+### Đăng nhập KHÁCH → lưu token
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "phone": "0911111111", "password": "123456" }
+
+> {% client.global.set("customerToken", response.body.token); %}
+
+### Đăng nhập NHÂN VIÊN → lưu token
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "phone": "0900000001", "password": "123456" }
+
+> {% client.global.set("staffToken", response.body.token); %}
+
+### Đăng nhập sai → 401
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "phone": "0911111111", "password": "sai-mat-khau" }
+
+### Hồ sơ của tôi
+GET {{host}}/users/me
+Authorization: Bearer {{customerToken}}
+
+### Không gửi token → 401
+GET {{host}}/users/me
+
+### Sửa hồ sơ
+PUT {{host}}/users/me
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{ "fullName": "Khách Hàng Mẫu", "address": "34 Hai Bà Trưng, Q3" }
+
+### ---------- 3. DỊCH VỤ (nhân viên) ----------
+
+### Khách thêm dịch vụ → 403
+POST {{host}}/services
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{ "code": "GS01", "name": "Giặt sấy nhanh", "unit": "kg", "unitPrice": 35000, "processingHours": 6 }
+
+### Nhân viên thêm dịch vụ → 201 (chạy lần 2 → 409 trùng mã)
+POST {{host}}/services
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{ "code": "GS01", "name": "Giặt sấy nhanh", "unit": "kg", "unitPrice": 35000, "processingHours": 6 }
+
+### Nhân viên xem cả dịch vụ đã ngừng
+GET {{host}}/services?includeInactive=true
+
+### Sửa dịch vụ id=1 (đổi giá không ảnh hưởng đơn cũ)
+PUT {{host}}/services/1
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{ "code": "GT01", "name": "Giặt thường", "unit": "kg", "unitPrice": 27000, "processingHours": 24, "active": true }
+
+### ---------- 4. KHUNG NHẬN ĐỒ (nhân viên) ----------
+
+### Giờ kết thúc trước giờ bắt đầu → 400  (sửa ngày cho phù hợp)
+POST {{host}}/slots
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{ "date": "2026-12-20", "startTime": "11:00", "endTime": "10:00", "maxOrders": 3 }
+
+### Tạo khung hợp lệ
+POST {{host}}/slots
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{ "date": "2026-12-20", "startTime": "10:00", "endTime": "11:00", "maxOrders": 3 }
+
+> {% client.global.set("slotId", response.body.id); %}
+
+### Sửa khung
+PUT {{host}}/slots/{{slotId}}
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{ "date": "2026-12-20", "startTime": "10:00", "endTime": "11:30", "maxOrders": 4 }
+
+### ---------- 5. ĐẶT ĐƠN (khách) ----------
+
+### Đặt lịch nhận đồ → 201, lưu orderId
+POST {{host}}/orders
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "slotId": {{slotId}},
+  "pickupAddress": "12 Lê Lợi, Q1",
+  "note": "Gọi trước 15 phút",
+  "items": [ { "serviceId": 1, "quantity": 2.5 }, { "serviceId": 3, "quantity": 2 } ]
+}
+
+> {% client.global.set("orderId", response.body.id); %}
+
+### Chọn trùng dịch vụ → 400
+POST {{host}}/orders
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{ "slotId": {{slotId}}, "pickupAddress": "abc", "items": [ { "serviceId": 1, "quantity": 1 }, { "serviceId": 1, "quantity": 2 } ] }
+
+### Đơn của tôi
+GET {{host}}/orders/my
+Authorization: Bearer {{customerToken}}
+
+### Chi tiết đơn
+GET {{host}}/orders/{{orderId}}
+Authorization: Bearer {{customerToken}}
+
+### ---------- 6. XỬ LÝ ĐƠN (nhân viên) ----------
+
+### Nhảy bước → 409
+PUT {{host}}/staff/orders/{{orderId}}/status
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{ "status": "COMPLETED" }
+
+### Bước 1: Đã nhận đồ
+PUT {{host}}/staff/orders/{{orderId}}/status
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{ "status": "RECEIVED", "note": "Đã nhận 2 túi đồ" }
+
+### Khách hủy đơn đã nhận đồ → 409
+POST {{host}}/orders/{{orderId}}/cancel
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{ "reason": "Đổi ý" }
+
+### Bước 2: Đang xử lý
+PUT {{host}}/staff/orders/{{orderId}}/status
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{ "status": "PROCESSING" }
+
+### Bước 3: Sẵn sàng trả
+PUT {{host}}/staff/orders/{{orderId}}/status
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{ "status": "READY" }
+
+### Bước 4: Hoàn thành
+PUT {{host}}/staff/orders/{{orderId}}/status
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{ "status": "COMPLETED", "note": "Đã giao trả cho khách" }
+
+### Lọc đơn (tham số nào cũng tùy chọn)
+GET {{host}}/staff/orders?status=COMPLETED
+Authorization: Bearer {{staffToken}}
+
+### Lọc theo ngày nhận + dịch vụ + mã
+GET {{host}}/staff/orders?date=2026-12-20&serviceId=1&code=DH
+Authorization: Bearer {{staffToken}}
+
+### Khách gọi API nhân viên → 403
+GET {{host}}/staff/orders
+Authorization: Bearer {{customerToken}}
+
+### Thống kê năm nay
+GET {{host}}/staff/stats
+Authorization: Bearer {{staffToken}}
+
+### ---------- 7. HỦY ĐƠN ----------
+
+### Đặt 1 đơn mới để thử hủy
+POST {{host}}/orders
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{ "slotId": {{slotId}}, "pickupAddress": "12 Lê Lợi", "items": [ { "serviceId": 4, "quantity": 3 } ] }
+
+> {% client.global.set("orderId2", response.body.id); %}
+
+### Hủy → 200, khung được trả lại 1 chỗ
+POST {{host}}/orders/{{orderId2}}/cancel
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{ "reason": "Bận đột xuất" }
+
+### ---------- 8. ĐĂNG XUẤT ----------
+
+### Đăng xuất
+POST {{host}}/auth/logout
+Authorization: Bearer {{customerToken}}
+
+### Dùng lại token cũ → 401
+GET {{host}}/users/me
+Authorization: Bearer {{customerToken}}
