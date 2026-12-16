@@ -47,6 +47,7 @@ Mở file `api-test.http` trong IntelliJ, chạy lần lượt **từ trên xu�
 | `docs/01-KE-HOACH.md` | Kế hoạch, lộ trình học BE + FE, bài luyện mở rộng |
 | `docs/02-THIET-KE.md` | Quy tắc nghiệp vụ R1–R23, cơ sở dữ liệu, luồng trạng thái, bảo mật |
 | `docs/03-API-SPEC.md` | Toàn bộ API cho FE + danh sách màn hình |
+| `docs/04-BAO-CAO.md` | Bố cục báo cáo cuối kỳ (khung chương, bảng, ERD, bài toán chính, test case) |
 
 ## Cấu trúc code
 
