@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1620" viewBox="0 0 1600 1620">
+<title>Hệ thống FreshFold – website giặt là và đặt lịch nhận trả đồ</title>
+<rect width="1600" height="1620" fill="white"/>
+<g id="system" aria-label="Hệ thống FreshFold – website giặt là và đặt lịch nhận trả đồ">
+<rect x="235" y="24" width="1130" height="1350" fill="white" stroke="#171c21" stroke-width="3"/>
+<text x="800" y="81.08" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-style="normal" font-size="35" fill="#171c21">Hệ thống FreshFold – website giặt là và đặt lịch nhận trả đồ</text>
+</g>
+<g id="associations" aria-label="Associations">
+<polyline points="167,404 183,404" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="183,404 325.2228579570773,181.79310344827587" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="183,404 313.462721361441,285.4896551724138" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="183,404 309.0,404.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="183,404 314.58753626209545,532.7" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="183,404 329.972507201892,654.9086206896552" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="167,963 183,963" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="183,963 313.462721361441,844.4896551724138" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="183,963 309.0,963.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="183,963 314.58753626209545,1091.7" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1433,643 1417,643" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1417,643 1276.1872829239867,234.7130434782609" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1417,643 1297.380685653703,438.8565217391304" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1417,643 1304.0,643.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1417,643 1297.380685653703,847.1434782608695" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1417,643 1276.1872829239867,1051.286956521739" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="783,1428 571.45,1308.4002278639073" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="817,1428 979.2,1327.1538275183736" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="generalizations" aria-label="Generalizations">
+<polyline points="118,902 118.0,561.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="118,533 130.0,561.0 106.0,561.0" fill="white" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="118,1092 118,1479 723.0,1479.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="751,1479 723.0,1491.0 723.0,1467.0" fill="white" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="1482,772 1482,1479 877.0,1479.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="849,1479 877.0,1467.0 877.0,1491.0" fill="white" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round"/>
+</g>
+<g id="includes" aria-label="Đặt lịch nhận đồ">
+<polyline points="490.0,792.0 490.0,781.25" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="490.0,771.25 490.0,760.5" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="490.0,750.5 490.0,739.75" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="490.0,729.75 490.0,719.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="498.0,737.0 490,719 482.0,737.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="562" y="763.28" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="24" fill="#171c21">«include»</text>
+<polyline points="671.0,835.0 682.2857142857143,835.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="692.2857142857143,835.0 703.5714285714286,835.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="713.5714285714286,835.0 724.8571428571429,835.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="734.8571428571429,835.0 746.1428571428571,835.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="756.1428571428571,835.0 767.4285714285714,835.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="777.4285714285714,835.0 788.7142857142857,835.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="798.7142857142857,835.0 810.0,835.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="810.0,835.0 810.0,825.1333333333333" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="810.0,815.1333333333333 810.0,805.2666666666667" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="810.0,795.2666666666667 810.0,785.4" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="810.0,775.4 810.0,765.5333333333333" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="810.0,755.5333333333333 810.0,745.6666666666666" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="810.0,735.6666666666666 810.0,725.8" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="810.0,715.8 810.0,705.9333333333334" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="810.0,695.9333333333334 810.0,686.0666666666666" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="810.0,676.0666666666666 810.0,666.2" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="810.0,656.2 810.0,646.3333333333333" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="810.0,636.3333333333333 810.0,626.4666666666667" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="810.0,616.4666666666667 810.0,606.6" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="810.0,596.6 810.0,586.7333333333333" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="810.0,576.7333333333333 810.0,566.8666666666667" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="810.0,556.8666666666667 810.0,547.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="810.0,547.0 798.8571428571429,547.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="788.8571428571429,547.0 777.7142857142857,547.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="767.7142857142857,547.0 756.5714285714286,547.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="746.5714285714286,547.0 735.4285714285714,547.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="725.4285714285714,547.0 714.2857142857143,547.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="704.2857142857143,547.0 693.1428571428571,547.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="683.1428571428571,547.0 672.0,547.0" fill="none" stroke="#323a41" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="690.0,539.0 672,547 690.0,555.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="740" y="819.28" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="24" fill="#171c21">«include»</text>
+</g>
+<g id="register" aria-label="Đăng ký tài khoản">
+<ellipse cx="490" cy="164" rx="181" ry="43" stroke="#323a41" stroke-width="2.4" fill="#f4f6f8"/>
+<text x="490" y="173.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">Đăng ký tài khoản</text>
+</g>
+<g id="login" aria-label="Đăng nhập">
+<ellipse cx="490" cy="276" rx="181" ry="43" stroke="#323a41" stroke-width="2.4" fill="#f4f6f8"/>
+<text x="490" y="285.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">Đăng nhập</text>
+</g>
+<g id="prices" aria-label="Xem bảng giá, tìm theo tên, lọc nhóm">
+<ellipse cx="490" cy="404" rx="181" ry="58" stroke="#323a41" stroke-width="2.4" fill="#f4f6f8"/>
+<text x="490" y="395.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">Xem bảng giá, tìm</text>
+<text x="490" y="431.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">theo tên, lọc nhóm</text>
+</g>
+<g id="availability" aria-label="Xem khung nhận đồ và số chỗ còn">
+<ellipse cx="490" cy="547" rx="181" ry="58" stroke="#323a41" stroke-width="2.4" fill="#f4f6f8"/>
+<text x="490" y="538.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">Xem khung nhận đồ</text>
+<text x="490" y="574.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">và số chỗ còn</text>
+</g>
+<g id="estimate" aria-label="Tính tiền tạm">
+<ellipse cx="490" cy="675" rx="181" ry="43" stroke="#323a41" stroke-width="2.4" fill="#f4f6f8"/>
+<text x="490" y="684.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">Tính tiền tạm</text>
+</g>
+<g id="booking" aria-label="Đặt lịch nhận đồ">
+<ellipse cx="490" cy="835" rx="181" ry="43" stroke="#323a41" stroke-width="2.4" fill="#f4f6f8"/>
+<text x="490" y="844.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">Đặt lịch nhận đồ</text>
+</g>
+<g id="history" aria-label="Xem đơn của tôi và lịch sử xử lý">
+<ellipse cx="490" cy="963" rx="181" ry="58" stroke="#323a41" stroke-width="2.4" fill="#f4f6f8"/>
+<text x="490" y="954.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">Xem đơn của tôi</text>
+<text x="490" y="990.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">và lịch sử xử lý</text>
+</g>
+<g id="cancel" aria-label="Hủy đơn khi còn Chờ nhận đồ">
+<ellipse cx="490" cy="1106" rx="181" ry="58" stroke="#323a41" stroke-width="2.4" fill="#f4f6f8"/>
+<text x="490" y="1097.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">Hủy đơn khi còn</text>
+<text x="490" y="1133.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">Chờ nhận đồ</text>
+</g>
+<g id="services" aria-label="Quản lý dịch vụ (thêm, sửa, ngừng / mở lại)">
+<ellipse cx="1080" cy="199" rx="224" ry="74" stroke="#323a41" stroke-width="2.4" fill="#f4f6f8"/>
+<text x="1080" y="190.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">Quản lý dịch vụ</text>
+<text x="1080" y="226.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">(thêm, sửa, ngừng / mở lại)</text>
+</g>
+<g id="slots" aria-label="Quản lý khung nhận đồ (tạo, sửa, đóng/mở, xóa)">
+<ellipse cx="1080" cy="421" rx="224" ry="74" stroke="#323a41" stroke-width="2.4" fill="#f4f6f8"/>
+<text x="1080" y="412.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">Quản lý khung nhận đồ</text>
+<text x="1080" y="448.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">(tạo, sửa, đóng/mở, xóa)</text>
+</g>
+<g id="filter" aria-label="Lọc đơn theo ngày, dịch vụ, trạng thái, mã">
+<ellipse cx="1080" cy="643" rx="224" ry="74" stroke="#323a41" stroke-width="2.4" fill="#f4f6f8"/>
+<text x="1080" y="634.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">Lọc đơn theo ngày,</text>
+<text x="1080" y="670.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">dịch vụ, trạng thái, mã</text>
+</g>
+<g id="advance" aria-label="Chuyển trạng thái đơn (đúng 1 bước)">
+<ellipse cx="1080" cy="865" rx="224" ry="74" stroke="#323a41" stroke-width="2.4" fill="#f4f6f8"/>
+<text x="1080" y="856.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">Chuyển trạng thái đơn</text>
+<text x="1080" y="892.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">(đúng 1 bước)</text>
+</g>
+<g id="statistics" aria-label="Xem tổng quan và thống kê theo năm">
+<ellipse cx="1080" cy="1087" rx="224" ry="74" stroke="#323a41" stroke-width="2.4" fill="#f4f6f8"/>
+<text x="1080" y="1078.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">Xem tổng quan và</text>
+<text x="1080" y="1114.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">thống kê theo năm</text>
+</g>
+<g id="logout" aria-label="Đăng xuất">
+<ellipse cx="490" cy="1270" rx="181" ry="43" stroke="#323a41" stroke-width="2.4" fill="#f4f6f8"/>
+<text x="490" y="1279.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">Đăng xuất</text>
+</g>
+<g id="profile" aria-label="Xem, sửa hồ sơ (họ tên, SĐT, địa chỉ)">
+<ellipse cx="1080" cy="1270" rx="224" ry="64" stroke="#323a41" stroke-width="2.4" fill="#f4f6f8"/>
+<text x="1080" y="1261.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">Xem, sửa hồ sơ</text>
+<text x="1080" y="1297.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="normal" font-style="normal" font-size="28" fill="#171c21">(họ tên, SĐT, địa chỉ)</text>
+</g>
+<g id="actor-404" aria-label="Khách vãng lai">
+<circle cx="118" cy="364" r="21" fill="white" stroke="#171c21" stroke-width="3.5"/>
+<polyline points="118,385 118,433" fill="none" stroke="#171c21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="69,404 167,404" fill="none" stroke="#171c21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="86,470 118,433 150,470" fill="none" stroke="#171c21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="118" y="512.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-style="normal" font-size="28" fill="#171c21">Khách vãng lai</text>
+</g>
+<g id="actor-963" aria-label="Khách hàng">
+<circle cx="118" cy="923" r="21" fill="white" stroke="#171c21" stroke-width="3.5"/>
+<polyline points="118,944 118,992" fill="none" stroke="#171c21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="69,963 167,963" fill="none" stroke="#171c21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="86,1029 118,992 150,1029" fill="none" stroke="#171c21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="118" y="1071.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-style="normal" font-size="28" fill="#171c21">Khách hàng</text>
+</g>
+<g id="actor-643" aria-label="Nhân viên">
+<circle cx="1482" cy="603" r="21" fill="white" stroke="#171c21" stroke-width="3.5"/>
+<polyline points="1482,624 1482,672" fill="none" stroke="#171c21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1433,643 1531,643" fill="none" stroke="#171c21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1450,709 1482,672 1514,709" fill="none" stroke="#171c21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1482" y="751.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-style="normal" font-size="28" fill="#171c21">Nhân viên</text>
+</g>
+<g id="actor-1479" aria-label="Người dùng đã đăng nhập">
+<circle cx="800" cy="1439" r="21" fill="white" stroke="#171c21" stroke-width="3.5"/>
+<polyline points="800,1460 800,1508" fill="none" stroke="#171c21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="751,1479 849,1479" fill="none" stroke="#171c21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="768,1545 800,1508 832,1545" fill="none" stroke="#171c21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="800" y="1587.66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-style="italic" font-size="28" fill="#171c21">Người dùng đã đăng nhập</text>
+</g>
+</svg>
