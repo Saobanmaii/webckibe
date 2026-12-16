@@ -107,7 +107,7 @@ Các yêu cầu kỹ thuật chung của đề phải **thể hiện rõ trong b
 | Khách hàng | Xem đơn của tôi (= lịch sử dùng dịch vụ), chi tiết + lịch sử xử lý | `GET /api/orders/my`, `GET /api/orders/{id}` |
 | Khách hàng | Hủy đơn khi còn "Chờ nhận đồ" | `POST /api/orders/{id}/cancel` |
 | Nhân viên | Thêm, sửa, ngừng / mở lại dịch vụ | `POST /api/services`, `PUT /api/services/{id}` |
-| Nhân viên | Tạo, sửa, đóng/mở, xóa khung nhận đồ | `POST/PUT/DELETE /api/slots/{id}` |
+| Nhân viên | Tạo, sửa, đóng/mở, xóa khung nhận đồ | `POST /api/slots`, `PUT/DELETE /api/slots/{id}` |
 | Nhân viên | Lọc đơn theo ngày, dịch vụ, trạng thái, mã | `GET /api/staff/orders?date=&serviceId=&status=&code=` |
 | Nhân viên | Chuyển trạng thái đơn sang bước kế tiếp | `PUT /api/staff/orders/{id}/status` |
 | Nhân viên | Thống kê theo năm | `GET /api/staff/stats?year=` |
