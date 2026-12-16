@@ -1,5 +1,8 @@
 package com.kiettran.cuoikiweb.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
 import com.kiettran.cuoikiweb.entity.Role;
 import com.kiettran.cuoikiweb.entity.User;
 
@@ -12,8 +15,15 @@ import java.time.LocalDateTime;
  * không được lộ ra ngoài. DTO chỉ chứa đúng những gì FE cần.
  * createdAt: ngày tạo tài khoản (FE hiện "Khách hàng từ 12/2026").
  */
-public record UserResponse(Long id, String phone, String fullName, String address, Role role,
-                           LocalDateTime createdAt) {
+@Getter
+@AllArgsConstructor
+public class UserResponse {
+    private Long id;
+    private String phone;
+    private String fullName;
+    private String address;
+    private Role role;
+    private LocalDateTime createdAt;
 
     // Chuyển entity → DTO
     public static UserResponse from(User user) {

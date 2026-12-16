@@ -40,7 +40,7 @@ public class OrderService {
     /** Tính tiền tạm theo đơn giá hiện hành (R13). Không lưu gì vào DB. */
     @Transactional(readOnly = true)
     public EstimateResponse estimate(EstimateRequest request) {
-        List<OrderItem> items = buildItems(request.items());
+        List<OrderItem> items = buildItems(request.getItems());
 
         List<OrderItemResponse> lines = new ArrayList<>();
         for (OrderItem item : items) {
@@ -61,7 +61,7 @@ public class OrderService {
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Không tìm thấy người dùng"));
 
         // R15: khung phải tồn tại và chưa bắt đầu
-        PickupSlot slot = slotService.getOrThrow(request.slotId());
+        PickupSlot slot = slotService.getOrThrow(request.getSlotId());
         if (!slot.isActive()) {
             throw new ApiException(HttpStatus.CONFLICT, "Khung giờ này đã đóng, vui lòng chọn khung khác");
         }
@@ -70,7 +70,7 @@ public class OrderService {
         }
 
         // R14 + R17: kiểm tra dịch vụ và chụp lại đơn giá lúc đặt
-        List<OrderItem> items = buildItems(request.items());
+        List<OrderItem> items = buildItems(request.getItems());
 
         // R15: giữ chỗ (khung đầy → ném lỗi 409, không tạo đơn)
         slotService.reserve(slot.getId());
@@ -78,8 +78,8 @@ public class OrderService {
         ServiceOrder order = new ServiceOrder();
         order.setCustomer(customer);
         order.setSlot(slot);
-        order.setPickupAddress(request.pickupAddress().trim());
-        order.setNote(request.note());
+        order.setPickupAddress(request.getPickupAddress().trim());
+        order.setNote(request.getNote());
         order.setStatus(OrderStatus.PENDING); // R16
         for (OrderItem item : items) {
             order.addItem(item);
@@ -169,9 +169,9 @@ public class OrderService {
             throw new ApiException(HttpStatus.CONFLICT,
                     "Đơn đang ở trạng thái \"" + current.getLabel() + "\", không thể chuyển tiếp");
         }
-        if (request.status() != next) {
+        if (request.getStatus() != next) {
             throw new ApiException(HttpStatus.CONFLICT,
-                    "Không thể chuyển từ \"" + current.getLabel() + "\" sang \"" + request.status().getLabel()
+                    "Không thể chuyển từ \"" + current.getLabel() + "\" sang \"" + request.getStatus().getLabel()
                             + "\". Bước tiếp theo hợp lệ: \"" + next.getLabel() + "\"");
         }
 
@@ -180,7 +180,7 @@ public class OrderService {
             order.setCompletedAt(LocalDateTime.now());
         }
 
-        String note = request.note();
+        String note = request.getNote();
         if (note != null && note.isBlank()) {
             note = null;
         }
@@ -209,11 +209,11 @@ public class OrderService {
 
         for (OrderItemRequest r : requests) {
             // Set.add trả về false nếu id đã có trong set → bị chọn trùng
-            if (!chosenServiceIds.add(r.serviceId())) {
+            if (!chosenServiceIds.add(r.getServiceId())) {
                 throw new ApiException(HttpStatus.BAD_REQUEST, "Mỗi dịch vụ chỉ được chọn một lần trong đơn");
             }
 
-            LaundryService service = catalogService.getOrThrow(r.serviceId());
+            LaundryService service = catalogService.getOrThrow(r.getServiceId());
             if (!service.isActive()) {
                 throw new ApiException(HttpStatus.CONFLICT,
                         "Dịch vụ \"" + service.getName() + "\" hiện đã ngừng cung cấp");
@@ -224,9 +224,9 @@ public class OrderService {
             item.setServiceName(service.getName());
             item.setUnit(service.getUnit());
             item.setUnitPrice(service.getUnitPrice());
-            item.setQuantity(r.quantity());
+            item.setQuantity(r.getQuantity());
             // Thành tiền = đơn giá × số lượng, làm tròn về số nguyên (VNĐ)
-            item.setLineTotal(service.getUnitPrice().multiply(r.quantity()).setScale(0, RoundingMode.HALF_UP));
+            item.setLineTotal(service.getUnitPrice().multiply(r.getQuantity()).setScale(0, RoundingMode.HALF_UP));
             items.add(item);
         }
         return items;

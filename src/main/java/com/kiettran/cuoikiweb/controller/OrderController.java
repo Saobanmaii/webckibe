@@ -55,7 +55,7 @@ public class OrderController {
     public OrderResponse cancel(@PathVariable Long id,
                                 @AuthenticationPrincipal User currentUser,
                                 @Valid @RequestBody(required = false) CancelOrderRequest request) {
-        String reason = (request == null) ? null : request.reason();
+        String reason = (request == null) ? null : request.getReason();
         return orderService.cancelOrder(id, currentUser.getId(), reason);
     }
 }

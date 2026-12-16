@@ -54,7 +54,7 @@ public class CatalogService {
 
     @Transactional
     public ServiceResponse create(ServiceRequest request) {
-        String code = request.code().trim();
+        String code = request.getCode().trim();
         if (serviceRepository.existsByCode(code)) {
             throw new ApiException(HttpStatus.CONFLICT, "Mã dịch vụ đã tồn tại");
         }
@@ -70,7 +70,7 @@ public class CatalogService {
     public ServiceResponse update(Long id, ServiceRequest request) {
         LaundryService service = getOrThrow(id);
 
-        String code = request.code().trim();
+        String code = request.getCode().trim();
         if (serviceRepository.existsByCodeAndIdNot(code, id)) {
             throw new ApiException(HttpStatus.CONFLICT, "Mã dịch vụ đã tồn tại");
         }
@@ -87,15 +87,15 @@ public class CatalogService {
     }
 
     private void copyFromRequest(LaundryService service, ServiceRequest request) {
-        service.setCode(request.code().trim());
-        service.setName(request.name().trim());
+        service.setCode(request.getCode().trim());
+        service.setName(request.getName().trim());
         // Nhóm để trống → lưu null
-        String category = request.category();
+        String category = request.getCategory();
         service.setCategory(category == null || category.isBlank() ? null : category.trim());
-        service.setUnit(request.unit().trim());
-        service.setUnitPrice(request.unitPrice());
-        service.setProcessingHours(request.processingHours());
+        service.setUnit(request.getUnit().trim());
+        service.setUnitPrice(request.getUnitPrice());
+        service.setProcessingHours(request.getProcessingHours());
         // Không gửi active thì coi như đang cung cấp
-        service.setActive(request.active() == null || request.active());
+        service.setActive(request.getActive() == null || request.getActive());
     }
 }

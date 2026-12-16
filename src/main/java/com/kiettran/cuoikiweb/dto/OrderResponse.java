@@ -1,5 +1,8 @@
 package com.kiettran.cuoikiweb.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
 import com.kiettran.cuoikiweb.entity.OrderHistory;
 import com.kiettran.cuoikiweb.entity.OrderItem;
 import com.kiettran.cuoikiweb.entity.OrderStatus;
@@ -16,33 +19,51 @@ import java.util.List;
  * Thông tin đầy đủ của 1 đơn trả về FE (xem mẫu JSON trong docs/03-API-SPEC.md mục 4).
  * Dùng chung cho cả danh sách và chi tiết cho đơn giản.
  */
-public record OrderResponse(
-        Long id,
-        String code,
-        OrderStatus status,
-        String statusLabel,
-        OrderStatus nextStatus,       // bước kế tiếp nhân viên được chuyển tới, null nếu đơn đã kết thúc
-        String nextStatusLabel,
-        CustomerInfo customer,
-        SlotInfo slot,
-        String pickupAddress,
-        String note,
-        BigDecimal totalAmount,
-        LocalDateTime createdAt,
-        LocalDateTime completedAt,
-        List<OrderItemResponse> items,
-        List<HistoryInfo> histories
-) {
+@Getter
+@AllArgsConstructor
+public class OrderResponse {
+    private Long id;
+    private String code;
+    private OrderStatus status;
+    private String statusLabel;
+    private OrderStatus nextStatus;    // bước kế tiếp nhân viên được chuyển tới, null nếu đơn đã kết thúc
+    private String nextStatusLabel;
+    private CustomerInfo customer;
+    private SlotInfo slot;
+    private String pickupAddress;
+    private String note;
+    private BigDecimal totalAmount;
+    private LocalDateTime createdAt;
+    private LocalDateTime completedAt;
+    private List<OrderItemResponse> items;
+    private List<HistoryInfo> histories;
 
     // Các record nhỏ lồng bên trong: chỉ lấy vài thông tin cần thiết của khách, khung, lịch sử
-    public record CustomerInfo(Long id, String fullName, String phone) {
+    @Getter
+    @AllArgsConstructor
+    public static class CustomerInfo {
+        private Long id;
+        private String fullName;
+        private String phone;
     }
 
-    public record SlotInfo(Long id, LocalDate date, LocalTime startTime, LocalTime endTime) {
+    @Getter
+    @AllArgsConstructor
+    public static class SlotInfo {
+        private Long id;
+        private LocalDate date;
+        private LocalTime startTime;
+        private LocalTime endTime;
     }
 
-    public record HistoryInfo(OrderStatus status, String statusLabel, String note,
-                              String changedBy, LocalDateTime changedAt) {
+    @Getter
+    @AllArgsConstructor
+    public static class HistoryInfo {
+        private OrderStatus status;
+        private String statusLabel;
+        private String note;
+        private String changedBy;
+        private LocalDateTime changedAt;
     }
 
     /** Chuyển entity ServiceOrder → OrderResponse. Phải gọi bên trong Service (@Transactional). */

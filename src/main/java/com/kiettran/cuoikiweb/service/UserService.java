@@ -29,14 +29,14 @@ public class UserService {
     public UserResponse updateProfile(Long userId, UpdateProfileRequest request) {
         User user = findUser(userId);
 
-        String phone = request.phone().trim();
+        String phone = request.getPhone().trim();
         if (userRepository.existsByPhoneAndIdNot(phone, userId)) {
             throw new ApiException(HttpStatus.CONFLICT, "Số điện thoại đã được tài khoản khác sử dụng");
         }
 
         user.setPhone(phone);
-        user.setFullName(request.fullName().trim());
-        user.setAddress(request.address());
+        user.setFullName(request.getFullName().trim());
+        user.setAddress(request.getAddress());
         userRepository.save(user);
         return UserResponse.from(user);
     }

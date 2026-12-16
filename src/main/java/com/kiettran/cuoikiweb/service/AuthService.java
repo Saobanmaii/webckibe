@@ -33,15 +33,15 @@ public class AuthService {
     @Transactional
     public UserResponse register(RegisterRequest request) {
         // R1: không trùng số điện thoại
-        if (userRepository.existsByPhone(request.phone())) {
+        if (userRepository.existsByPhone(request.getPhone())) {
             throw new ApiException(HttpStatus.CONFLICT, "Số điện thoại đã được đăng ký");
         }
 
         User user = new User();
-        user.setPhone(request.phone());
-        user.setPassword(passwordEncoder.encode(request.password())); // R3: băm mật khẩu
-        user.setFullName(request.fullName().trim());
-        user.setAddress(request.address());
+        user.setPhone(request.getPhone());
+        user.setPassword(passwordEncoder.encode(request.getPassword())); // R3: băm mật khẩu
+        user.setFullName(request.getFullName().trim());
+        user.setAddress(request.getAddress());
         user.setRole(Role.CUSTOMER); // R2: tự đăng ký luôn là khách hàng
 
         userRepository.save(user);
@@ -51,11 +51,11 @@ public class AuthService {
     /** Đăng nhập: đúng SĐT + mật khẩu → cấp token. */
     @Transactional(readOnly = true)
     public LoginResponse login(LoginRequest request) {
-        User user = userRepository.findByPhone(request.phone()).orElse(null);
+        User user = userRepository.findByPhone(request.getPhone()).orElse(null);
 
         // matches(): băm mật khẩu vừa nhập rồi so với chuỗi đã băm trong DB.
         // Không báo riêng "sai SĐT" hay "sai mật khẩu" để kẻ xấu không dò được SĐT nào đã đăng ký.
-        if (user == null || !passwordEncoder.matches(request.password(), user.getPassword())) {
+        if (user == null || !passwordEncoder.matches(request.getPassword(), user.getPassword())) {
             throw new ApiException(HttpStatus.UNAUTHORIZED, "Số điện thoại hoặc mật khẩu không đúng");
         }
 
