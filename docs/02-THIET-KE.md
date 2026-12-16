@@ -18,14 +18,14 @@ Mỗi quy tắc có mã `R..`. Báo cáo kiểm thử và comment trong code dù
 - **R2** Tài khoản tự đăng ký luôn là `CUSTOMER` (server tự gán, không nhận `role` từ client).
 - **R3** Mật khẩu lưu dạng băm BCrypt.
 - **R4** Sau khi đăng xuất, token cũ bị từ chối (401) → phải đăng nhập lại.
-- **R5** Khách sửa được họ tên, địa chỉ nhận trả đồ. Không sửa SĐT (vì là tên đăng nhập).
+- **R5** Khách sửa được họ tên, **số điện thoại**, địa chỉ nhận trả đồ. SĐT mới không được trùng tài khoản khác (409); đổi xong thì lần sau đăng nhập bằng số mới (token đang dùng vẫn hợp lệ vì token lưu id).
 
 ### 2.2 Quản lý dịch vụ (STAFF)
-- **R6** Dịch vụ gồm: mã (duy nhất), tên, đơn vị tính (kg / cái / bộ…), đơn giá > 0, thời gian xử lý dự kiến (giờ) > 0.
+- **R6** Dịch vụ gồm: mã (duy nhất), tên, **nhóm** (không bắt buộc, VD "Giặt sấy"), đơn vị tính (kg / cái / bộ…), đơn giá > 0, thời gian xử lý dự kiến (giờ) > 0.
 - **R7** Không xóa dịch vụ, chỉ **ngừng cung cấp** (`active = false`) để đơn cũ vẫn hiển thị đúng. Dịch vụ đã ngừng thì không đặt mới được.
 
 ### 2.3 Khung nhận đồ (STAFF)
-- **R8** Khung gồm ngày, giờ bắt đầu, giờ kết thúc, số đơn tối đa. Giờ kết thúc > giờ bắt đầu; số đơn tối đa ≥ 1; không tạo khung cho ngày đã qua.
+- **R8** Khung gồm ngày, giờ bắt đầu, giờ kết thúc, số đơn tối đa. Giờ kết thúc > giờ bắt đầu; số đơn tối đa ≥ 1; không tạo khung cho ngày đã qua; **không trùng giờ** với khung khác cùng ngày (nối tiếp 08–10 và 10–12 thì được). Nhân viên có thể **đóng / mở** khung (`active`).
 - **R9** Số lượt còn nhận = số đơn tối đa − số đơn đang giữ chỗ.
 - **R10** Khi sửa, số đơn tối đa không được nhỏ hơn số đơn đang giữ chỗ.
 - **R11** Chỉ xóa được khung chưa có đơn nào.
@@ -36,7 +36,7 @@ Mỗi quy tắc có mã `R..`. Báo cáo kiểm thử và comment trong code dù
 
 ### 2.5 Đặt lịch nhận đồ (CUSTOMER)
 - **R14** Đơn phải có ≥ 1 dịch vụ, không lặp dịch vụ, và các dịch vụ phải đang cung cấp.
-- **R15** Khung phải tồn tại, **chưa qua giờ bắt đầu** và **còn chỗ**. Việc kiểm tra và giữ chỗ dùng 1 câu `UPDATE` có điều kiện, nên khi 2 người cùng đặt chỗ cuối thì chỉ 1 người thành công.
+- **R15** Khung phải tồn tại, **đang mở**, **chưa qua giờ bắt đầu** và **còn chỗ**. Việc kiểm tra và giữ chỗ dùng 1 câu `UPDATE` có điều kiện, nên khi 2 người cùng đặt chỗ cuối thì chỉ 1 người thành công.
 - **R16** Cấp mã đơn dạng `DH000001`; trạng thái ban đầu là "Chờ nhận đồ".
 - **R17** **Lưu tên, đơn vị, đơn giá tại thời điểm đặt** vào từng dòng của đơn, nên sau này đổi giá thì đơn cũ không bị ảnh hưởng.
 

@@ -1,0 +1,53 @@
+/* Design System — generated from tokens.json */
+:root, [data-theme="light"] {
+  --Cream: #fffbea;
+  --Navy: #1b2a6b;
+  --Sun: #ffe14d;
+  --Pink: #ff6fae;
+  --White: #ffffff;
+  --Navy-900: #121a4a;
+  --Navy-200: #c9cdea;
+  --Sun-100: #fff3b8;
+  --Pink-100: #ffe3ef;
+  --Ink-muted: #4b5384;
+  --Line: #e4e6f0;
+  --Disabled-ink: #7d83a8;
+  --Success: #1e6b47;
+  --Success-100: #dcf2e4;
+  --Danger: #b42318;
+  --Danger-100: #fde4e1;
+  --shadow-pop-navy: 8px 8px 0 0 #1b2a6b;
+  --shadow-pop-pink: 8px 8px 0 0 #ff6fae;
+  --shadow-pop-sun: 8px 8px 0 0 #ffe14d;
+  --shadow-btn-pink: 4px 4px 0 0 #ff6fae;
+  --shadow-btn-navy: 4px 4px 0 0 #1b2a6b;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-11: 72px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+  --stroke-1: 1px;
+  --stroke-2: 2px;
+  --font-display: "Paytone One", "Varela Round", system-ui, sans-serif;
+  --font-body: "Varela Round", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.display-xl { font-family: var(--font-display); font-size: 72px; line-height: 1.05; font-weight: 400; letter-spacing: -0.01em; }
+.display-l { font-family: var(--font-display); font-size: 48px; line-height: 1.08; font-weight: 400; }
+.display-m { font-family: var(--font-display); font-size: 32px; line-height: 1.15; font-weight: 400; }
+.title { font-family: var(--font-display); font-size: 22px; line-height: 1.2; font-weight: 400; }
+.number-l { font-family: var(--font-display); font-size: 40px; line-height: 1.0; font-weight: 400; }
+.number-m { font-family: var(--font-display); font-size: 24px; line-height: 1.1; font-weight: 400; }
+.body-l { font-family: var(--font-body); font-size: 18px; line-height: 28px; font-weight: 400; }
+.body { font-family: var(--font-body); font-size: 16px; line-height: 24px; font-weight: 400; }
+.body-s { font-family: var(--font-body); font-size: 14px; line-height: 20px; font-weight: 400; }
+.caption { font-family: var(--font-body); font-size: 12px; line-height: 16px; font-weight: 400; }
+.eyebrow { font-family: var(--font-body); font-size: 11px; line-height: 14px; font-weight: 400; letter-spacing: 0.12em; }

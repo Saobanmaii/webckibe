@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>FreshFold — Dịch vụ và giá</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/freshfold/tokens.css">
+<link rel="stylesheet" href="ds/freshfold/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Paytone+One&amp;family=Varela+Round&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+h1,h2,h3{font-weight:400;margin:0}
+.sw{position:relative;width:46px;height:26px;border-radius:999px;border:2px solid #1b2a6b;background:#e4e6f0;cursor:pointer;padding:0;flex:none}
+.sw[aria-checked="true"]{background:#1b2a6b}
+.sw span{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#ffffff;border:2px solid #1b2a6b;box-sizing:border-box}
+.sw[aria-checked="true"] span{left:22px;background:#ffe14d}
+</style>
+</helmet>
+<div class="ff" style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #ffffff">
+ <aside style="flex: 1 1 270px; max-width: 100%; background: #1b2a6b">
+  <dc-import name="StaffNav" active="services" hint-size="100%,620px"></dc-import>
+ </aside>
+
+ <main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; background: #fffbea">
+  <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+   <div><div class="ff-card__eyebrow">Quản lý</div><h1 class="display-m" style="font-size: 36px; margin-top: 4px">Dịch vụ &amp; giá</h1></div>
+   <div class="ff-alert ff-alert--info" style="max-width: 460px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5h.01"></path></svg><span>Đổi giá chỉ áp dụng cho đơn mới. Đơn đã đặt giữ nguyên giá lúc khách đặt.</span></div>
+  </header>
+
+  <div class="ff-toolbar" style="align-items: center">
+   <label style="flex: 1 1 220px; min-width: 0"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Tìm dịch vụ</span><input class="ff-input" type="search" placeholder="Tìm theo mã hoặc tên" value="{{query}}" onChange="{{onQuery}}" style="height: 44px; border-radius: 999px"></label>
+   <sc-for list="{{groups}}" as="g" hint-placeholder-count="5"><button class="ff-chip" aria-pressed="{{g.pressed}}" onClick="{{g.pick}}" style="height: 40px">{{g.label}}</button></sc-for>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+   <section style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+    <div class="ff-tablewrap" style="overflow-x: auto">
+     <table class="ff-table" style="min-width: 680px">
+      <thead><tr><th>Mã</th><th>Dịch vụ</th><th>Đơn vị</th><th class="num">Giá</th><th>Thời gian</th><th>Đang bán</th><th style="text-align: right">Thao tác</th></tr></thead>
+      <tbody>
+       <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+        <tr style="opacity: {{r.opacity}}">
+         <td><code>{{r.code}}</code></td>
+         <td>{{r.name}}<small>{{r.group}}</small></td>
+         <td>{{r.unit}}</td>
+         <td class="num">{{r.priceText}}</td>
+         <td>{{r.hours}} giờ</td>
+         <td><button class="sw" role="switch" aria-checked="{{r.active}}" aria-label="{{r.switchLabel}}" onClick="{{r.toggle}}"><span></span></button></td>
+         <td style="text-align: right"><button class="ff-btn ff-btn--secondary ff-btn--sm" onClick="{{r.edit}}">Sửa</button></td>
+        </tr>
+       </sc-for>
+      </tbody>
+     </table>
+    </div>
+    <p class="caption" style="margin: 0; color: #4b5384">{{countText}}</p>
+   </section>
+
+   <aside class="ff-card ff-card--flat" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><h2 class="title">{{formTitle}}</h2><sc-if value="{{editing}}" hint-placeholder-val="{{false}}"><button class="body-s" onClick="{{cancelEdit}}" style="background: none; border: 0; color: #1b2a6b; text-decoration: underline; cursor: pointer; font: inherit">Thêm mới</button></sc-if></div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+     <label class="{{codeClass}}"><span class="ff-label">Mã dịch vụ</span><input class="ff-input" value="{{f.code}}" onChange="{{onCode}}" placeholder="VD: WF04" disabled="{{editing}}"></label>
+     <label class="ff-field"><span class="ff-label">Nhóm</span><select class="ff-select" onChange="{{onGroup}}"><sc-for list="{{groupOpts}}" as="o" hint-placeholder-count="4"><option selected="{{o.sel}}">{{o.label}}</option></sc-for></select></label>
+    </div>
+    <label class="{{nameClass}}"><span class="ff-label">Tên dịch vụ</span><input class="ff-input" value="{{f.name}}" onChange="{{onName}}" placeholder="VD: Giặt rèm cửa"></label>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+     <label class="ff-field"><span class="ff-label">Đơn vị</span><select class="ff-select" onChange="{{onUnit}}"><sc-for list="{{unitOpts}}" as="o" hint-placeholder-count="4"><option selected="{{o.sel}}">{{o.label}}</option></sc-for></select></label>
+     <label class="{{priceClass}}"><span class="ff-label">Giá (₫)</span><input class="ff-input" type="number" min="0" step="1000" value="{{f.price}}" onChange="{{onPrice}}"></label>
+     <label class="ff-field"><span class="ff-label">Thời gian (giờ)</span><input class="ff-input" type="number" min="1" value="{{f.hours}}" onChange="{{onHours}}"></label>
+    </div>
+    <sc-if value="{{hasError}}" hint-placeholder-val="{{false}}"><div class="ff-alert ff-alert--error"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5h.01"></path></svg><span>{{error}}</span></div></sc-if>
+    <sc-if value="{{hasMsg}}" hint-placeholder-val="{{false}}"><div class="ff-alert ff-alert--success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>{{msg}}</span></div></sc-if>
+    <button class="ff-btn ff-btn--primary" onClick="{{save}}" style="width: 100%">{{saveLabel}}</button>
+   </aside>
+  </div>
+ </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const blank = { code: '', name: '', group: 'Giặt sấy gấp', unit: 'kg', price: 0, hours: 24 };
+    this.blank = blank;
+    this.state = {
+      query: '', group: 'Tất cả', editing: null, error: '', msg: '', f: Object.assign({}, blank),
+      list: [
+        ['WF01', 'Giặt sấy gấp', 'Giặt sấy gấp', 'kg', 18000, 24], ['WF02', 'Giặt sấy gấp, hỏa tốc', 'Giặt sấy gấp', 'kg', 28000, 8],
+        ['WF03', 'Phơi treo đồ mỏng', 'Giặt sấy gấp', 'túi', 15000, 24], ['WF05', 'Tẩy vết bẩn', 'Giặt sấy gấp', 'túi', 10000, 24],
+        ['DC01', 'Áo sơ mi', 'Giặt khô', 'cái', 35000, 48], ['DC02', 'Đầm', 'Giặt khô', 'cái', 90000, 72], ['DC03', 'Bộ vest 2 món', 'Giặt khô', 'bộ', 150000, 72],
+        ['BL01', 'Chăn đơn', 'Chăn ga gối', 'cái', 60000, 48], ['BL02', 'Chăn đôi', 'Chăn ga gối', 'cái', 80000, 48], ['BL03', 'Gối', 'Chăn ga gối', 'cái', 25000, 48],
+        ['IR01', 'Ủi đồ', 'Ủi đồ', 'cái', 8000, 24], ['IR02', 'Áo sơ mi, ủi và treo móc', 'Ủi đồ', 'cái', 15000, 24]
+      ].map(([code, name, group, unit, price, hours]) => ({ code, name, group, unit, price, hours, active: code !== 'WF02' }))
+    };
+  }
+  renderVals() {
+    const fmt = (n) => Number(n).toLocaleString('vi-VN') + '₫';
+    const st = this.state;
+    const groupsAll = ['Giặt sấy gấp', 'Giặt khô', 'Chăn ga gối', 'Ủi đồ'];
+    const q = st.query.trim().toLowerCase();
+    const shown = st.list.filter((s) => (st.group === 'Tất cả' || s.group === st.group) && (!q || (s.code + ' ' + s.name).toLowerCase().includes(q)));
+    const setF = (k, v) => this.setState((x) => ({ f: Object.assign({}, x.f, { [k]: v }), error: '', msg: '' }));
+    const f = st.f;
+    const err = st.error;
+    return {
+      query: st.query,
+      onQuery: (e) => this.setState({ query: e.target.value }),
+      groups: ['Tất cả'].concat(groupsAll).map((g) => ({ label: g, pressed: st.group === g ? 'true' : 'false', pick: () => this.setState({ group: g }) })),
+      rows: shown.map((s) => ({
+        code: s.code, name: s.name, group: s.group, unit: s.unit, hours: s.hours,
+        priceText: fmt(s.price) + ' / ' + s.unit,
+        active: s.active ? 'true' : 'false', opacity: s.active ? '1' : '.85',
+        switchLabel: (s.active ? 'Ngừng bán ' : 'Bán lại ') + s.name,
+        toggle: () => this.setState((x) => ({ list: x.list.map((y) => y.code === s.code ? Object.assign({}, y, { active: !y.active }) : y) })),
+        edit: () => this.setState({ editing: s.code, f: Object.assign({}, s), error: '', msg: '' })
+      })),
+      countText: shown.length + ' / ' + st.list.length + ' dịch vụ · ' + st.list.filter((s) => s.active).length + ' đang bán',
+      editing: !!st.editing,
+      formTitle: st.editing ? 'Sửa ' + st.editing : 'Thêm dịch vụ',
+      saveLabel: st.editing ? 'Lưu thay đổi' : 'Thêm dịch vụ',
+      cancelEdit: () => this.setState({ editing: null, f: Object.assign({}, this.blank), error: '', msg: '' }),
+      f,
+      groupOpts: groupsAll.map((g) => ({ label: g, sel: f.group === g })),
+      unitOpts: ['kg', 'cái', 'bộ', 'túi'].map((u) => ({ label: u, sel: f.unit === u })),
+      codeClass: err.includes('Mã') ? 'ff-field ff-field--error' : 'ff-field',
+      nameClass: err.includes('Tên') ? 'ff-field ff-field--error' : 'ff-field',
+      priceClass: err.includes('Giá') ? 'ff-field ff-field--error' : 'ff-field',
+      onCode: (e) => setF('code', e.target.value.toUpperCase()),
+      onName: (e) => setF('name', e.target.value),
+      onGroup: (e) => setF('group', e.target.value),
+      onUnit: (e) => setF('unit', e.target.value),
+      onPrice: (e) => setF('price', Number(e.target.value)),
+      onHours: (e) => setF('hours', Number(e.target.value)),
+      error: err, hasError: !!err, msg: st.msg, hasMsg: !!st.msg,
+      save: () => {
+        const code = (f.code || '').trim();
+        if (!st.editing && !/^[A-Z]{2}\d{2}$/.test(code)) return this.setState({ error: 'Mã cần 2 chữ cái và 2 số, ví dụ WF04.', msg: '' });
+        if (!st.editing && st.list.some((s) => s.code === code)) return this.setState({ error: 'Mã ' + code + ' đã có. Chọn mã khác.', msg: '' });
+        if (!(f.name || '').trim()) return this.setState({ error: 'Tên dịch vụ không được để trống.', msg: '' });
+        if (!(f.price > 0)) return this.setState({ error: 'Giá phải lớn hơn 0.', msg: '' });
+        if (st.editing) {
+          this.setState((x) => ({ list: x.list.map((y) => y.code === x.editing ? Object.assign({}, y, x.f, { code: y.code }) : y), msg: 'Đã lưu ' + x.editing + '. Giá mới áp dụng cho đơn đặt từ bây giờ.', error: '', editing: null, f: Object.assign({}, this.blank) }));
+        } else {
+          this.setState((x) => ({ list: x.list.concat([Object.assign({}, x.f, { code, active: true })]), msg: 'Đã thêm ' + code + ' · ' + x.f.name + '.', error: '', f: Object.assign({}, this.blank) }));
+        }
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

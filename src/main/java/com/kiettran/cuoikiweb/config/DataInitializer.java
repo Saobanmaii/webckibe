@@ -47,10 +47,10 @@ public class DataInitializer implements CommandLineRunner {
 
         // 2. Bảng giá mẫu
         if (serviceRepository.count() == 0) {
-            createService("GT01", "Giặt thường", "kg", 25000, 24);
-            createService("GK01", "Giặt khô", "cái", 50000, 48);
-            createService("GC01", "Giặt chăn", "cái", 80000, 48);
-            createService("LA01", "Là quần áo", "cái", 15000, 12);
+            createService("GT01", "Giặt thường", "Giặt sấy", "kg", 25000, 24);
+            createService("GK01", "Giặt khô", "Giặt khô & là", "cái", 50000, 48);
+            createService("GC01", "Giặt chăn", "Chăn ga gối", "cái", 80000, 48);
+            createService("LA01", "Là quần áo", "Giặt khô & là", "cái", 15000, 12);
         }
 
         // 3. Khung nhận đồ cho 7 ngày tới (nếu từ hôm nay trở đi chưa có khung nào)
@@ -75,10 +75,11 @@ public class DataInitializer implements CommandLineRunner {
         userRepository.save(user);
     }
 
-    private void createService(String code, String name, String unit, long price, int hours) {
+    private void createService(String code, String name, String category, String unit, long price, int hours) {
         LaundryService service = new LaundryService();
         service.setCode(code);
         service.setName(name);
+        service.setCategory(category);
         service.setUnit(unit);
         service.setUnitPrice(BigDecimal.valueOf(price));
         service.setProcessingHours(hours);

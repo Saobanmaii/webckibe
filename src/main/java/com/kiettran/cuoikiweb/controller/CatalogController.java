@@ -23,12 +23,13 @@ public class CatalogController {
         this.catalogService = catalogService;
     }
 
-    // GET /api/services?keyword=giặt&includeInactive=false
+    // GET /api/services?keyword=giặt&includeInactive=false&category=Giặt sấy
     // @RequestParam(required = false): tham số không bắt buộc
     @GetMapping
     public List<ServiceResponse> search(@RequestParam(required = false) String keyword,
-                                        @RequestParam(defaultValue = "false") boolean includeInactive) {
-        return catalogService.search(keyword, includeInactive);
+                                        @RequestParam(defaultValue = "false") boolean includeInactive,
+                                        @RequestParam(required = false) String category) {
+        return catalogService.search(keyword, includeInactive, category);
     }
 
     // POST /api/services

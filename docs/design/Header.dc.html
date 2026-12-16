@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>FreshFold — Thanh điều hướng</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/freshfold/tokens.css">
+<link rel="stylesheet" href="ds/freshfold/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Paytone+One&amp;family=Varela+Round&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav class="ff" aria-label="Điều hướng chính" style="background: #ffffff; border-bottom: 2px solid #1b2a6b; font-family: var(--font-body); color: #1b2a6b">
+ <div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+  <div style="display: flex; align-items: center; gap: 10px">
+   <a class="ff-nav__brand" href="Main.dc.html"><svg width="32" height="32" viewBox="0 0 28 28" aria-hidden="true"><circle cx="11" cy="16" r="9" fill="#ffe14d" stroke="#1b2a6b" stroke-width="2"></circle><circle cx="21" cy="8" r="5" fill="#ff6fae" stroke="#1b2a6b" stroke-width="2"></circle></svg>FreshFold</a>
+   <span class="ff-badge ff-badge--sun" style="font-size: 12px">Giặt sấy</span>
+  </div>
+  <div class="ff-nav__links" style="flex-wrap: wrap; gap: 8px 20px; white-space: nowrap">
+   <sc-for list="{{links}}" as="l" hint-placeholder-count="6">
+    <a href="{{l.href}}" aria-current="{{l.cur}}" onClick="{{l.go}}">{{l.label}}</a>
+   </sc-for>
+  </div>
+  <div style="display: flex; align-items: center; gap: 14px">
+   <a href="tel:" aria-label="Gọi [SỐ ĐIỆN THOẠI]" title="Gọi [SỐ ĐIỆN THOẠI]" style="width: 36px; height: 36px; border-radius: 50%; border: 2px solid #1b2a6b; background: #ffe14d; color: #1b2a6b; display: grid; place-items: center; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></a>
+   <a href="Account.dc.html" aria-current="{{accountCur}}" aria-label="{{accountAria}}" title="{{accountAria}}" style="width: 36px; height: 36px; border-radius: 50%; border: 2px solid #1b2a6b; background: {{avatarBg}}; color: #1b2a6b; text-decoration: none; display: grid; place-items: center; font-size: 13px">
+    <sc-if value="{{signedIn}}" hint-placeholder-val="{{false}}"><span aria-hidden="true">{{initials}}</span></sc-if>
+    <sc-if value="{{signedOut}}" hint-placeholder-val="{{true}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></sc-if>
+   </a>
+   <a class="ff-btn ff-btn--primary" href="Services.dc.html" style="min-height: 44px; white-space: nowrap">Đặt lịch lấy đồ</a>
+  </div>
+ </div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","prices","booking","orders","account"],"default":"home"},"user":{"editor":"text","default":""},"$preview":{"width":1440,"height":76}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'home';
+    const user = (this.props.user ?? '').trim();
+    const home = active === 'home' ? '' : 'Main.dc.html';
+    const links = [
+      { key: 'prices', label: 'Dịch vụ', href: 'Services.dc.html' },
+      { key: 'gia', label: 'Bảng giá', href: home + '#gia' },
+      { key: 'cach', label: 'Cách hoạt động', href: home + '#cach' },
+      { key: 'gio', label: 'Giờ lấy đồ', href: home + '#gio' },
+      { key: 'hoi', label: 'Hỏi đáp', href: home + '#hoi' },
+      { key: 'orders', label: 'Đơn hàng', href: 'Orders.dc.html' }
+    ].map((l) => {
+      const id = l.href.includes('#') ? l.href.split('#')[1] : '';
+      const go = (e) => {
+        if (!id) return;
+        if (active === 'home') {
+          const el = document.getElementById(id);
+          if (el) { if (e) e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        } else {
+          try { sessionStorage.setItem('ff-scroll', id); } catch (err) {}
+        }
+      };
+      return { label: l.label, href: l.href, go, cur: l.key === active ? 'page' : undefined };
+    });
+    const parts = user.split(/\s+/).filter(Boolean);
+    return {
+      links,
+      signedIn: !!user,
+      signedOut: !user,
+      avatarBg: user ? '#ff6fae' : '#ffffff',
+      accountAria: user ? 'Tài khoản của ' + user : 'Đăng nhập',
+      initials: parts.length ? (parts[parts.length - 2] || '').charAt(0) + parts[parts.length - 1].charAt(0) : '',
+      accountLabel: user ? parts.slice(-2).join(' ') : 'Đăng nhập',
+      accountCur: active === 'account' ? 'page' : undefined,
+      bookingCur: active === 'booking' ? 'page' : undefined
+    };
+  }
+}
+</script>
+</body>
+</html>

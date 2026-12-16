@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>FreshFold — Khung giờ lấy đồ</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/freshfold/tokens.css">
+<link rel="stylesheet" href="ds/freshfold/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Paytone+One&amp;family=Varela+Round&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+h1,h2,h3{font-weight:400;margin:0}
+.day{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;padding:8px 12px;border:2px solid #1b2a6b;border-radius:16px;background:#ffffff;font:inherit;color:#1b2a6b;cursor:pointer}
+.day[aria-pressed="true"]{background:#1b2a6b;color:#ffffff}
+.step{width:36px;height:36px;border-radius:50%;border:2px solid #1b2a6b;background:#ffffff;color:#1b2a6b;font:inherit;font-size:18px;cursor:pointer}
+.step:disabled{border-color:#e4e6f0;color:#7d83a8;cursor:not-allowed}
+</style>
+</helmet>
+<div class="ff" style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #ffffff">
+ <aside style="flex: 1 1 270px; max-width: 100%; background: #1b2a6b">
+  <dc-import name="StaffNav" active="slots" hint-size="100%,620px"></dc-import>
+ </aside>
+
+ <main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; background: #fffbea">
+  <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+   <div><div class="ff-card__eyebrow">Quản lý</div><h1 class="display-m" style="font-size: 36px; margin-top: 4px">Khung giờ lấy đồ</h1></div>
+   <p class="body-s" style="margin: 0; max-width: 380px; color: #4b5384">Khách thấy số chỗ còn lại theo thời gian thực. Không thể giảm sức chứa xuống dưới số đơn đã đặt.</p>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 10px">
+   <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+    <button class="day" aria-pressed="{{d.pressed}}" onClick="{{d.pick}}"><span class="caption">{{d.dow}}</span><span class="number-m" style="font-size: 22px">{{d.num}}</span><span class="caption">{{d.summary}}</span></button>
+   </sc-for>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 class="title">{{dayTitle}}</h2><span class="body-s" style="color: #4b5384">{{dayTotals}}</span></div>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+   <section style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+    <sc-for list="{{slots}}" as="s" hint-placeholder-count="6">
+     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding: 14px 18px; background: #ffffff; border: 2px solid {{s.border}}; border-radius: 16px; opacity: {{s.opacity}}">
+      <div style="flex: 0 0 140px"><div class="number-m" style="font-size: 20px">{{s.time}}</div><div class="caption" style="color: {{s.noteColor}}">{{s.note}}</div></div>
+      <div style="flex: 1 1 200px; min-width: 0">
+       <div class="body-s" style="display: flex; justify-content: space-between; margin-bottom: 6px"><span>Đã đặt {{s.booked}}/{{s.cap}}</span><span style="color: #4b5384">{{s.leftText}}</span></div>
+       <div style="height: 12px; border: 2px solid #1b2a6b; border-radius: 999px; background: #ffffff; overflow: hidden"><div style="height: 100%; width: {{s.w}}; background: {{s.fill}}"></div></div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px" role="group" aria-label="{{s.capLabel}}">
+       <button class="step" aria-label="Giảm sức chứa" disabled="{{s.cantDec}}" onClick="{{s.dec}}">−</button>
+       <span class="number-m" style="font-size: 18px; min-width: 32px; text-align: center">{{s.cap}}</span>
+       <button class="step" aria-label="Tăng sức chứa" onClick="{{s.inc}}" style="background: #ffe14d">+</button>
+      </div>
+      <button class="ff-btn ff-btn--sm {{s.toggleClass}}" onClick="{{s.toggle}}" style="min-width: 104px">{{s.toggleLabel}}</button>
+     </div>
+    </sc-for>
+   </section>
+
+   <aside class="ff-card ff-card--flat" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+    <h2 class="title">Tạo khung giờ</h2>
+    <label class="ff-field"><span class="ff-label">Ngày</span><select class="ff-select" onChange="{{onNewDay}}"><sc-for list="{{days}}" as="d" hint-placeholder-count="7"><option value="{{d.idx}}" selected="{{d.isSel}}">{{d.full}}</option></sc-for></select></label>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+     <label class="ff-field"><span class="ff-label">Bắt đầu</span><input class="ff-input" type="time" value="{{newStart}}" onChange="{{onStart}}"></label>
+     <label class="ff-field"><span class="ff-label">Kết thúc</span><input class="ff-input" type="time" value="{{newEnd}}" onChange="{{onEnd}}"></label>
+    </div>
+    <label class="{{capFieldClass}}"><span class="ff-label">Số đơn tối đa</span><input class="ff-input" type="number" min="1" max="50" value="{{newCap}}" onChange="{{onCap}}"><span class="ff-help">Thường 10 đơn cho 1 khung 2 tiếng, với 2 tài xế.</span></label>
+    <sc-if value="{{hasError}}" hint-placeholder-val="{{false}}"><div class="ff-alert ff-alert--error"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5h.01"></path></svg><span>{{error}}</span></div></sc-if>
+    <sc-if value="{{hasAdded}}" hint-placeholder-val="{{false}}"><div class="ff-alert ff-alert--success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>{{added}}</span></div></sc-if>
+    <button class="ff-btn ff-btn--primary" onClick="{{create}}" style="width: 100%">Tạo khung giờ</button>
+   </aside>
+  </div>
+ </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const mk = (rows) => rows.map(([s, e, b, c, open]) => ({ start: s, end: e, booked: b, cap: c, open: open !== false }));
+    this.state = {
+      day: 1, newDay: 1, newStart: '13:00', newEnd: '14:00', newCap: 5, error: '', added: '',
+      data: [
+        mk([['07:00', '09:00', 10, 10], ['09:00', '11:00', 8, 10], ['11:00', '13:00', 9, 10], ['14:00', '16:00', 6, 10], ['16:00', '18:00', 3, 10], ['19:00', '21:00', 2, 10]]),
+        mk([['07:00', '09:00', 4, 10], ['09:00', '11:00', 6, 10], ['11:00', '13:00', 9, 10], ['14:00', '16:00', 10, 10], ['16:00', '18:00', 3, 10], ['19:00', '21:00', 1, 10]]),
+        mk([['07:00', '09:00', 1, 10], ['09:00', '11:00', 2, 10], ['11:00', '13:00', 5, 10], ['14:00', '16:00', 4, 10], ['16:00', '18:00', 0, 10], ['19:00', '21:00', 0, 10]]),
+        mk([['07:00', '09:00', 8, 10], ['09:00', '11:00', 10, 10], ['11:00', '13:00', 6, 10], ['14:00', '16:00', 3, 10], ['16:00', '18:00', 1, 10]]),
+        mk([['08:00', '10:00', 0, 8], ['10:00', '12:00', 2, 8], ['14:00', '16:00', 1, 8], ['16:00', '18:00', 0, 8, false]]),
+        mk([['07:00', '09:00', 0, 10], ['09:00', '11:00', 1, 10], ['11:00', '13:00', 0, 10], ['14:00', '16:00', 0, 10], ['16:00', '18:00', 0, 10], ['19:00', '21:00', 0, 10]]),
+        mk([['07:00', '09:00', 0, 10], ['09:00', '11:00', 0, 10], ['11:00', '13:00', 0, 10], ['14:00', '16:00', 0, 10], ['16:00', '18:00', 0, 10], ['19:00', '21:00', 0, 10]])
+      ]
+    };
+  }
+  update(dayIdx, slotIdx, fn) {
+    this.setState((s) => {
+      const data = s.data.map((d) => d.slice());
+      data[dayIdx][slotIdx] = fn(Object.assign({}, data[dayIdx][slotIdx]));
+      return { data };
+    });
+  }
+  renderVals() {
+    const st = this.state;
+    const dayDefs = [['Hôm nay', '16', 'Thứ Tư, 16/12'], ['T5', '17', 'Thứ Năm, 17/12'], ['T6', '18', 'Thứ Sáu, 18/12'], ['T7', '19', 'Thứ Bảy, 19/12'], ['CN', '20', 'Chủ Nhật, 20/12'], ['T2', '21', 'Thứ Hai, 21/12'], ['T3', '22', 'Thứ Ba, 22/12']];
+    const toMin = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+    const days = dayDefs.map(([dow, num, full], i) => {
+      const d = st.data[i];
+      const b = d.reduce((a, s) => a + s.booked, 0), c = d.filter((s) => s.open).reduce((a, s) => a + s.cap, 0);
+      return { dow, num, full, idx: String(i), isSel: st.newDay === i, summary: b + '/' + c, pressed: st.day === i ? 'true' : 'false', pick: () => this.setState({ day: i, newDay: i, added: '', error: '' }) };
+    });
+    const list = st.data[st.day];
+    const slots = list.map((s, j) => {
+      const full = s.open && s.booked >= s.cap;
+      return {
+        time: s.start + ' – ' + s.end, booked: s.booked, cap: s.cap,
+        w: Math.min(100, s.booked / s.cap * 100) + '%',
+        fill: full ? '#1b2a6b' : '#ff6fae',
+        leftText: !s.open ? 'Đã đóng' : (full ? 'Đầy' : 'Còn ' + (s.cap - s.booked) + ' chỗ'),
+        note: !s.open ? 'Khách không thấy khung này' : (full ? 'Đã đầy, khách không đặt thêm được' : (s.cap - s.booked <= 2 ? 'Sắp đầy' : 'Đang mở')),
+        noteColor: !s.open ? '#4b5384' : (full ? '#1b2a6b' : (s.cap - s.booked <= 2 ? '#b42318' : '#1e6b47')),
+        border: s.open ? '#1b2a6b' : '#e4e6f0', opacity: s.open ? '1' : '.7',
+        cantDec: s.cap <= Math.max(1, s.booked),
+        capLabel: 'Sức chứa khung ' + s.start + ' – ' + s.end,
+        dec: () => this.update(st.day, j, (x) => Object.assign(x, { cap: Math.max(Math.max(1, x.booked), x.cap - 1) })),
+        inc: () => this.update(st.day, j, (x) => Object.assign(x, { cap: x.cap + 1 })),
+        toggleLabel: s.open ? 'Đóng khung' : 'Mở lại',
+        toggleClass: s.open ? 'ff-btn--secondary' : 'ff-btn--primary',
+        toggle: () => this.update(st.day, j, (x) => Object.assign(x, { open: !x.open }))
+      };
+    });
+    const tb = list.reduce((a, s) => a + s.booked, 0), tc = list.filter((s) => s.open).reduce((a, s) => a + s.cap, 0);
+    return {
+      days, slots,
+      dayTitle: dayDefs[st.day][2],
+      dayTotals: list.length + ' khung · đã đặt ' + tb + '/' + tc + ' chỗ',
+      newStart: st.newStart, newEnd: st.newEnd, newCap: st.newCap,
+      capFieldClass: st.error.includes('tối đa') ? 'ff-field ff-field--error' : 'ff-field',
+      error: st.error, hasError: !!st.error, added: st.added, hasAdded: !!st.added,
+      onNewDay: (e) => this.setState({ newDay: Number(e.target.value) }),
+      onStart: (e) => this.setState({ newStart: e.target.value }),
+      onEnd: (e) => this.setState({ newEnd: e.target.value }),
+      onCap: (e) => this.setState({ newCap: Number(e.target.value) }),
+      create: () => {
+        const s = toMin(st.newStart), e = toMin(st.newEnd);
+        if (!(e > s)) return this.setState({ error: 'Giờ kết thúc phải sau giờ bắt đầu.', added: '' });
+        if (!(st.newCap >= 1)) return this.setState({ error: 'Số đơn tối đa phải từ 1 trở lên.', added: '' });
+        const clash = st.data[st.newDay].find((x) => toMin(x.start) < e && s < toMin(x.end));
+        if (clash) return this.setState({ error: 'Trùng với khung ' + clash.start + ' – ' + clash.end + '. Chọn giờ khác.', added: '' });
+        this.setState((x) => {
+          const data = x.data.map((d) => d.slice());
+          data[x.newDay] = data[x.newDay].concat([{ start: x.newStart, end: x.newEnd, booked: 0, cap: x.newCap, open: true }]).sort((a, b) => toMin(a.start) - toMin(b.start));
+          return { data, day: x.newDay, error: '', added: 'Đã tạo khung ' + x.newStart + ' – ' + x.newEnd + ', ' + dayDefs[x.newDay][2] + '.' };
+        });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

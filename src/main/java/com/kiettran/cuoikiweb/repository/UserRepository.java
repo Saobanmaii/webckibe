@@ -23,4 +23,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
     // existsByPhone → kiểm tra có dòng nào có phone = ? hay không (trả true/false).
     // Dùng khi đăng ký: chặn trùng số điện thoại (R1).
     boolean existsByPhone(String phone);
+
+    // Có user KHÁC (id khác) đang dùng số này không? Dùng khi sửa hồ sơ đổi số điện thoại.
+    boolean existsByPhoneAndIdNot(String phone, Long id);
 }

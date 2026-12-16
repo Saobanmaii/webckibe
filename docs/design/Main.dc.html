@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>FreshFold — Trang chủ</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/freshfold/tokens.css">
+<link rel="stylesheet" href="ds/freshfold/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Paytone+One&amp;family=Varela+Round&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#1b2a6b}a:hover{color:#121a4a}
+h1,h2,h3{font-weight:400;margin:0}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid rgba(27,42,107,.2)}
+.num{flex:none;width:52px;height:52px;border-radius:50%;background:#ffe14d;border:2px solid #1b2a6b;box-shadow:3px 3px 0 #1b2a6b;display:grid;place-items:center;font-family:var(--font-display);font-size:22px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #e4e6f0}
+.ff-pricelist li>span:last-child{white-space:nowrap}
+.foot a{color:#fffbea;text-decoration:none}.foot a:hover{color:#ffe14d}
+</style>
+</helmet>
+<div class="ff" id="top" style="min-width: 0; overflow-x: hidden">
+
+<dc-import name="Header" active="home" user="Nguyễn Minh Anh" hint-size="100%,76px"></dc-import>
+
+<section style="background: #ffe14d; position: relative; overflow: hidden">
+ <div aria-hidden="true" style="position: absolute; left: -130px; bottom: -170px; width: 300px; height: 300px; border-radius: 50%; background: #fff3b8"></div>
+ <div aria-hidden="true" style="position: absolute; left: 42%; top: 28px; width: 76px; height: 76px; border-radius: 50%; border: 3px solid #ffffff"></div>
+ <div aria-hidden="true" style="position: absolute; right: -90px; top: -150px; width: 260px; height: 260px; border-radius: 50%; border: 3px solid #ffffff"></div>
+ <div aria-hidden="true" style="position: absolute; left: 39%; bottom: 64px; width: 28px; height: 28px; border-radius: 50%; background: #ff6fae"></div>
+ <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 72px 24px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+  <div style="flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 26px; align-items: flex-start">
+   <span class="ff-tag ff-tag--white" style="background: #ffffff">Lấy tận nơi, giặt riêng, tính giá theo ký</span>
+   <h1 class="display-xl" style="font-size: clamp(48px, 5.4vw, 76px); line-height: 1.05">Lấy đồ hôm nay, <span class="ff-hl">thơm tho</span> ngày mai.</h1>
+   <p class="body-l" style="margin: 0; max-width: 540px">Đặt lịch trước 12:00, tài xế đến lấy đồ tận nhà và giao lại trước 18:00 hôm sau. Đồ được cân ngay khi lấy, nên giá luôn rõ ràng, không bất ngờ.</p>
+   <div style="display: flex; flex-wrap: wrap; gap: 16px">
+    <a class="ff-btn ff-btn--primary" href="Services.dc.html" style="min-height: 54px; padding: 0 26px; font-size: 17px">Đặt lịch lấy đồ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    <a class="ff-btn ff-btn--secondary" href="#cach" style="min-height: 54px; padding: 0 26px; font-size: 17px">Cách hoạt động</a>
+   </div>
+   <p class="body-s" style="margin: 0; color: #4b5384">18.000₫ / kg · tối thiểu 3 kg · trả tiền khi nhận đồ</p>
+  </div>
+
+  <div style="flex: 0 1 470px; min-width: 0; margin-right: 10px; background: #ffffff; border: 2px solid #1b2a6b; border-radius: 28px; box-shadow: 10px 10px 0 #1b2a6b; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+   <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+    <div><div class="ff-card__eyebrow">Ước tính giá</div><h2 class="display-m" style="font-size: 30px; margin-top: 2px">Tính giá giặt</h2></div>
+    <span class="ff-badge ff-badge--pink">Thứ Tư, 16/12</span>
+   </div>
+   <div style="display: flex; gap: 16px; align-items: center; padding: 14px 16px; background: #fff3b8; border: 2px solid #1b2a6b; border-radius: 16px">
+    <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" style="flex: none"><circle cx="28" cy="28" r="24" fill="#ffffff" stroke="#1b2a6b" stroke-width="2"></circle><circle cx="28" cy="28" r="18" fill="none" stroke="#ffe3ef" stroke-width="6"></circle><circle cx="28" cy="28" r="18" fill="none" stroke="#ff6fae" stroke-width="6" stroke-dasharray="68 113" transform="rotate(-90 28 28)"></circle><path d="M28 19v9l6 4" fill="none" stroke="#1b2a6b" stroke-width="2.5" stroke-linecap="round"></path></svg>
+    <div><div class="caption" style="color: #4b5384">Hạn đặt lấy trong ngày: 12:00</div><div class="number-m" style="font-size: 26px">Còn 2 giờ 15 phút</div><div class="caption" style="color: #4b5384">Bây giờ là 9:45. Đặt ngay, có đồ trước 18:00 mai.</div></div>
+   </div>
+   <div style="display: flex; justify-content: space-between; align-items: baseline"><span>Khối lượng ước tính</span><span class="number-l" style="font-size: 34px">{{kg}} kg</span></div>
+   <div>
+    <div style="position: relative; height: 26px">
+     <div style="position: absolute; left: 0; right: 0; top: 7px; height: 12px; border: 2px solid #1b2a6b; border-radius: 999px; background: #e4e6f0; overflow: hidden"><div style="height: 100%; width: {{fillPct}}; background: #ff6fae"></div></div>
+     <div style="position: absolute; top: 0; left: calc({{fillPct}} - 13px); width: 26px; height: 26px; border-radius: 50%; background: #ffe14d; border: 3px solid #1b2a6b; box-sizing: border-box"></div>
+     <input type="range" min="3" max="15" step="1" value="{{kg}}" onChange="{{onKg}}" aria-label="Khối lượng ước tính (kg)" style="position: absolute; inset: 0; width: 100%; margin: 0; opacity: 0; cursor: pointer">
+    </div>
+    <div class="caption" style="display: flex; justify-content: space-between; margin-top: 6px; color: #4b5384"><span>3</span><span>6</span><span>9</span><span>12</span><span>15 kg</span></div>
+   </div>
+   <div>
+    <div style="margin-bottom: 8px">Dịch vụ thêm</div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+     <sc-for list="{{addons}}" as="o" hint-placeholder-count="4">
+      <label class="ff-option"><input type="checkbox" checked="{{o.on}}" onChange="{{o.toggle}}"><span><div class="ff-option__title">{{o.name}}</div><div class="ff-option__meta">{{o.meta}}</div></span></label>
+     </sc-for>
+    </div>
+   </div>
+   <div style="border-top: 2px dashed #e4e6f0; padding-top: 12px; display: flex; flex-direction: column; gap: 6px">
+    <sc-for list="{{lines}}" as="l" hint-placeholder-count="2">
+     <div class="body-s" style="display: flex; justify-content: space-between; color: #4b5384"><span>{{l.label}}</span><span>{{l.amount}}</span></div>
+    </sc-for>
+   </div>
+   <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid #1b2a6b; padding-top: 12px"><span>Tổng dự tính</span><span class="number-l" style="font-size: 38px">{{totalText}}</span></div>
+   <a href="Booking.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-radius: 999px; background: #1b2a6b; color: #ffffff; text-decoration: none"><span>Trả đồ</span><span class="number-m" style="font-size: 20px; color: #ffe14d">Mai, trước 18:00</span></a>
+  </div>
+ </div>
+</section>
+
+<section style="background: #1b2a6b; color: #ffffff">
+ <div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px">
+  <div style="border-left: 3px solid #ff6fae; padding-left: 16px"><div class="number-l" style="color: #ffe14d">2 tiếng</div><div class="body-s" style="color: #c9cdea; margin-top: 12px">mỗi khung giờ lấy đồ, mọi ngày trong tuần</div></div>
+  <div style="border-left: 3px solid #ff6fae; padding-left: 16px"><div class="number-l" style="color: #ffe14d">24 giờ</div><div class="body-s" style="color: #c9cdea; margin-top: 12px">là có đồ giặt sấy gấp</div></div>
+  <div style="border-left: 3px solid #ff6fae; padding-left: 16px"><div class="number-l" style="color: #ffe14d">1 máy</div><div class="body-s" style="color: #c9cdea; margin-top: 12px">cho mỗi khách. Không bao giờ giặt chung.</div></div>
+  <div style="border-left: 3px solid #ff6fae; padding-left: 16px"><div class="number-l" style="color: #ffe14d">07 – 21h</div><div class="body-s" style="color: #c9cdea; margin-top: 12px">lấy và giao đồ mỗi ngày</div></div>
+ </div>
+</section>
+
+<section id="gia" style="background: #ffffff">
+ <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 44px">
+  <div class="sec-head">
+   <div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start"><span class="ff-tag">Bảng giá</span><h2 class="display-l" style="font-size: clamp(40px, 4.4vw, 56px); max-width: 600px">Giá đơn giản, cân ngay trước mặt bạn.</h2></div>
+   <p class="body-l" style="margin: 0; max-width: 360px; color: #4b5384">Đồ giặt hằng ngày tính theo ký. Đồ cồng kềnh và dịch vụ thêm tính giá cố định. Đã gồm bột giặt, gấp đồ và túi đựng.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px; padding: 0 8px 8px 0; align-items: stretch">
+   <div class="ff-card ff-card--featured" style="display: flex; flex-direction: column; gap: 10px">
+    <span class="ff-icon-circle ff-icon-circle--white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"></rect><circle cx="12" cy="13" r="4.5"></circle><path d="M8 6.5h.01M11 6.5h.01"></path></svg></span>
+    <h3 class="title" style="margin-top: 8px">Giặt sấy gấp</h3>
+    <div><span class="number-l" style="font-size: 44px">18.000₫</span> <span>/ kg</span></div>
+    <p class="body-s" style="margin: 0">Tối thiểu 3 kg, tức 54.000₫ cho túi nhỏ nhất</p>
+    <div style="margin-top: 6px">
+     <div class="chk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b2a6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.7 2.7L16 9.5"></path></svg><span class="body-s">Giặt riêng, kiểm tra túi quần áo</span></div>
+     <div class="chk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b2a6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.7 2.7L16 9.5"></path></svg><span class="body-s">Sấy khô, gấp gọn, đóng túi</span></div>
+     <div class="chk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b2a6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.7 2.7L16 9.5"></path></svg><span class="body-s">Lấy trước 12:00, giao trước 18:00 mai</span></div>
+     <div class="chk" style="border-bottom: 1px solid rgba(27,42,107,.2)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b2a6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.7 2.7L16 9.5"></path></svg><span class="body-s">Nhắn tin khi đồ đang được giao</span></div>
+    </div>
+    <p class="body-s" style="margin: auto 0 0; padding-top: 12px">Đặt sau 12:00? Giao trước 18:00 ngày kia, cùng giá.</p>
+   </div>
+   <div class="ff-card" style="display: flex; flex-direction: column; gap: 10px">
+    <span class="ff-icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10l-1 13H8z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg></span>
+    <h3 class="title" style="margin-top: 8px">Dịch vụ thêm</h3>
+    <p class="body-s" style="margin: 0; color: #4b5384">Tính theo túi, chọn khi đặt lịch hoặc ở ô tính giá.</p>
+    <ul class="ff-pricelist">
+     <li><span>Phơi treo đồ mỏng<small>Tối đa 10 món</small></span><span>15.000₫</span></li>
+     <li><span>Tẩy vết bẩn<small>Xử lý bằng tay từng vết</small></span><span>10.000₫</span></li>
+     <li><span>Giặt riêng đồ trắng<small>Máy giặt và sấy riêng</small></span><span>10.000₫</span></li>
+     <li><span>Bột giặt không mùi<small>Hoặc gửi kèm bột của bạn</small></span><span>Miễn phí</span></li>
+    </ul>
+    <p class="body-s" style="margin: auto 0 0; padding-top: 12px; color: #4b5384">Cùng giá, dù túi nặng bao nhiêu.</p>
+   </div>
+   <div class="ff-card" style="display: flex; flex-direction: column; gap: 10px">
+    <span class="ff-icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"></rect><path d="M3 11h18"></path></svg></span>
+    <h3 class="title" style="margin-top: 8px">Chăn ga gối</h3>
+    <p class="body-s" style="margin: 0; color: #4b5384">Tính theo cái, giặt riêng bằng máy cỡ lớn.</p>
+    <ul class="ff-pricelist">
+     <li><span>Chăn đơn</span><span>60.000₫</span></li>
+     <li><span>Chăn đôi</span><span>80.000₫</span></li>
+     <li><span>Bộ ga giường</span><span>40.000₫</span></li>
+     <li><span>Gối</span><span>25.000₫</span></li>
+    </ul>
+    <p class="body-s" style="margin: auto 0 0; padding-top: 12px; color: #4b5384">Đồ dày khô chậm, nên giao sau 48 giờ.</p>
+   </div>
+   <div class="ff-card" style="display: flex; flex-direction: column; gap: 10px">
+    <span class="ff-icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a2 2 0 0 0-2 2c0 1 2 1.5 2 3L3 15.5V18h18v-2.5L12 8"></path></svg></span>
+    <h3 class="title" style="margin-top: 8px">Giặt khô &amp; ủi</h3>
+    <p class="body-s" style="margin: 0; color: #4b5384">Tính theo món, trả kèm móc treo.</p>
+    <ul class="ff-pricelist">
+     <li><span>Áo sơ mi<small>Giặt khô · 48 giờ</small></span><span>35.000₫</span></li>
+     <li><span>Bộ vest 2 món<small>Giặt khô · 72 giờ</small></span><span>150.000₫</span></li>
+     <li><span>Đầm<small>Giặt khô · 72 giờ</small></span><span>90.000₫</span></li>
+     <li><span>Ủi đồ<small>Mỗi món · 24 giờ</small></span><span>8.000₫</span></li>
+    </ul>
+    <p class="body-s" style="margin: auto 0 0; padding-top: 12px; color: #4b5384"><a href="Services.dc.html">Xem toàn bộ bảng giá</a></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="cach" style="background: #ffe3ef; border-top: 2px solid #1b2a6b; border-bottom: 2px solid #1b2a6b">
+ <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+  <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 30px; align-items: flex-start">
+   <span class="ff-tag ff-tag--white">Cách hoạt động</span>
+   <h2 class="display-l" style="font-size: clamp(40px, 4.4vw, 56px)">Ba bước, không cần ra tiệm.</h2>
+   <div style="display: flex; gap: 18px"><span class="num">1</span><div><h3 class="title">Đặt lịch trước 12:00</h3><p class="body" style="margin: 4px 0 0; color: #4b5384">Chọn địa chỉ và khung giờ 2 tiếng. Tài xế cân đồ ngay tại cửa và nhắn cho bạn khối lượng, giá tiền.</p></div></div>
+   <div style="display: flex; gap: 18px"><span class="num">2</span><div><h3 class="title">Giặt riêng từng đơn</h3><p class="body" style="margin: 4px 0 0; color: #4b5384">Đồ của bạn có một máy riêng với loại bột giặt bạn chọn. Đồ trắng giặt riêng, đồ mỏng được phơi treo nếu bạn yêu cầu.</p></div></div>
+   <div style="display: flex; gap: 18px"><span class="num">3</span><div><h3 class="title">Giao tận cửa trước 18:00</h3><p class="body" style="margin: 4px 0 0; color: #4b5384">Gấp gọn, đóng túi và giao về. Bạn trả tiền khi nhận đồ.</p></div></div>
+  </div>
+  <div style="flex: 0 1 470px; min-width: 0; margin-right: 10px; background: #ffffff; border: 2px solid #1b2a6b; border-radius: 28px; box-shadow: 10px 10px 0 #ff6fae; padding: 24px">
+   <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+    <div><h3 class="display-m" style="font-size: 28px">Đơn FF-2418</h3><div class="body-s" style="color: #4b5384">Thứ Tư, 16/12 · 5,2 kg · phơi treo, không mùi</div></div>
+    <span class="ff-badge ff-badge--sun">Giao mai</span>
+   </div>
+   <hr class="ff-divider ff-divider--dashed" style="margin: 18px 0">
+   <ol class="ff-timeline">
+    <li class="is-done"><span class="ff-timeline__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span><div class="ff-timeline__title">Đã lấy đồ, cân tại cửa</div><div class="ff-timeline__meta">5,2 kg · đã nhắn giá cho bạn</div></span><span class="ff-timeline__time">09:40</span></li>
+    <li class="is-current"><span class="ff-timeline__dot"></span><span><div class="ff-timeline__title">Máy giặt số 4, bột không mùi</div><div class="ff-timeline__meta">Đơn thứ ba trong lượt sáng</div></span><span class="ff-timeline__time">trước 11:30</span></li>
+    <li class="is-todo"><span class="ff-timeline__dot"></span><span><div class="ff-timeline__title">Máy sấy, đồ mỏng phơi treo</div><div class="ff-timeline__meta">Sấy nhiệt thấp, 40 phút</div></span><span class="ff-timeline__time">trước 13:00</span></li>
+    <li class="is-todo"><span class="ff-timeline__dot"></span><span><div class="ff-timeline__title">Gấp gọn, đóng túi</div><div class="ff-timeline__meta">Xếp theo loại, buộc kín</div></span><span class="ff-timeline__time">trước 16:00</span></li>
+    <li class="is-todo"><span class="ff-timeline__dot"></span><span><div class="ff-timeline__title">Giao tận cửa</div><div class="ff-timeline__meta">Nhắn tin khi tài xế xuất phát</div></span><span class="ff-timeline__time">trước 18:00</span></li>
+   </ol>
+   <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 6px">
+    <div style="padding: 12px 14px; border: 2px solid #e4e6f0; border-radius: 16px; background: #fffbea"><div class="caption" style="color: #4b5384">Trả khi nhận đồ</div><div class="number-m">93.600₫</div></div>
+    <div style="padding: 12px 14px; border: 2px solid #e4e6f0; border-radius: 16px; background: #fffbea"><div class="caption" style="color: #4b5384">Giao về</div><div class="number-m">Nhà riêng</div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="gio" style="background: #fffbea">
+ <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+  <div style="flex: 1 1 480px; min-width: 0; position: relative; margin-right: 10px">
+   <div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border: 2px solid #1b2a6b; border-radius: 28px; box-shadow: 10px 10px 0 #ffe14d; background: #ffe3ef; display: grid; place-items: center; color: #4b5384">Ảnh cửa hàng</div>
+   <span class="ff-badge" style="position: absolute; left: 16px; bottom: 16px; padding: 6px 14px">Cửa hàng tại [ĐỊA CHỈ CỬA HÀNG]</span>
+  </div>
+  <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+   <span class="ff-tag">Giờ lấy đồ &amp; khu vực</span>
+   <h2 class="display-l" style="font-size: clamp(40px, 4.4vw, 56px)">Sạch sẽ, đúng giờ, lấy đồ mỗi ngày.</h2>
+   <p class="body-l" style="margin: 0; color: #4b5384">Đặt lấy đồ trên đường đi làm, hẹn giao vào buổi tối, hoặc mang đồ thẳng đến cửa hàng. Mọi đơn đều được cân và báo giá trước khi giặt.</p>
+   <div style="width: 100%; border-top: 2px solid #1b2a6b">
+    <div class="row"><span style="color: #4b5384">Giờ lấy &amp; giao đồ</span><span>07:00 – 21:00, mỗi ngày</span></div>
+    <div class="row"><span style="color: #4b5384">Đặt lấy trong ngày</span><span>Trước 12:00, giao 18:00 mai</span></div>
+    <div class="row"><span style="color: #4b5384">Chăn ga gối</span><span>Giao sau 48 giờ</span></div>
+    <div class="row"><span style="color: #4b5384">Khu vực phục vụ</span><span>[QUẬN / KHU VỰC]</span></div>
+    <div class="row"><span style="color: #4b5384">Địa chỉ cửa hàng</span><span>[ĐỊA CHỈ CỬA HÀNG]</span></div>
+   </div>
+   <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px">
+    <a class="ff-btn ff-btn--primary" href="tel:">Gọi [SỐ ĐIỆN THOẠI]</a>
+    <a class="ff-btn ff-btn--secondary" href="#top">Tính giá giặt</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section style="background: #ffffff">
+ <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
+  <figure style="margin: 0 10px 0 0; background: #ffe14d; border: 2px solid #1b2a6b; border-radius: 28px; box-shadow: 10px 10px 0 #ff6fae; padding: 44px 48px; display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap">
+   <span aria-hidden="true" style="flex: none; width: 64px; height: 64px; border-radius: 50%; background: #ffffff; border: 2px solid #1b2a6b; display: grid; place-items: center; font-family: var(--font-display); font-size: 34px; color: #ff6fae; line-height: 1">“</span>
+   <div style="flex: 1 1 420px; min-width: 0">
+    <blockquote style="margin: 0; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.4">“[Lời nhận xét thật của một khách hàng, dán vào đây sau khi được họ đồng ý.]”</blockquote>
+    <figcaption style="margin-top: 18px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap"><span class="number-m" style="font-size: 20px">[Tên khách hàng]</span><span class="body-s">[ví dụ: đặt lấy đồ mỗi thứ Ba]</span></figcaption>
+   </div>
+  </figure>
+ </div>
+</section>
+
+<section id="hoi" style="background: #fffbea">
+ <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+  <div class="sec-head">
+   <div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start"><span class="ff-tag">Hỏi đáp</span><h2 class="display-l" style="font-size: clamp(40px, 4.4vw, 56px); max-width: 560px">Hỏi nhanh, đáp gọn.</h2></div>
+   <p class="body" style="margin: 0; max-width: 340px; color: #4b5384">Cần hỏi thêm? Nhắn cho tài xế hoặc gọi <a href="tel:">[SỐ ĐIỆN THOẠI]</a>.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px 20px; align-items: start">
+   <details class="ff-acc"><summary>Đồ của tôi dưới 3 kg thì sao?</summary><div class="ff-acc__body">Chúng tôi tính mức tối thiểu 3 kg, nên đây là dịp tốt để gửi thêm khăn tắm hoặc ga gối.</div></details>
+   <details class="ff-acc"><summary>Các bạn dùng bột giặt gì?</summary><div class="ff-acc__body">Bột giặt thường hoặc loại không mùi, tùy bạn chọn khi đặt. Bạn cũng có thể gửi kèm bột của mình.</div></details>
+   <details class="ff-acc"><summary>Đồ của tôi có bị giặt chung với người khác không?</summary><div class="ff-acc__body">Không bao giờ. Mỗi đơn được giặt một máy riêng.</div></details>
+   <details class="ff-acc"><summary>Đồ nào sẽ được phơi treo?</summary><div class="ff-acc__body">Đồ mỏng, đồ len và những món bạn ghi chú khi đặt dịch vụ phơi treo.</div></details>
+   <details class="ff-acc"><summary>Nếu tôi đặt sau 12:00 thì sao?</summary><div class="ff-acc__body">Đồ vẫn được lấy trong khung giờ bạn chọn và giao trước 18:00 ngày kia, cùng giá.</div></details>
+   <details class="ff-acc"><summary>Thanh toán thế nào, có hủy được không?</summary><div class="ff-acc__body">Trả tiền mặt hoặc chuyển khoản khi nhận đồ. Bạn hủy miễn phí bất cứ lúc nào trước khi tài xế đến lấy.</div></details>
+  </div>
+  <div style="position: relative; overflow: hidden; margin: 40px 10px 0 0; background: #1b2a6b; color: #ffffff; border-radius: 32px; box-shadow: 10px 10px 0 #ff6fae; padding: 64px 56px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: center">
+   <div aria-hidden="true" style="position: absolute; left: 52%; top: -38px; width: 76px; height: 76px; border-radius: 50%; background: #ff6fae; opacity: .45"></div>
+   <div aria-hidden="true" style="position: absolute; left: -90px; bottom: -150px; width: 220px; height: 220px; border-radius: 50%; border: 2px solid #ffe14d; opacity: .5"></div>
+   <div style="position: relative; flex: 1 1 460px; min-width: 0">
+    <h2 class="display-l" style="color: #ffe14d; font-size: clamp(38px, 4.4vw, 58px)">Đồ của bạn, gấp gọn trước 18:00.</h2>
+    <p class="body-l" style="margin: 14px 0 0; color: #c9cdea; max-width: 540px">Đặt lịch trước 12:00. Chúng tôi cân, giặt riêng và nhắn tin khi đồ đang trên đường về.</p>
+   </div>
+   <div class="ff-on-dark" style="position: relative; display: flex; flex-direction: column; gap: 14px; min-width: 200px">
+    <a class="ff-btn ff-btn--sun" href="Services.dc.html">Đặt lịch lấy đồ</a>
+    <a class="ff-btn ff-btn--ghost-dark" href="tel:">Gọi [SỐ ĐIỆN THOẠI]</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="foot" style="background: #121a4a; color: #c9cdea">
+ <div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 32px">
+  <div style="display: flex; flex-direction: column; gap: 14px">
+   <div style="display: flex; align-items: center; gap: 10px"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><circle cx="11" cy="16" r="9" fill="#ffe14d"></circle><circle cx="21" cy="8" r="5" fill="#ff6fae"></circle></svg><span style="font-family: var(--font-display); font-size: 24px; color: #fffbea">FreshFold</span><span class="ff-badge ff-badge--sun" style="font-size: 12px">Giặt sấy</span></div>
+   <p class="body-s" style="margin: 0">Giặt sấy lấy và giao tận nơi, tính giá theo ký. [ĐỊA CHỈ CỬA HÀNG]</p>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 10px"><span class="eyebrow" style="text-transform: uppercase; color: #ffe14d">Giặt sấy</span><a href="Services.dc.html">Đặt lịch lấy đồ</a><a href="Services.dc.html">Bảng giá</a><a href="#cach">Cách hoạt động</a></div>
+  <div style="display: flex; flex-direction: column; gap: 10px"><span class="eyebrow" style="text-transform: uppercase; color: #ffe14d">Tài khoản</span><a href="Orders.dc.html">Theo dõi đơn</a><a href="Account.dc.html">Hồ sơ &amp; địa chỉ</a><a href="#hoi">Hỏi đáp</a></div>
+  <div style="display: flex; flex-direction: column; gap: 10px"><span class="eyebrow" style="text-transform: uppercase; color: #ffe14d">Giờ lấy đồ</span><span class="body-s">Mỗi ngày, 07:00 – 21:00</span><span class="body-s">Đặt trong ngày trước 12:00</span><span class="body-s">[SỐ ĐIỆN THOẠI]</span></div>
+ </div>
+ <div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px 32px; border-top: 1px solid #2c3a7a; display: flex; justify-content: space-between; gap: 16px" class="caption"><span>© 2026 FreshFold</span><a href="#top">Về đầu trang</a></div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5200}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    let id = '';
+    try { id = sessionStorage.getItem('ff-scroll') || ''; sessionStorage.removeItem('ff-scroll'); } catch (err) {}
+    if (!id && window.location.hash) id = window.location.hash.slice(1);
+    if (!id) return;
+    const jump = () => { const el = document.getElementById(id); if (el) el.scrollIntoView({ block: 'start' }); };
+    setTimeout(jump, 50); setTimeout(jump, 400);
+  }
+  constructor(p) {
+    super(p);
+    this.state = { kg: 5, on: { stain: true } };
+  }
+  renderVals() {
+    const fmt = (n) => n.toLocaleString('vi-VN') + '₫';
+    const st = this.state;
+    const defs = [
+      { id: 'hang', name: 'Phơi treo đồ mỏng', price: 15000 },
+      { id: 'stain', name: 'Tẩy vết bẩn', price: 10000 },
+      { id: 'white', name: 'Giặt riêng đồ trắng', price: 10000 },
+      { id: 'free', name: 'Bột giặt không mùi', price: 0 }
+    ];
+    const lines = [{ label: 'Giặt sấy gấp, ' + st.kg + ' kg × 18.000₫', amount: fmt(st.kg * 18000) }];
+    let total = st.kg * 18000;
+    defs.forEach((d) => { if (st.on[d.id]) { lines.push({ label: d.name, amount: d.price ? fmt(d.price) : 'Miễn phí' }); total += d.price; } });
+    return {
+      kg: st.kg,
+      fillPct: ((st.kg - 3) / 12 * 100) + '%',
+      onKg: (e) => this.setState({ kg: Number(e.target.value) }),
+      addons: defs.map((d) => ({
+        name: d.name, meta: d.price ? '+' + fmt(d.price) + ' / túi' : 'Miễn phí', on: !!st.on[d.id],
+        toggle: () => this.setState((s) => { const on = Object.assign({}, s.on); on[d.id] = !on[d.id]; return { on }; })
+      })),
+      lines, totalText: fmt(total)
+    };
+  }
+}
+</script>
+</body>
+</html>

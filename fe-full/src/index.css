@@ -1,0 +1,157 @@
+/* CSS riêng của app. Màu lấy từ biến trong styles/tokens.css (VD var(--Navy)) */
+
+body { margin: 0; background: var(--Cream); }
+h1, h2, h3 { font-weight: 400; margin: 0; }
+a { color: var(--Navy); }
+p { margin: 0; }
+
+/* ===== Bố cục chung ===== */
+.container { max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px; }
+.page-head { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; margin-bottom: 28px; }
+.row { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.col-main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.col-side { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.between { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.muted { color: var(--Ink-muted); }
+.center { text-align: center; }
+.ff-card { margin-right: 8px; } /* chừa chỗ cho bóng đổ của thẻ */
+.ff-field { min-width: 0; } /* cho ô nhập co lại được trong lưới 2 cột (VD ô giờ ở Khung nhận đồ) */
+.ff-textarea { height: auto; min-height: 90px; padding: 12px 16px; resize: vertical; }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--Navy); text-decoration: underline; cursor: pointer; }
+.info-box { padding: 12px 14px; border: 2px solid var(--Line); border-radius: 10px; background: var(--Cream); }
+
+/* ===== Header của khách ===== */
+/* sticky + top: 0 → Header dính ở mép trên khi kéo trang, lúc nào cũng bấm được.
+   z-index cao để đè lên nội dung bên dưới. */
+.site-header { background: var(--White); border-bottom: 2px solid var(--Navy); position: sticky; top: 0; z-index: 50; }
+/* Nhảy tới mục có id (VD "/#hoi") → chừa 90px phía trên cho Header khỏi che mất tiêu đề mục */
+.ff [id] { scroll-margin-top: 90px; }
+.site-header__inner { max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.site-header .ff-nav__links { flex-wrap: wrap; gap: 8px 20px; }
+.user-box { display: flex; align-items: center; gap: 10px; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--Navy); background: var(--Pink); display: grid; place-items: center; font-size: 13px; }
+
+/* Nút tròn 36px (gọi điện, tài khoản) */
+.round-btn { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--Navy); background: var(--White); color: var(--Navy); text-decoration: none; display: grid; place-items: center; font-size: 13px; flex: none; }
+.round-btn--sun { background: var(--Sun); }
+.round-btn--pink { background: var(--Pink); }
+.search-icon { position: absolute; left: 16px; top: 14px; color: var(--Ink-muted); display: flex; pointer-events: none; }
+.icon-btn { width: 36px; height: 36px; display: grid; place-items: center; background: none; border: 0; color: var(--Navy-200); cursor: pointer; }
+
+/* ===== Chân trang ===== */
+.site-footer { background: var(--Navy-900); color: var(--Navy-200); }
+.site-footer a { color: var(--Cream); text-decoration: none; }
+.site-footer a:hover { color: var(--Sun); }
+.site-footer__grid { max-width: 1200px; margin: 0 auto; padding: 64px 24px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 32px; }
+.site-footer__col { display: flex; flex-direction: column; gap: 10px; }
+.site-footer__title { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--Sun); }
+.site-footer__bottom { max-width: 1200px; margin: 0 auto; padding: 20px 24px 32px; border-top: 1px solid #2c3a7a; display: flex; justify-content: space-between; gap: 16px; }
+
+/* ===== Bố cục nhân viên: menu tối bên trái + nội dung bên phải ===== */
+.staff-layout { display: flex; flex-wrap: wrap; min-height: 100vh; }
+.staff-aside { flex: 1 1 250px; max-width: 100%; background: var(--Navy); color: var(--White); padding: 24px 18px; display: flex; flex-direction: column; gap: 28px; }
+.staff-main { flex: 999 1 560px; min-width: 0; padding: 32px 40px 56px; background: var(--Cream); }
+.staff-brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; color: var(--Cream); text-decoration: none; font-family: var(--font-display); font-size: 20px; }
+.staff-link { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border-radius: 999px; border: 2px solid transparent; color: var(--White); text-decoration: none; font-size: 15px; }
+.staff-link:hover { border-color: var(--Navy-200); }
+.staff-link.active { background: var(--Sun); border-color: var(--Sun); color: var(--Navy); }
+.staff-user { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: var(--Navy-900); }
+.staff-user a, .staff-user button { color: var(--Navy-200); }
+
+/* ===== Badge trạng thái đơn (6 trạng thái, màu theo API-SPEC) ===== */
+.status-PENDING    { background: #fff3b8; color: #1b2a6b; } /* vàng */
+.status-RECEIVED   { background: #dbe8ff; color: #1d4ed8; } /* xanh dương */
+.status-PROCESSING { background: #ece3ff; color: #6d28d9; } /* tím */
+.status-READY      { background: #e6f6d5; color: #3f6212; } /* xanh lá nhạt */
+.status-COMPLETED  { background: var(--Success-100); color: var(--Success); } /* xanh lá */
+.status-CANCELLED  { background: #ececf1; color: #5b6075; } /* xám */
+
+/* ===== Nút tròn + / − (lấy từ bản thiết kế Bảng giá) ===== */
+.qty { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--Navy); background: var(--White); color: var(--Navy); font: inherit; font-size: 18px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.qty:disabled { border-color: var(--Line); color: var(--Disabled-ink); cursor: not-allowed; }
+.qty--plus { background: var(--Sun); }
+.qty--sm { width: 28px; height: 28px; font-size: 15px; }
+
+/* 1 món tính theo cái trong ô Tính giá (trang chủ): tên + giá bên trái, nút − số + bên phải */
+.item-pick { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border: 2px solid var(--Line); border-radius: var(--radius-sm); background: var(--White); }
+.item-pick.on { border-color: var(--Navy); background: var(--Pink-100); }
+
+/* ===== Ô số bước (Đặt lịch) ===== */
+.stepno { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--Sun); border: 2px solid var(--Navy); box-shadow: 3px 3px 0 var(--Navy); display: grid; place-items: center; font-family: var(--font-display); font-size: 20px; }
+
+/* Nút bước ở đầu trang Đặt lịch */
+.step-chip { height: 44px; text-decoration: none; }
+.step-chip .number-m { font-size: 16px; }
+.step-chip.current { background: var(--Sun); box-shadow: 3px 3px 0 var(--Navy); }
+
+/* ===== Nút chọn ngày (Đặt lịch) ===== */
+.day { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 76px; padding: 10px 12px; border: 2px solid var(--Navy); border-radius: 16px; background: var(--White); font: inherit; color: var(--Navy); cursor: pointer; }
+.day[aria-pressed="true"] { background: var(--Navy); color: var(--White); }
+
+/* ===== Thẻ đơn (Đơn của tôi) ===== */
+.orow { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 2px solid var(--Navy); border-radius: 16px; background: var(--White); color: var(--Navy); text-decoration: none; }
+.orow:hover { background: var(--Sun-100); box-shadow: 4px 4px 0 var(--Navy); }
+
+/* ===== Công tắc Đang cung cấp (Dịch vụ) ===== */
+.sw { position: relative; width: 46px; height: 26px; border-radius: 999px; border: 2px solid var(--Navy); background: var(--Line); cursor: pointer; padding: 0; flex: none; }
+.sw span { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--White); border: 2px solid var(--Navy); box-sizing: border-box; }
+.sw.on { background: var(--Navy); }
+.sw.on span { left: 22px; background: var(--Sun); }
+
+/* ===== Trang chủ ===== */
+.home-wrap { max-width: 1200px; margin: 0 auto; padding: 88px 24px; box-sizing: border-box; }
+.deco { position: absolute; border-radius: 50%; }
+.home-stat { border-left: 3px solid var(--Pink); padding-left: 16px; }
+.home-stat .number-l { color: var(--Sun); }
+.home-stat .body-s { color: var(--Navy-200); margin-top: 10px; }
+.home-step { display: flex; gap: 18px; }
+.ff-range { width: 100%; accent-color: var(--Pink); height: 26px; cursor: pointer; }
+.pill-link { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 16px 22px; border: 0; border-radius: 999px; background: var(--Navy); color: var(--White); font: inherit; cursor: pointer; text-decoration: none; }
+.info-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--Line); }
+.shop-picture { width: 100%; aspect-ratio: 4 / 3; border: 2px solid var(--Navy); border-radius: 28px; box-shadow: 10px 10px 0 var(--Sun); background: var(--Pink-100); display: grid; place-items: center; align-content: center; gap: 8px; }
+.quote-card { margin: 0 10px 0 0; background: var(--Sun); border: 2px solid var(--Navy); border-radius: 28px; box-shadow: 10px 10px 0 var(--Pink); padding: 44px 48px; display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+.quote-mark { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--White); border: 2px solid var(--Navy); display: grid; place-items: center; font-family: var(--font-display); font-size: 34px; color: var(--Pink); line-height: 1; }
+.cta-box { position: relative; overflow: hidden; margin: 40px 10px 0 0; background: var(--Navy); color: var(--White); border-radius: 32px; box-shadow: 10px 10px 0 var(--Pink); padding: 64px 56px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: center; }
+.home-num { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--Sun); border: 2px solid var(--Navy); box-shadow: 3px 3px 0 var(--Navy); display: grid; place-items: center; font-family: var(--font-display); font-size: 22px; }
+
+/* ===== Menu trái trang Tài khoản ===== */
+.side { display: flex; flex-direction: column; gap: 6px; }
+.side a, .side button { display: block; padding: 10px 14px; border-radius: 999px; border: 2px solid transparent; text-decoration: none; text-align: left; background: none; font: inherit; color: var(--Navy); cursor: pointer; }
+.side a:hover, .side button:hover { border-color: var(--Navy); }
+.side .current { background: var(--Sun); border-color: var(--Navy); }
+
+/* Thẻ đơn đang chọn (Đơn của tôi) */
+.orow.selected { background: var(--Sun-100); box-shadow: 4px 4px 0 var(--Navy); }
+
+/* Số đếm nhỏ (menu nhân viên, nút lọc trạng thái) */
+.count { min-width: 22px; padding: 0 7px; border-radius: 999px; background: var(--Pink); color: var(--Navy); font-size: 12px; text-align: center; margin-left: auto; }
+.ff-chip .count { background: var(--Line); margin-left: 4px; }
+.ff-chip[aria-pressed="true"] .count { background: var(--Pink); }
+
+/* Khung trắng viền đậm dùng ở trang nhân viên (theo bản thiết kế) */
+.panel { background: var(--White); border: 2px solid var(--Navy); border-radius: 24px; padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.legend-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+/* Thẻ 1 khung giờ (trang Khung nhận đồ) */
+.slot-card { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding: 14px 18px; background: var(--White); border: 2px solid var(--Navy); border-radius: 16px; }
+.slot-card.closed { border-color: var(--Line); opacity: .75; }
+
+/* Thanh tiến độ (số đơn đã đặt / tối đa) */
+.bar { height: 12px; border: 2px solid var(--Navy); border-radius: 999px; background: var(--White); overflow: hidden; }
+.bar__fill { height: 100%; background: var(--Pink); }
+.bar__fill.full { background: var(--Navy); }
+
+/* Dòng đang chọn trong bảng */
+.ff-table tr.selected td { background: var(--Sun-100); }
+
+/* Màn hình rộng: menu trái của nhân viên đứng yên khi kéo nội dung bên phải */
+@media (min-width: 900px) {
+  .staff-aside { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+}
+
+@media (max-width: 640px) {
+  .staff-main { padding: 24px 16px 48px; }
+  .container { padding: 28px 16px 64px; }
+}

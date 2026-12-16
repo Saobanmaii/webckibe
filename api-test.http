@@ -72,7 +72,7 @@ PUT {{host}}/users/me
 Authorization: Bearer {{customerToken}}
 Content-Type: application/json
 
-{ "fullName": "Khách Hàng Mẫu", "address": "34 Hai Bà Trưng, Q3" }
+{ "fullName": "Khách Hàng Mẫu", "phone": "0911111111", "address": "34 Hai Bà Trưng, Q3" }
 
 ### ---------- 3. DỊCH VỤ (nhân viên) ----------
 

@@ -38,6 +38,14 @@ public class PickupSlot {
     @Column(nullable = false)
     private int bookedCount = 0;
 
+    /**
+     * false = nhân viên đã ĐÓNG khung: khách vẫn thấy nhưng không đặt được.
+     * "default 1": khi Hibernate tự thêm cột này vào bảng đã có dữ liệu,
+     * các khung cũ được MySQL điền sẵn = 1 (đang mở).
+     */
+    @Column(columnDefinition = "bit(1) default 1")
+    private boolean active = true;
+
     /** Số lượt còn nhận (R9). Hàm get... nên khi trả JSON/đọc code đều dùng được như 1 thuộc tính. */
     public int getRemaining() {
         return maxOrders - bookedCount;
@@ -48,8 +56,8 @@ public class PickupSlot {
         return LocalDateTime.of(slotDate, startTime).isBefore(LocalDateTime.now());
     }
 
-    /** Còn đặt được không: chưa bắt đầu và còn chỗ. */
+    /** Còn đặt được không: đang mở, chưa bắt đầu và còn chỗ. */
     public boolean isAvailable() {
-        return !isStarted() && getRemaining() > 0;
+        return active && !isStarted() && getRemaining() > 0;
     }
 }

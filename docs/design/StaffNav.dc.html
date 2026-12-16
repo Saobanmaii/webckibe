@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>FreshFold — Menu nhân viên</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/freshfold/tokens.css">
+<link rel="stylesheet" href="ds/freshfold/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Paytone+One&amp;family=Varela+Round&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="ff ff-on-dark" style="width: 100%; box-sizing: border-box; padding: 24px 18px; display: flex; flex-direction: column; gap: 28px; background: #1b2a6b; color: #ffffff; font-family: var(--font-body)">
+ <a href="Staff.dc.html" style="display: flex; align-items: center; gap: 10px; color: #fffbea; text-decoration: none">
+  <svg width="32" height="32" viewBox="0 0 28 28" aria-hidden="true"><circle cx="11" cy="16" r="9" fill="#ffe14d" stroke="#fffbea" stroke-width="2"></circle><circle cx="21" cy="8" r="5" fill="#ff6fae" stroke="#fffbea" stroke-width="2"></circle></svg>
+  <span style="font-family: var(--font-display); font-size: 20px; white-space: nowrap">FreshFold</span>
+  <span class="ff-badge ff-badge--pink" style="font-size: 11px; padding: 0 7px; white-space: nowrap">Nhân viên</span>
+ </a>
+ <nav aria-label="Menu quản trị" style="display: flex; flex-direction: column; gap: 6px">
+  <sc-for list="{{items}}" as="i" hint-placeholder-count="4">
+   <a href="{{i.href}}" aria-current="{{i.cur}}" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border-radius: 999px; text-decoration: none; font-size: 15px; background: {{i.bg}}; color: {{i.fg}}; border: 2px solid {{i.border}}">
+    <span aria-hidden="true" style="width: 22px; height: 22px; display: grid; place-items: center"><sc-if value="{{i.is_overview}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z"></path></svg></sc-if><sc-if value="{{i.is_orders}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l1 4H6zM6 8h12v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zM9 12h6M9 16h4"></path></svg></sc-if><sc-if value="{{i.is_slots}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3"></path></svg></sc-if><sc-if value="{{i.is_services}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"></path></svg></sc-if></span>
+    <span style="flex: 1">{{i.label}}</span>
+    <sc-if value="{{i.hasCount}}" hint-placeholder-val="{{false}}"><span style="min-width: 26px; padding: 1px 8px; border-radius: 999px; background: #ff6fae; color: #1b2a6b; font-size: 12px; text-align: center">{{i.count}}</span></sc-if>
+   </a>
+  </sc-for>
+ </nav>
+ <div style="border-top: 1px solid #2c3a7a; padding-top: 18px; display: flex; flex-direction: column; gap: 10px">
+  <a href="Main.dc.html" style="color: #c9cdea; font-size: 14px; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>Xem website khách hàng</a>
+ </div>
+ <div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: #121a4a">
+  <span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #ffe14d; color: #1b2a6b; display: grid; place-items: center; font-family: var(--font-display); font-size: 16px">TH</span>
+  <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Trần Thu Hà</span><span style="display: block; font-size: 12px; color: #c9cdea">Quản lý ca sáng</span></span>
+  <a href="Main.dc.html" aria-label="Đăng xuất" style="color: #c9cdea; display: grid; place-items: center; width: 36px; height: 36px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H4"></path></svg></a>
+ </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["overview","orders","slots","services"],"default":"overview"},"$preview":{"width":270,"height":620}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'overview';
+    const defs = [
+      { key: 'overview', label: 'Tổng quan', href: 'Staff.dc.html', icon: 'M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z' },
+      { key: 'orders', label: 'Đơn hàng', href: 'StaffOrders.dc.html', icon: 'M7 4h10l1 4H6zM6 8h12v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zM9 12h6M9 16h4', count: 37 },
+      { key: 'slots', label: 'Khung giờ lấy đồ', href: 'StaffSlots.dc.html', icon: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3' },
+      { key: 'services', label: 'Dịch vụ & giá', href: 'StaffServices.dc.html', icon: 'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10' }
+    ];
+    return {
+      items: defs.map((d) => {
+        const on = d.key === active;
+        return {
+          label: d.label, href: d.href, icon: d.icon,
+          cur: on ? 'page' : undefined,
+          bg: on ? '#ffe14d' : 'transparent',
+          fg: on ? '#1b2a6b' : '#ffffff',
+          border: on ? '#ffe14d' : 'transparent',
+          hasCount: !!d.count, count: d.count || '',
+          is_overview: d.key === 'overview', is_orders: d.key === 'orders', is_slots: d.key === 'slots', is_services: d.key === 'services'
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

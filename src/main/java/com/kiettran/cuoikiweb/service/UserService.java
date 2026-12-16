@@ -24,10 +24,17 @@ public class UserService {
         return UserResponse.from(findUser(userId));
     }
 
-    /** Chỉ sửa họ tên + địa chỉ, không sửa SĐT. */
+    /** Sửa họ tên, số điện thoại, địa chỉ. Số điện thoại mới không được trùng tài khoản khác. */
     @Transactional
     public UserResponse updateProfile(Long userId, UpdateProfileRequest request) {
         User user = findUser(userId);
+
+        String phone = request.phone().trim();
+        if (userRepository.existsByPhoneAndIdNot(phone, userId)) {
+            throw new ApiException(HttpStatus.CONFLICT, "Số điện thoại đã được tài khoản khác sử dụng");
+        }
+
+        user.setPhone(phone);
         user.setFullName(request.fullName().trim());
         user.setAddress(request.address());
         userRepository.save(user);

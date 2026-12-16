@@ -23,12 +23,13 @@ public class CatalogService {
     }
 
     /**
-     * Tìm dịch vụ theo tên.
+     * Tìm dịch vụ theo tên (+ lọc theo nhóm nếu có).
      * includeInactive = false → chỉ dịch vụ đang cung cấp (bảng giá cho khách)
      * includeInactive = true  → tất cả (màn hình quản lý của nhân viên)
+     * category = null/rỗng   → không lọc theo nhóm
      */
     @Transactional(readOnly = true)
-    public List<ServiceResponse> search(String keyword, boolean includeInactive) {
+    public List<ServiceResponse> search(String keyword, boolean includeInactive, String category) {
         String kw = (keyword == null) ? "" : keyword.trim();
 
         List<LaundryService> services;
@@ -38,8 +39,14 @@ public class CatalogService {
             services = serviceRepository.findByActiveTrueAndNameContainingIgnoreCaseOrderByIdAsc(kw);
         }
 
+        boolean filterCategory = category != null && !category.isBlank();
+
         List<ServiceResponse> result = new ArrayList<>();
         for (LaundryService s : services) {
+            // Có chọn nhóm mà dịch vụ không thuộc nhóm đó → bỏ qua
+            if (filterCategory && !category.trim().equals(s.getCategory())) {
+                continue;
+            }
             result.add(ServiceResponse.from(s));
         }
         return result;
@@ -82,6 +89,9 @@ public class CatalogService {
     private void copyFromRequest(LaundryService service, ServiceRequest request) {
         service.setCode(request.code().trim());
         service.setName(request.name().trim());
+        // Nhóm để trống → lưu null
+        String category = request.category();
+        service.setCategory(category == null || category.isBlank() ? null : category.trim());
         service.setUnit(request.unit().trim());
         service.setUnitPrice(request.unitPrice());
         service.setProcessingHours(request.processingHours());

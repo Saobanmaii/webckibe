@@ -62,6 +62,9 @@ public class OrderService {
 
         // R15: khung phải tồn tại và chưa bắt đầu
         PickupSlot slot = slotService.getOrThrow(request.slotId());
+        if (!slot.isActive()) {
+            throw new ApiException(HttpStatus.CONFLICT, "Khung giờ này đã đóng, vui lòng chọn khung khác");
+        }
         if (slot.isStarted()) {
             throw new ApiException(HttpStatus.CONFLICT, "Khung giờ này đã qua, vui lòng chọn khung khác");
         }

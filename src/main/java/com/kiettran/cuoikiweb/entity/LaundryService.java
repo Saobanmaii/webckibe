@@ -25,6 +25,10 @@ public class LaundryService {
     @Column(nullable = false, length = 100)
     private String name;
 
+    /** Nhóm dịch vụ để khách lọc cho nhanh. VD "Giặt sấy", "Giặt khô", "Chăn ga gối". Có thể để trống. */
+    @Column(length = 50)
+    private String category;
+
     /** Đơn vị tính: kg, cái, bộ... */
     @Column(nullable = false, length = 20)
     private String unit;

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>FreshFold — Đơn hàng của tôi</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/freshfold/tokens.css">
+<link rel="stylesheet" href="ds/freshfold/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Paytone+One&amp;family=Varela+Round&amp;display=swap">
+<style>
+body{margin:0;background:#ffe3ef}
+a{color:#1b2a6b}a:hover{color:#121a4a}
+h1,h2,h3{font-weight:400;margin:0}
+.orow{display:flex;flex-direction:column;gap:8px;width:100%;padding:16px;border:2px solid #1b2a6b;border-radius:16px;background:#ffffff;font:inherit;color:#1b2a6b;text-align:left;cursor:pointer}
+.orow[aria-pressed="true"]{background:#fff3b8;box-shadow:4px 4px 0 #1b2a6b}
+</style>
+</helmet>
+<div class="ff" style="min-width: 0; overflow-x: hidden">
+
+<dc-import name="Header" active="orders" user="Nguyễn Minh Anh" hint-size="100%,76px"></dc-import>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 96px; display: flex; flex-direction: column; gap: 28px">
+ <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
+  <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start"><span class="ff-tag ff-tag--white">Đơn hàng của tôi</span><h1 class="display-l" style="font-size: clamp(40px, 5vw, 56px)">Đồ của tôi đang ở đâu?</h1></div>
+  <div style="display: flex; gap: 10px">
+   <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button class="ff-chip" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+  </div>
+ </div>
+
+ <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+  <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+   <sc-for list="{{list}}" as="o" hint-placeholder-count="3">
+    <button class="orow" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}">
+     <span style="display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%"><span class="number-m" style="font-size: 22px">{{o.code}}</span><span class="{{o.badge}}"><sc-if value="{{o.f0}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"></path><path d="M3 8l9 5 9-5M12 13v8"></path></svg></sc-if><sc-if value="{{o.f1}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"></path><path d="M20 4v5h-5"></path></svg></sc-if><sc-if value="{{o.f2}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 10h4l4 4v2h-8"></path><circle cx="6" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg></sc-if><sc-if value="{{o.f3}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{o.fc}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if>{{o.status}}</span></span>
+     <span class="body-s" style="color: #4b5384">{{o.summary}}</span>
+     <span class="body-s" style="display: flex; justify-content: space-between; width: 100%"><span>{{o.date}}</span><span>{{o.totalText}}</span></span>
+    </button>
+   </sc-for>
+   <sc-if value="{{listEmpty}}" hint-placeholder-val="{{false}}">
+    <div class="ff-card ff-card--flat" style="text-align: center; color: #4b5384">Chưa có đơn hàng nào.</div>
+   </sc-if>
+  </div>
+
+  <section class="ff-card ff-card--pink" style="flex: 999 1 560px; min-width: 0; margin-right: 8px; display: flex; flex-direction: column; gap: 20px">
+   <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px">
+    <div><div class="ff-card__eyebrow">Đơn hàng</div><h2 class="ff-card__title">{{sel.code}}</h2><div class="body-s" style="color: #4b5384; margin-top: 4px">{{sel.summary}}</div></div>
+    <span class="{{sel.badge}}"><sc-if value="{{sel.f0}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"></path><path d="M3 8l9 5 9-5M12 13v8"></path></svg></sc-if><sc-if value="{{sel.f1}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"></path><path d="M20 4v5h-5"></path></svg></sc-if><sc-if value="{{sel.f2}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 10h4l4 4v2h-8"></path><circle cx="6" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg></sc-if><sc-if value="{{sel.f3}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{sel.fc}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if>{{sel.status}}</span>
+   </div>
+
+   <sc-if value="{{sel.isCancelled}}" hint-placeholder-val="{{false}}">
+    <div class="ff-alert ff-alert--error"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg><span>{{sel.cancelNote}}</span></div>
+   </sc-if>
+   <sc-if value="{{sel.isLive}}" hint-placeholder-val="{{true}}">
+    <ol class="ff-timeline">
+     <sc-for list="{{sel.steps}}" as="s" hint-placeholder-count="4">
+      <li class="{{s.cls}}"><span class="ff-timeline__dot"><sc-if value="{{s.done}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></span><span><div class="ff-timeline__title">{{s.title}}</div><div class="ff-timeline__meta">{{s.meta}}</div></span><span class="ff-timeline__time">{{s.time}}</span></li>
+     </sc-for>
+    </ol>
+   </sc-if>
+
+   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
+    <div style="padding: 12px 14px; border: 2px solid #e4e6f0; border-radius: 10px; background: #fffbea"><div class="caption" style="color: #4b5384">Lấy đồ</div><div class="body-s">{{sel.pickup}}</div></div>
+    <div style="padding: 12px 14px; border: 2px solid #e4e6f0; border-radius: 10px; background: #fffbea"><div class="caption" style="color: #4b5384">Địa chỉ</div><div class="body-s">{{sel.address}}</div></div>
+    <div style="padding: 12px 14px; border: 2px solid #e4e6f0; border-radius: 10px; background: #fffbea"><div class="caption" style="color: #4b5384">Thanh toán</div><div class="body-s">Khi nhận đồ</div></div>
+   </div>
+
+   <div>
+    <div class="ff-card__eyebrow" style="margin-bottom: 6px">Dịch vụ · giá lưu lúc đặt</div>
+    <ul class="ff-pricelist" style="margin: 0">
+     <sc-for list="{{sel.items}}" as="i" hint-placeholder-count="2"><li><span>{{i.name}}<small>{{i.detail}}</small></span><span>{{i.amount}}</span></li></sc-for>
+    </ul>
+    <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 12px"><span>{{sel.totalLabel}}</span><span class="number-l" style="font-size: 32px">{{sel.totalText}}</span></div>
+   </div>
+
+   <sc-if value="{{sel.canCancel}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; border-top: 1px dashed #e4e6f0; padding-top: 16px">
+     <sc-if value="{{askCancel}}" hint-placeholder-val="{{false}}">
+      <span class="body-s" style="flex: 1 1 220px">Hủy đơn {{sel.code}}? Khung giờ lấy đồ sẽ được nhường cho khách khác.</span>
+      <button class="ff-btn ff-btn--danger ff-btn--sm" onClick="{{doCancel}}">Có, hủy đơn</button>
+      <button class="ff-btn ff-btn--secondary ff-btn--sm" onClick="{{keep}}">Giữ lại</button>
+     </sc-if>
+     <sc-if value="{{notAsking}}" hint-placeholder-val="{{true}}">
+      <span class="body-s" style="flex: 1 1 220px; color: #4b5384">Bạn có thể hủy miễn phí cho đến khi tài xế lấy đồ.</span>
+      <button class="ff-btn ff-btn--danger ff-btn--sm" onClick="{{ask}}">Hủy đơn</button>
+     </sc-if>
+    </div>
+   </sc-if>
+  </section>
+ </div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1030}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { tab: 'Đang thực hiện', sel: 'FF-2418', cancelled: {}, ask: false };
+  }
+  renderVals() {
+    const fmt = (n) => n.toLocaleString('vi-VN') + '₫';
+    const st = this.state;
+    const stages = ['Đã nhận', 'Đang xử lý', 'Sẵn sàng giao', 'Hoàn tất'];
+    const badgeOf = { 'Đã nhận': 'ff-status ff-status--received', 'Đang xử lý': 'ff-status ff-status--processing', 'Sẵn sàng giao': 'ff-status ff-status--ready', 'Hoàn tất': 'ff-status ff-status--completed', 'Đã hủy': 'ff-status ff-status--cancelled' };
+    const orders = [
+      { code: 'FF-2419', stage: 0, date: 'Đặt hôm nay, 15:23', pickup: 'T5 17/12, 09:00 – 11:00', address: '12 Lê Lợi, Quận 1', summary: 'Giặt sấy gấp ~5 kg · tẩy vết bẩn', estimate: true,
+        items: [{ name: 'Giặt sấy gấp', detail: '~5 kg × 18.000₫ (cân khi lấy đồ)', amount: 90000 }, { name: 'Tẩy vết bẩn', detail: '1 túi', amount: 10000 }],
+        meta: [['Đã đặt online, chờ lấy đồ', 'T5 09:00 – 11:00'], ['Giặt riêng một máy', ''], ['Nhắn tin trước khi giao', ''], ['', '']] },
+      { code: 'FF-2418', stage: 1, date: 'T3 15/12', pickup: 'T3 15/12, 09:00 – 11:00', address: '12 Lê Lợi, Quận 1', summary: 'Giặt sấy gấp 5,2 kg · ủi 5 cái',
+        items: [{ name: 'Giặt sấy gấp', detail: '5,2 kg × 18.000₫', amount: 93600 }, { name: 'Ủi đồ', detail: '5 cái × 8.000₫', amount: 40000 }],
+        meta: [['Đã lấy đồ · cân được 5,2 kg', '09:40'], ['Máy giặt số 4, giặt riêng', 'từ 10:30'], ['Nhắn tin trước khi giao', 'trước 17:00'], ['', '']] },
+      { code: 'FF-2412', stage: 3, date: 'T7 12/12', pickup: 'T7 12/12, 14:00 – 16:00', address: '45 Nguyễn Huệ, Quận 1', summary: 'Chăn đôi · gối ×2',
+        items: [{ name: 'Chăn đôi', detail: '1 cái', amount: 80000 }, { name: 'Gối', detail: '2 × 25.000₫', amount: 50000 }],
+        meta: [['Đã lấy đồ', 'T7 14:20'], ['Giặt riêng', 'T7 16:00'], ['Đang giao', 'T2 16:10'], ['Đã giao, trả tiền mặt', 'T2 17:05']] },
+      { code: 'FF-2405', stage: -1, date: 'T2 7/12', pickup: 'T2 7/12, 07:00 – 09:00', address: '12 Lê Lợi, Quận 1', summary: 'Giặt sấy gấp ~4 kg', note: 'Bạn đã hủy lúc 21:12 CN 6/12, trước khi lấy đồ.',
+        items: [{ name: 'Giặt sấy gấp', detail: '~4 kg × 18.000₫', amount: 72000 }], meta: [] }
+    ].map((o) => st.cancelled[o.code] ? Object.assign({}, o, { stage: -1, note: 'Bạn vừa hủy đơn, trước khi lấy đồ.' }) : o);
+
+    const decorate = (o) => {
+      const status = o.stage < 0 ? 'Đã hủy' : stages[o.stage];
+      const total = o.items.reduce((a, i) => a + i.amount, 0);
+      return Object.assign({}, o, {
+        status, badge: badgeOf[status], totalText: fmt(total),
+        f0: o.stage === 0, f1: o.stage === 1, f2: o.stage === 2, f3: o.stage === 3, fc: o.stage < 0,
+        totalLabel: o.estimate ? 'Tổng dự tính' : (o.stage < 0 ? 'Dự tính ban đầu' : 'Tổng cộng'),
+        isCancelled: o.stage < 0, isLive: o.stage >= 0, canCancel: o.stage === 0,
+        cancelNote: o.note || '',
+        items: o.items.map((i) => ({ name: i.name, detail: i.detail, amount: fmt(i.amount) })),
+        steps: stages.map((t, k) => ({
+          title: t, meta: (o.meta[k] || ['', ''])[0], time: (o.meta[k] || ['', ''])[1],
+          done: k < o.stage || o.stage === 3,
+          cls: (k < o.stage || o.stage === 3) ? 'is-done' : (k === o.stage ? 'is-current' : 'is-todo')
+        }))
+      });
+    };
+    const active = (o) => o.stage >= 0 && o.stage < 3;
+    const shown = orders.filter((o) => st.tab === 'Đang thực hiện' ? active(o) : !active(o)).map(decorate);
+    const selOrder = decorate(orders.find((o) => o.code === st.sel) || orders[0]);
+    return {
+      tabs: ['Đang thực hiện', 'Đã xong'].map((t) => ({ label: t, pressed: st.tab === t ? 'true' : 'false', pick: () => this.setState({ tab: t }) })),
+      list: shown.map((o) => Object.assign({}, o, { pressed: o.code === selOrder.code ? 'true' : 'false', pick: () => this.setState({ sel: o.code, ask: false }) })),
+      listEmpty: shown.length === 0,
+      sel: selOrder,
+      askCancel: st.ask, notAsking: !st.ask,
+      ask: () => this.setState({ ask: true }),
+      keep: () => this.setState({ ask: false }),
+      doCancel: () => this.setState((s) => { const c = Object.assign({}, s.cancelled); c[s.sel] = true; return { cancelled: c, ask: false }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

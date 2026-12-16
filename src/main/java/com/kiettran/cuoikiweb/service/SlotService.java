@@ -48,7 +48,7 @@ public class SlotService {
 
     @Transactional
     public SlotResponse create(SlotRequest request) {
-        validate(request);
+        validate(request, null); // null: khung mới, chưa có id
 
         PickupSlot slot = new PickupSlot();
         copyFromRequest(slot, request);
@@ -59,7 +59,7 @@ public class SlotService {
     @Transactional
     public SlotResponse update(Long id, SlotRequest request) {
         PickupSlot slot = getOrThrow(id);
-        validate(request);
+        validate(request, id); // bỏ qua chính khung đang sửa khi kiểm tra trùng giờ
 
         // R10: không giảm số đơn tối đa xuống thấp hơn số đơn đã đặt
         if (request.maxOrders() < slot.getBookedCount()) {
@@ -104,13 +104,27 @@ public class SlotService {
         slotRepository.release(slotId);
     }
 
-    // R8: giờ kết thúc > giờ bắt đầu, không tạo khung cho ngày đã qua
-    private void validate(SlotRequest request) {
+    // R8: giờ kết thúc > giờ bắt đầu, không tạo khung cho ngày đã qua, không trùng giờ khung khác cùng ngày
+    private void validate(SlotRequest request, Long currentId) {
         if (!request.endTime().isAfter(request.startTime())) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "Giờ kết thúc phải sau giờ bắt đầu");
         }
         if (request.date().isBefore(LocalDate.now())) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "Không thể tạo khung cho ngày đã qua");
+        }
+
+        // 2 khoảng giờ TRÙNG nhau khi: đầu khung này < cuối khung kia VÀ đầu khung kia < cuối khung này
+        // VD 08:00–10:00 và 09:00–11:00 → trùng; 08:00–10:00 và 10:00–12:00 → không trùng (nối tiếp)
+        for (PickupSlot other : slotRepository.findBySlotDate(request.date())) {
+            if (other.getId().equals(currentId)) {
+                continue; // chính khung đang sửa
+            }
+            boolean overlap = request.startTime().isBefore(other.getEndTime())
+                    && other.getStartTime().isBefore(request.endTime());
+            if (overlap) {
+                throw new ApiException(HttpStatus.CONFLICT,
+                        "Trùng giờ với khung " + other.getStartTime() + " – " + other.getEndTime() + " cùng ngày");
+            }
         }
     }
 
@@ -119,5 +133,9 @@ public class SlotService {
         slot.setStartTime(request.startTime());
         slot.setEndTime(request.endTime());
         slot.setMaxOrders(request.maxOrders());
+        // Có gửi active thì mới đổi (VD nút "Đóng khung" gửi false), không gửi thì giữ nguyên
+        if (request.active() != null) {
+            slot.setActive(request.active());
+        }
     }
 }

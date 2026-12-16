@@ -104,14 +104,16 @@ Không có body. **200** → `{ "message": "Đã đăng xuất" }`. Sau đó dù
 ### 1.4 `GET /users/me` – Hồ sơ của tôi
 **200** → đối tượng `User`:
 ```json
-{ "id": 3, "phone": "0912345678", "fullName": "Nguyễn Văn A", "address": "12 Lê Lợi, Q1", "role": "CUSTOMER" }
+{ "id": 3, "phone": "0912345678", "fullName": "Nguyễn Văn A", "address": "12 Lê Lợi, Q1", "role": "CUSTOMER", "createdAt": "2026-12-14T20:15:30" }
 ```
+`createdAt` = ngày tạo tài khoản (FE hiện "Khách hàng từ 12/2026").
 
 ### 1.5 `PUT /users/me` – Sửa hồ sơ
 ```json
-{ "fullName": "Nguyễn Văn A", "address": "34 Hai Bà Trưng, Q3" }
+{ "fullName": "Nguyễn Văn A", "phone": "0912345678", "address": "34 Hai Bà Trưng, Q3" }
 ```
-**200** → `User` sau khi sửa. (Không đổi được SĐT.)
+`phone` bắt buộc, 10 số bắt đầu bằng 0. **200** → `User` sau khi sửa.
+**409** → `"Số điện thoại đã được tài khoản khác sử dụng"`. Đổi SĐT xong, lần sau đăng nhập bằng số mới (token đang dùng vẫn hợp lệ vì token lưu id).
 
 ---
 
@@ -119,22 +121,23 @@ Không có body. **200** → `{ "message": "Đã đăng xuất" }`. Sau đó dù
 
 Đối tượng `Service`:
 ```json
-{ "id": 1, "code": "GT01", "name": "Giặt thường", "unit": "kg", "unitPrice": 25000, "processingHours": 24, "active": true }
+{ "id": 1, "code": "GT01", "name": "Giặt thường", "category": "Giặt sấy", "unit": "kg", "unitPrice": 25000, "processingHours": 24, "active": true }
 ```
 
-### 2.1 `GET /services?keyword=giặt&includeInactive=false`
+### 2.1 `GET /services?keyword=giặt&includeInactive=false&category=Giặt sấy`
 | Tham số | Mặc định | Ý nghĩa |
 |---|---|---|
 | keyword | (trống) | Tìm theo tên, không phân biệt hoa thường |
 | includeInactive | false | `true` = lấy cả dịch vụ đã ngừng (cho màn hình quản lý của nhân viên) |
+| category | (trống) | Chỉ lấy dịch vụ thuộc nhóm này (khớp đúng tên nhóm) |
 
 **200** → `Service[]`
 
 ### 2.2 `POST /services` (STAFF) – Thêm
 ```json
-{ "code": "GK01", "name": "Giặt khô", "unit": "cái", "unitPrice": 50000, "processingHours": 48, "active": true }
+{ "code": "GK01", "name": "Giặt khô", "category": "Giặt khô & là", "unit": "cái", "unitPrice": 50000, "processingHours": 48, "active": true }
 ```
-Kiểm tra: code, name, unit bắt buộc; unitPrice > 0; processingHours > 0.
+Kiểm tra: code, name, unit bắt buộc; unitPrice > 0; processingHours > 0; `category` không bắt buộc (≤ 50 ký tự).
 **201** → `Service`. **409** → `"Mã dịch vụ đã tồn tại"`.
 
 ### 2.3 `PUT /services/{id}` (STAFF) – Sửa
@@ -149,22 +152,25 @@ Body giống 2.2. Muốn ngừng cung cấp thì gửi `"active": false`. **200*
 ```json
 {
   "id": 5, "date": "2026-12-15", "startTime": "08:00:00", "endTime": "10:00:00",
-  "maxOrders": 5, "bookedCount": 2, "remaining": 3, "available": true
+  "maxOrders": 5, "bookedCount": 2, "remaining": 3, "active": true, "available": true
 }
 ```
-`available = true` khi khung **chưa qua giờ bắt đầu và còn chỗ**. FE dùng trường này để bật/tắt nút chọn khung.
+`active = false` khi nhân viên đã **đóng khung**. `available = true` khi khung **đang mở, chưa qua giờ bắt đầu và còn chỗ**. FE dùng trường này để bật/tắt nút chọn khung.
 
 ### 3.1 `GET /slots?from=2026-12-15&to=2026-12-21`
 `from` mặc định là hôm nay, `to` mặc định là from + 7 ngày. Sắp theo ngày, giờ. **200** → `Slot[]`
 
 ### 3.2 `POST /slots` (STAFF) – Tạo
 ```json
-{ "date": "2026-12-15", "startTime": "08:00", "endTime": "10:00", "maxOrders": 5 }
+{ "date": "2026-12-15", "startTime": "08:00", "endTime": "10:00", "maxOrders": 5, "active": true }
 ```
+`active` không bắt buộc (tạo mới: mặc định mở).
 **201** → `Slot`. **400** → `"Giờ kết thúc phải sau giờ bắt đầu"` / `"Không thể tạo khung cho ngày đã qua"`.
+**409** → `"Trùng giờ với khung 08:00 – 10:00 cùng ngày"`.
 
 ### 3.3 `PUT /slots/{id}` (STAFF) – Sửa
-Body giống 3.2. **409** → `"Số đơn tối đa không được nhỏ hơn số đơn đã đặt (2)"`.
+Body giống 3.2. Không gửi `active` thì giữ nguyên; gửi `"active": false` = **đóng khung** (khách vẫn thấy nhưng không đặt được).
+**409** → `"Số đơn tối đa không được nhỏ hơn số đơn đã đặt (2)"` / trùng giờ như 3.2.
 
 ### 3.4 `DELETE /slots/{id}` (STAFF) – Xóa
 **200** → `{ "message": "Đã xóa khung nhận đồ" }`. **409** → `"Khung đã có đơn đặt, không thể xóa"`.
@@ -248,6 +254,7 @@ Danh sách trạng thái:
 | Mã | message |
 |---|---|
 | 404 | `Không tìm thấy khung nhận đồ` / `Không tìm thấy dịch vụ` |
+| 409 | `Khung giờ này đã đóng, vui lòng chọn khung khác` |
 | 409 | `Khung giờ này đã qua, vui lòng chọn khung khác` |
 | 409 | `Khung giờ này đã đủ số đơn, vui lòng chọn khung khác` |
 | 409 | `Dịch vụ "Giặt khô" hiện đã ngừng cung cấp` |

@@ -16,6 +16,9 @@ public interface PickupSlotRepository extends JpaRepository<PickupSlot, Long> {
     // VD: from = 15/12, to = 21/12 → các khung của 7 ngày đó.
     List<PickupSlot> findBySlotDateBetweenOrderBySlotDateAscStartTimeAsc(LocalDate from, LocalDate to);
 
+    // Các khung của ĐÚNG 1 ngày. Dùng để kiểm tra khung mới có trùng giờ khung cũ không.
+    List<PickupSlot> findBySlotDate(LocalDate date);
+
     /**
      * GIỮ CHỖ: tăng số đơn đã đặt lên 1, NHƯNG chỉ khi khung còn chỗ (R15).
      *

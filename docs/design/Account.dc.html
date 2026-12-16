@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>FreshFold — Tài khoản</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/freshfold/tokens.css">
+<link rel="stylesheet" href="ds/freshfold/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Paytone+One&amp;family=Varela+Round&amp;display=swap">
+<style>
+body{margin:0;background:#fffbea}
+a{color:#1b2a6b}a:hover{color:#121a4a}
+h1,h2,h3{font-weight:400;margin:0}
+.side a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;border:2px solid transparent}
+.side a:hover{border-color:#1b2a6b}
+</style>
+</helmet>
+<div class="ff" style="min-width: 0; overflow-x: hidden">
+
+<dc-import name="Header" active="account" user="Nguyễn Minh Anh" hint-size="100%,76px"></dc-import>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 96px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+ <aside class="side" style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+  <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px">
+   <span class="number-m" style="width: 52px; height: 52px; border-radius: 50%; background: #ff6fae; border: 2px solid #1b2a6b; display: grid; place-items: center; font-size: 22px">MA</span>
+   <span><span style="display: block">Nguyễn Minh Anh</span><span class="caption" style="color: #4b5384">Khách hàng từ 03/2026</span></span>
+  </div>
+  <a href="#profile" style="background: #ffe14d; border-color: #1b2a6b">Hồ sơ</a>
+  <a href="#addresses">Địa chỉ</a>
+  <a href="#history">Lịch sử dịch vụ</a>
+  <a href="Orders.dc.html">Đơn đang thực hiện</a>
+  <a href="Main.dc.html" style="color: #b42318">Đăng xuất</a>
+ </aside>
+
+ <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+  <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start"><span class="ff-tag">Tài khoản</span><h1 class="display-l" style="font-size: clamp(40px, 5vw, 56px)">Thông tin của bạn</h1></div>
+
+  <section id="profile" class="ff-card" style="display: flex; flex-direction: column; gap: 18px; margin-right: 8px">
+   <h2 class="title">Hồ sơ</h2>
+   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+    <label class="ff-field"><span class="ff-label">Họ và tên</span><input class="ff-input" value="Nguyễn Minh Anh"></label>
+    <label class="ff-field"><span class="ff-label">Số điện thoại</span><input class="ff-input" value="090 123 4567"><span class="ff-help">Chúng tôi nhắn tin cập nhật lấy và giao đồ qua số này.</span></label>
+    <label class="ff-field"><span class="ff-label">Email (không bắt buộc)</span><input class="ff-input" value="minhanh@example.com"></label>
+    <label class="ff-field"><span class="ff-label">Số điện thoại phụ (không bắt buộc)</span><input class="ff-input" placeholder="VD: 091 234 5678"></label>
+   </div>
+   <div style="display: flex; flex-wrap: wrap; gap: 12px"><button class="ff-btn ff-btn--primary">Lưu thay đổi</button><button class="ff-btn ff-btn--secondary">Hủy</button></div>
+  </section>
+
+  <section id="addresses" class="ff-card" style="display: flex; flex-direction: column; gap: 16px; margin-right: 8px">
+   <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px"><h2 class="title">Địa chỉ lấy &amp; giao đồ</h2><button class="ff-btn ff-btn--secondary ff-btn--sm">+ Thêm địa chỉ</button></div>
+   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 2px solid #1b2a6b; border-radius: 16px; background: #ffe3ef">
+     <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span>Nhà riêng</span><span class="ff-badge ff-badge--sun">Mặc định</span></div>
+     <span class="body-s" style="color: #4b5384">12 Lê Lợi, P. Bến Nghé, Quận 1, TP. Hồ Chí Minh</span>
+     <span class="caption" style="color: #4b5384">Ghi chú: mã cổng 1203</span>
+     <div style="display: flex; gap: 14px; margin-top: 4px" class="body-s"><a href="#addresses">Sửa</a></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 2px solid #e4e6f0; border-radius: 16px; background: #ffffff">
+     <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span>Văn phòng</span></div>
+     <span class="body-s" style="color: #4b5384">45 Nguyễn Huệ, tầng 8, Quận 1, TP. Hồ Chí Minh</span>
+     <span class="caption" style="color: #4b5384">Gửi tại lễ tân</span>
+     <div style="display: flex; gap: 14px; margin-top: 4px" class="body-s"><a href="#addresses">Sửa</a><a href="#addresses">Đặt làm mặc định</a><a href="#addresses" style="color: #b42318">Xóa</a></div>
+    </div>
+   </div>
+  </section>
+
+  <section id="history" style="display: flex; flex-direction: column; gap: 16px">
+   <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px"><h2 class="title">Lịch sử dịch vụ</h2><a class="body-s" href="Orders.dc.html">Xem tất cả đơn</a></div>
+   <div class="ff-tablewrap" style="overflow-x: auto">
+    <table class="ff-table" style="min-width: 640px">
+     <thead><tr><th>Mã đơn</th><th>Ngày</th><th>Dịch vụ</th><th>Trạng thái</th><th class="num">Tổng</th></tr></thead>
+     <tbody>
+      <tr><td><code>FF-2418</code></td><td>15/12</td><td>Giặt sấy gấp 5,2 kg<small>Ủi đồ, 5 cái</small></td><td><span class="ff-status ff-status--processing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"></path><path d="M20 4v5h-5"></path></svg>Đang xử lý</span></td><td class="num">133.600₫</td></tr>
+      <tr><td><code>FF-2412</code></td><td>12/12</td><td>Chăn đôi<small>Gối ×2</small></td><td><span class="ff-status ff-status--completed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Hoàn tất</span></td><td class="num">130.000₫</td></tr>
+      <tr><td><code>FF-2405</code></td><td>7/12</td><td>Giặt sấy gấp ~4 kg</td><td><span class="ff-status ff-status--cancelled"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Đã hủy</span></td><td class="num">—</td></tr>
+      <tr><td><code>FF-2391</code></td><td>28/11</td><td>Giặt sấy gấp 6,1 kg<small>Tẩy vết bẩn</small></td><td><span class="ff-status ff-status--completed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Hoàn tất</span></td><td class="num">119.800₫</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </section>
+ </div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1390}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

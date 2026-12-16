@@ -18,6 +18,10 @@ public record ServiceRequest(
         @Size(max = 100, message = "Tên dịch vụ tối đa 100 ký tự")
         String name,
 
+        // Nhóm dịch vụ: không bắt buộc. VD "Giặt sấy"
+        @Size(max = 50, message = "Nhóm dịch vụ tối đa 50 ký tự")
+        String category,
+
         @NotBlank(message = "Vui lòng nhập đơn vị tính")
         @Size(max = 20, message = "Đơn vị tính tối đa 20 ký tự")
         String unit,
