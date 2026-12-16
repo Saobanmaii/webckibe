@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="904" viewBox="0 0 1600 904" xmlns:xml="http://www.w3.org/XML/1998/namespace">
+  <title>Hình 5.2 – Sơ đồ trạng thái đơn dịch vụ</title>
+  <rect x="0" y="0" width="1600" height="904" rx="0" fill="#ffffff" stroke="none" stroke-width="0" />
+  <rect x="21.0" y="320" width="250" height="124" rx="24" fill="#f4f6f8" stroke="#323a41" stroke-width="2.8" />
+  <text transform="translate(146.0000 370.7650) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="37" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">Chờ nhận đồ</text>
+  <text transform="translate(146.0000 419.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">(PENDING)</text>
+  <rect x="330.0" y="320" width="238" height="124" rx="24" fill="#f4f6f8" stroke="#323a41" stroke-width="2.8" />
+  <text transform="translate(449.0000 370.7650) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="37" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">Đã nhận đồ</text>
+  <text transform="translate(449.0000 419.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">(RECEIVED)</text>
+  <rect x="634.0" y="320" width="282" height="124" rx="24" fill="#f4f6f8" stroke="#323a41" stroke-width="2.8" />
+  <text transform="translate(775.0000 370.7650) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="37" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">Đang xử lý</text>
+  <text transform="translate(775.0000 419.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">(PROCESSING)</text>
+  <rect x="976.0" y="320" width="228" height="124" rx="24" fill="#f4f6f8" stroke="#323a41" stroke-width="2.8" />
+  <text transform="translate(1090.0000 370.7650) scale(0.944882 1)" x="0" y="0" text-anchor="middle" font-size="37" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">Sẵn sàng trả</text>
+  <text transform="translate(1090.0000 419.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">(READY)</text>
+  <rect x="1262.0" y="320" width="250" height="124" rx="24" fill="#f4f6f8" stroke="#323a41" stroke-width="2.8" />
+  <text transform="translate(1387.0000 370.7650) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="37" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">Hoàn thành</text>
+  <text transform="translate(1387.0000 419.0750) scale(0.958009 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">(COMPLETED)</text>
+  <circle cx="73" cy="70" r="18" fill="#171c21" stroke="#171c21" stroke-width="2.6" />
+  <polyline points="73,89 73,318" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="65.96,302.0 73,318 80.04,302.0" fill="none" stroke="#323a41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(390.5625 82.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">khách đặt lịch / giữ 1 chỗ của khung</text>
+  <polyline points="271.0,382 330.0,382" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="314.0,389.04 330.0,382 314.0,374.96" fill="none" stroke="#323a41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(300.5000 239.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">nhân viên</text>
+  <text transform="translate(300.5000 282.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">chuyển bước</text>
+  <polyline points="568.0,382 634.0,382" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="618.0,389.04 634.0,382 618.0,374.96" fill="none" stroke="#323a41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(601.0000 239.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">nhân viên</text>
+  <text transform="translate(601.0000 282.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">chuyển bước</text>
+  <polyline points="916.0,382 976.0,382" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="960.0,389.04 976.0,382 960.0,374.96" fill="none" stroke="#323a41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(946.0000 239.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">nhân viên</text>
+  <text transform="translate(946.0000 282.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">chuyển bước</text>
+  <polyline points="1204.0,382 1262.0,382" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1246.0,389.04 1262.0,382 1246.0,374.96" fill="none" stroke="#323a41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(1274.0000 239.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">nhân viên chuyển bước</text>
+  <text transform="translate(1274.0000 282.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">/ ghi completed_at</text>
+  <polyline points="1512,382 1540,382" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1527.0,387.72 1540,382 1527.0,376.28" fill="none" stroke="#323a41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="1567" cy="382" r="25" fill="#ffffff" stroke="#171c21" stroke-width="3.3" />
+  <circle cx="1567" cy="382" r="15" fill="#171c21" stroke="#171c21" stroke-width="0" />
+  <rect x="21.0" y="691" width="250" height="124" rx="24" fill="#f4f6f8" stroke="#323a41" stroke-width="2.8" />
+  <text transform="translate(146.0000 741.7650) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="37" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">Đã hủy</text>
+  <text transform="translate(146.0000 790.0750) scale(0.989823 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">(CANCELLED)</text>
+  <polyline points="146,445 146,690" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="138.96,674.0 146,690 153.04,674.0" fill="none" stroke="#323a41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(256.8750 527.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">khách hủy</text>
+  <text transform="translate(342.4375 574.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">[đơn của chính mình]</text>
+  <text transform="translate(277.3125 621.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">/ trả lại 1 chỗ</text>
+  <polyline points="271,753 357,753" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="341.0,760.04 357,753 341.0,745.96" fill="none" stroke="#323a41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="384" cy="753" r="25" fill="#ffffff" stroke="#171c21" stroke-width="3.3" />
+  <circle cx="384" cy="753" r="15" fill="#171c21" stroke="#171c21" stroke-width="0" />
+  <path d="M555 520 H1540 L1573 553 V863 H555 Z" fill="#f4f6f8" stroke="#323a41" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M1540 520 v33 h33 Z" fill="#e1e5e9" stroke="#323a41" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(1064.0000 610.9550) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="39" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">Chỉ được chuyển sang đúng 1 bước kế tiếp</text>
+  <text transform="translate(1064.0000 673.9550) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="39" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">(OrderStatus.next()); sai bước → 409.</text>
+  <text transform="translate(1064.0000 736.9550) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="39" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">Mỗi lần đổi lưu 1 dòng order_histories</text>
+  <text transform="translate(1064.0000 799.9550) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="39" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">(trạng thái, ghi chú, người đổi, thời điểm).</text>
+</svg>

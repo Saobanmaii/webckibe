@@ -1,0 +1,220 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" xmlns:xml="http://www.w3.org/XML/1998/namespace">
+  <title>Hình 3.2 – Kiến trúc phân tầng của back-end</title>
+  <rect x="0" y="0" width="1600" height="1200" rx="0" fill="#ffffff" stroke="none" stroke-width="0" />
+  <polyline points="185,15 185.0,60.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="177.96,60.0 185,76 192.04,60.0" fill="#323a41" stroke="#323a41" stroke-width="1.5" />
+  <text transform="translate(413.4326 50.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">HTTP request từ giao diện</text>
+  <rect x="24" y="126" width="931" height="127" rx="0" fill="#ffffff" stroke="#323a41" stroke-width="2.4" />
+  <rect x="24" y="77" width="322" height="49" rx="0" fill="#dfedf3" stroke="#323a41" stroke-width="2.4" />
+  <text transform="translate(185.0000 113.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">security, config</text>
+  <text transform="translate(501.1250 114.1100) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="38" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">Bộ lọc bảo mật</text>
+  <text transform="translate(490.0000 174.0750) scale(0.960000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">JwtAuthFilter, SecurityConfig</text>
+  <polyline points="45,195 933,195" fill="none" stroke="#a6adb3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(490.0000 236.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#323a41" xml:space="preserve">đọc token, kiểm tra vai trò theo URL</text>
+  <polyline points="185.0,253.0 185.0,265.3333333333333" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="185.0,274.3333333333333 185.0,286.6666666666667" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="185.0,295.6666666666667 185.0,308.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="177.96,292.0 185,308 192.04,292.0" fill="none" stroke="#323a41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(253.7500 292.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">«use»</text>
+  <rect x="24" y="358" width="931" height="169" rx="0" fill="#ffffff" stroke="#323a41" stroke-width="2.4" />
+  <rect x="24" y="309" width="322" height="49" rx="0" fill="#dfedf3" stroke="#323a41" stroke-width="2.4" />
+  <text transform="translate(185.0000 345.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">controller</text>
+  <text transform="translate(506.4375 346.1100) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="38" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">Tầng Controller</text>
+  <text transform="translate(490.0000 406.0750) scale(0.892984 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">AuthController, UserController, CatalogController, SlotController,</text>
+  <text transform="translate(490.0000 448.0750) scale(0.960000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">OrderController, StaffOrderController, StatsController</text>
+  <polyline points="45,469 933,469" fill="none" stroke="#a6adb3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(490.0000 510.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#323a41" xml:space="preserve">nhận request, @Valid kiểm tra DTO</text>
+  <polyline points="185.0,527.0 185.0,539.3333333333334" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="185.0,548.3333333333334 185.0,560.6666666666666" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="185.0,569.6666666666666 185.0,582.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="177.96,566.0 185,582 192.04,566.0" fill="none" stroke="#323a41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(253.7500 566.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">«use»</text>
+  <rect x="24" y="632" width="931" height="169" rx="0" fill="#ffffff" stroke="#323a41" stroke-width="2.4" />
+  <rect x="24" y="583" width="322" height="49" rx="0" fill="#dfedf3" stroke="#323a41" stroke-width="2.4" />
+  <text transform="translate(185.0000 619.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">service</text>
+  <text transform="translate(483.2500 620.1100) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="38" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">Tầng Service</text>
+  <text transform="translate(490.0000 680.0750) scale(0.960000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">AuthService, UserService, CatalogService,</text>
+  <text transform="translate(490.0000 722.0750) scale(0.960000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">SlotService, OrderService, StatsService</text>
+  <polyline points="45,743 933,743" fill="none" stroke="#a6adb3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(490.0000 784.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#323a41" xml:space="preserve">quy tắc nghiệp vụ, @Transactional</text>
+  <polyline points="185.0,801.0 185.0,813.3333333333334" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="185.0,822.3333333333334 185.0,834.6666666666666" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="185.0,843.6666666666666 185.0,856.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="177.96,840.0 185,856 192.04,840.0" fill="none" stroke="#323a41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(253.7500 840.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">«use»</text>
+  <rect x="24" y="906" width="931" height="169" rx="0" fill="#ffffff" stroke="#323a41" stroke-width="2.4" />
+  <rect x="24" y="857" width="322" height="49" rx="0" fill="#dfedf3" stroke="#323a41" stroke-width="2.4" />
+  <text transform="translate(185.0000 893.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">repository</text>
+  <text transform="translate(514.9375 894.1100) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="38" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">Tầng Repository</text>
+  <text transform="translate(490.0000 954.0750) scale(0.960000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">UserRepository, LaundryServiceRepository,</text>
+  <text transform="translate(490.0000 996.0750) scale(0.960000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">PickupSlotRepository, ServiceOrderRepository</text>
+  <polyline points="45,1017 933,1017" fill="none" stroke="#a6adb3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(490.0000 1058.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#323a41" xml:space="preserve">Spring Data JPA, @Query JPQL</text>
+  <polyline points="185.0,1075.0 185.0,1084.3333333333333" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="185.0,1093.3333333333333 185.0,1102.6666666666667" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="185.0,1111.6666666666667 185.0,1121.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="177.96,1105.0 185,1121 192.04,1105.0" fill="none" stroke="#323a41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(253.7500 1110.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">«use»</text>
+  <path d="M36 1132 A149.0 10 0 0 1 334 1132 V1180 a149.0 10 0 0 1 -298 0 Z" fill="#f4f6f8" stroke="#323a41" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M36 1132 a149.0 10 0 0 0 298 0" fill="#ffffff" stroke="#323a41" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(185.0000 1174.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">MySQL 8</text>
+  <rect x="1097" y="169" width="441" height="261" rx="0" fill="#ffffff" stroke="#323a41" stroke-width="2.4" />
+  <rect x="1097" y="120" width="229" height="49" rx="0" fill="#dfedf3" stroke="#323a41" stroke-width="2.4" />
+  <text transform="translate(1211.5000 156.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">exception</text>
+  <text transform="translate(1317.0000 231.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">GlobalExceptionHandler</text>
+  <text transform="translate(1317.0000 284.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">– bắt ApiException</text>
+  <text transform="translate(1317.0000 337.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">→ JSON lỗi</text>
+  <text transform="translate(1317.0000 390.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">{status, message, errors}</text>
+  <rect x="1097" y="650" width="479" height="425" rx="0" fill="#ffffff" stroke="#323a41" stroke-width="2.4" />
+  <rect x="1097" y="601" width="242" height="49" rx="0" fill="#dfedf3" stroke="#323a41" stroke-width="2.4" />
+  <text transform="translate(1218.0000 637.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">entity / dto</text>
+  <text transform="translate(1336.5000 740.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">User, LaundryService,</text>
+  <text transform="translate(1336.5000 806.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">PickupSlot, ServiceOrder,</text>
+  <text transform="translate(1336.5000 872.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">OrderItem, OrderHistory,</text>
+  <text transform="translate(1336.5000 938.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">OrderStatus;</text>
+  <text transform="translate(1336.5000 1004.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">*Request / *Response</text>
+  <polyline points="955.0,387.0 963.25,387.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="972.25,387.0 980.5,387.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="989.5,387.0 997.75,387.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1006.75,387.0 1015.0,387.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1015.0,387.0 1015.0,376.7647058823529" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1015.0,367.7647058823529 1015.0,357.52941176470586" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1015.0,348.52941176470586 1015.0,338.29411764705884" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1015.0,329.29411764705884 1015.0,319.05882352941177" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1015.0,310.05882352941177 1015.0,299.8235294117647" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1015.0,290.8235294117647 1015.0,280.5882352941177" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1015.0,271.5882352941177 1015.0,261.3529411764706" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1015.0,252.3529411764706 1015.0,242.11764705882354" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1015.0,233.11764705882354 1015.0,222.88235294117646" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1015.0,213.88235294117646 1015.0,203.64705882352942" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1015.0,194.64705882352942 1015.0,184.41176470588238" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1015.0,175.4117647058824 1015.0,165.1764705882353" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1015.0,156.1764705882353 1015.0,145.94117647058826" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1015.0,136.94117647058826 1015.0,126.70588235294122" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1015.0,117.70588235294122 1015.0,107.47058823529414" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1015.0,98.47058823529414 1015.0,88.23529411764707" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1015.0,79.23529411764707 1015.0,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1015.0,69.0 1025.0333333333333,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1034.0333333333333,69.0 1044.0666666666666,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1053.0666666666666,69.0 1063.1,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1072.1,69.0 1082.1333333333334,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1091.1333333333334,69.0 1101.1666666666667,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1110.1666666666667,69.0 1120.2,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1129.2,69.0 1139.2333333333333,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1148.2333333333333,69.0 1158.2666666666667,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1167.2666666666667,69.0 1177.3,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1186.3,69.0 1196.3333333333333,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1205.3333333333333,69.0 1215.3666666666668,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1224.3666666666668,69.0 1234.4,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1243.4,69.0 1253.4333333333334,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1262.4333333333334,69.0 1272.4666666666667,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1281.4666666666667,69.0 1291.5,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1300.5,69.0 1310.5333333333333,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1319.5333333333333,69.0 1329.5666666666666,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1338.5666666666666,69.0 1348.6,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1357.6,69.0 1367.6333333333334,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1376.6333333333334,69.0 1386.6666666666667,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1395.6666666666667,69.0 1405.7,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1414.7,69.0 1424.7333333333333,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1433.7333333333333,69.0 1443.7666666666667,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1452.7666666666667,69.0 1462.8000000000002,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1471.8000000000002,69.0 1481.8333333333335,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1490.8333333333335,69.0 1500.8666666666668,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1509.8666666666668,69.0 1519.9,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1528.9,69.0 1538.9333333333334,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1547.9333333333334,69.0 1557.9666666666667,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1566.9666666666667,69.0 1577.0,69.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,69.0 1577.0,79.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,88.0 1577.0,98.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,107.0 1577.0,117.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,126.0 1577.0,136.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,145.0 1577.0,155.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,164.0 1577.0,174.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,183.0 1577.0,193.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,202.0 1577.0,212.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,221.0 1577.0,231.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,240.0 1577.0,250.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,259.0 1577.0,269.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,278.0 1577.0,288.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,297.0 1577.0,307.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,316.0 1577.0,326.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,335.0 1577.0,345.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,354.0 1577.0,364.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,373.0 1577.0,383.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,392.0 1577.0,402.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,411.0 1577.0,421.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,430.0 1577.0,440.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,449.0 1577.0,459.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,468.0 1577.0,478.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,487.0 1577.0,497.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,506.0 1577.0,516.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,525.0 1577.0,535.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,544.0 1577.0,554.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1577.0,554.0 1567.75,554.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1558.75,554.0 1549.5,554.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1540.5,554.0 1531.25,554.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1522.25,554.0 1513.0,554.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1504.0,554.0 1494.75,554.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1485.75,554.0 1476.5,554.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1467.5,554.0 1458.25,554.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1449.25,554.0 1440.0,554.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1440.0,554.0 1440.0,565.8" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1440.0,574.8 1440.0,586.6" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1440.0,595.6 1440.0,607.4" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1440.0,616.4 1440.0,628.2" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1440.0,637.2 1440.0,649.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1432.96,633.0 1440,649 1447.04,633.0" fill="none" stroke="#323a41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(1296.0000 50.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">«use»</text>
+  <polyline points="955.0,472.0 964.4,472.0" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="973.4,472.0 982.8,472.0" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="991.8,472.0 1001.2,472.0" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1010.2,472.0 1019.6,472.0" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1028.6,472.0 1038.0,472.0" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1038.0,472.0 1038.0,482.6" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1038.0,491.6 1038.0,502.2" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1038.0,511.2 1038.0,521.8" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1038.0,530.8 1038.0,541.4" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1038.0,550.4 1038.0,561.0" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1038.0,570.0 1038.0,580.6" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1038.0,589.6 1038.0,600.2" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1038.0,609.2 1038.0,619.8" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1038.0,628.8 1038.0,639.4" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1038.0,648.4 1038.0,659.0" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1038.0,659.0 1028.6,659.0" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1019.6,659.0 1010.2,659.0" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1001.2,659.0 991.8,659.0" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="982.8,659.0 973.4,659.0" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="964.4,659.0 955.0,659.0" fill="none" stroke="#323a41" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1038.0,472.0 1038.0,463.4" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1038.0,454.4 1038.0,445.8" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1038.0,436.8 1038.0,428.2" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1038.0,419.2 1038.0,410.6" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1038.0,401.6 1038.0,393.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1038.0,393.0 1046.0,393.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1055.0,393.0 1063.0,393.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1072.0,393.0 1080.0,393.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1089.0,393.0 1097.0,393.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1081.0,400.04 1097,393 1081.0,385.96" fill="none" stroke="#323a41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(1201.1729 496.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">ném ApiException</text>
+  <polyline points="955.0,736.0 964.875,736.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="973.875,736.0 983.75,736.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="992.75,736.0 1002.625,736.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1011.625,736.0 1021.5,736.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1030.5,736.0 1040.375,736.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1049.375,736.0 1059.25,736.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1068.25,736.0 1078.125,736.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1087.125,736.0 1097.0,736.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1081.0,743.04 1097,736 1081.0,728.96" fill="none" stroke="#323a41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(1026.0000 718.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">«use»</text>
+  <polyline points="955.0,965.0 964.875,965.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="973.875,965.0 983.75,965.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="992.75,965.0 1002.625,965.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1011.625,965.0 1021.5,965.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1030.5,965.0 1040.375,965.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1049.375,965.0 1059.25,965.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1068.25,965.0 1078.125,965.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1087.125,965.0 1097.0,965.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="1081.0,972.04 1097,965 1081.0,957.96" fill="none" stroke="#323a41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(1026.0000 947.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">«use»</text>
+</svg>

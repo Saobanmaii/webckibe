@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" xmlns:xml="http://www.w3.org/XML/1998/namespace">
+  <title>Hình 3.1 – Kiến trúc tổng thể</title>
+  <rect x="0" y="0" width="1600" height="1200" rx="0" fill="#ffffff" stroke="none" stroke-width="0" />
+  <polyline points="385,182 385,139 1215,139 1215,182" fill="none" stroke="#323a41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(800.0000 39.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">HTTP/REST – JSON</text>
+  <text transform="translate(800.0000 80.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">Authorization: Bearer &lt;JWT&gt;</text>
+  <text transform="translate(800.0000 121.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">CORS: localhost:5173</text>
+  <path d="M24 200 l29 -21.169999999999998 h706 l-29 21.169999999999998 Z" fill="#ffffff" stroke="#323a41" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M730 200 l29 -21.169999999999998 v660 l-29 21.169999999999998 Z" fill="#e1e5e9" stroke="#323a41" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="24" y="200" width="706" height="660" rx="0" fill="#f4f6f8" stroke="#323a41" stroke-width="2.4" />
+  <text transform="translate(377.0000 247.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">«device»</text>
+  <text transform="translate(377.0000 296.1450) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="41" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">Máy người dùng</text>
+  <path d="M48 338 l18 -13.14 h640 l-18 13.14 Z" fill="#ffffff" stroke="#323a41" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M688 338 l18 -13.14 v497 l-18 13.14 Z" fill="#e1e5e9" stroke="#323a41" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="48" y="338" width="640" height="497" rx="0" fill="#ffffff" stroke="#323a41" stroke-width="2.4" />
+  <text transform="translate(368.0000 387.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">«executionEnvironment»</text>
+  <text transform="translate(368.0000 448.1100) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="38" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">Trình duyệt web</text>
+  <rect x="68" y="488" width="600" height="222" rx="0" fill="#ffffff" stroke="#323a41" stroke-width="2.4" />
+  <rect x="69.4" y="489.4" width="597.2" height="61" rx="0" fill="#dfedf3" stroke="none" stroke-width="0" />
+  <polyline points="68,551 668,551" fill="none" stroke="#323a41" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="619" y="501" width="31" height="37" rx="0" fill="#ffffff" stroke="#323a41" stroke-width="2" />
+  <rect x="612" y="507" width="14" height="9" rx="0" fill="#ffffff" stroke="#323a41" stroke-width="1.9" />
+  <rect x="612" y="523" width="14" height="9" rx="0" fill="#ffffff" stroke="#323a41" stroke-width="1.9" />
+  <text transform="translate(347.0000 532.4200) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="36" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">Giao diện React 19 (SPA)</text>
+  <text transform="translate(368.0000 596.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">React Router 7 – điều hướng</text>
+  <text transform="translate(368.0000 642.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">AuthContext – lưu token/user</text>
+  <text transform="translate(368.0000 688.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">api.js (axios) – gắn Bearer token</text>
+  <polyline points="368,710 368,740" fill="none" stroke="#323a41" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="11 8" />
+  <path d="M68 740 H646 L668 762 V812 H68 Z" fill="#f4f6f8" stroke="#323a41" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M646 740 v22 h22 Z" fill="#e1e5e9" stroke="#323a41" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(365.0000 789.0750) scale(0.979069 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">Vite dev server: http://localhost:5173</text>
+  <path d="M839 200 l29 -21.169999999999998 h706 l-29 21.169999999999998 Z" fill="#ffffff" stroke="#323a41" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M1545 200 l29 -21.169999999999998 v660 l-29 21.169999999999998 Z" fill="#e1e5e9" stroke="#323a41" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="839" y="200" width="706" height="660" rx="0" fill="#f4f6f8" stroke="#323a41" stroke-width="2.4" />
+  <text transform="translate(1192.0000 247.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">«device»</text>
+  <text transform="translate(1192.0000 296.1450) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="41" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">Máy chủ ứng dụng</text>
+  <path d="M863 338 l18 -13.14 h640 l-18 13.14 Z" fill="#ffffff" stroke="#323a41" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M1503 338 l18 -13.14 v497 l-18 13.14 Z" fill="#e1e5e9" stroke="#323a41" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="863" y="338" width="640" height="497" rx="0" fill="#ffffff" stroke="#323a41" stroke-width="2.4" />
+  <text transform="translate(1183.0000 387.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">«executionEnvironment»</text>
+  <text transform="translate(1183.0000 429.2650) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="37" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">JVM 17 – Spring Boot 4.2</text>
+  <text transform="translate(1183.0000 470.2650) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="37" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">(Tomcat nhúng)</text>
+  <rect x="883" y="488" width="600" height="324" rx="0" fill="#ffffff" stroke="#323a41" stroke-width="2.4" />
+  <rect x="884.4" y="489.4" width="597.2" height="61" rx="0" fill="#dfedf3" stroke="none" stroke-width="0" />
+  <polyline points="883,551 1483,551" fill="none" stroke="#323a41" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="1434" y="501" width="31" height="37" rx="0" fill="#ffffff" stroke="#323a41" stroke-width="2" />
+  <rect x="1427" y="507" width="14" height="9" rx="0" fill="#ffffff" stroke="#323a41" stroke-width="1.9" />
+  <rect x="1427" y="523" width="14" height="9" rx="0" fill="#ffffff" stroke="#323a41" stroke-width="1.9" />
+  <text transform="translate(1162.0000 532.0750) scale(0.847644 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">REST API /api – http://localhost:8080</text>
+  <text transform="translate(1183.0000 621.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">Spring Security + JWT</text>
+  <text transform="translate(1183.0000 689.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">Controller → Service → Repository</text>
+  <text transform="translate(1183.0000 757.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">Spring Data JPA (Hibernate)</text>
+  <polyline points="1192,861 1192,969" fill="none" stroke="#323a41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(1018.9375 919.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">JDBC – cổng 3306</text>
+  <path d="M177 974 A623.0 24 0 0 1 1423 974 V1156 a623.0 24 0 0 1 -1246 0 Z" fill="#f4f6f8" stroke="#323a41" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M177 974 a623.0 24 0 0 0 1246 0" fill="#ffffff" stroke="#323a41" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text transform="translate(800.0000 1043.4550) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="39" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">«database»  MySQL 8 – CSDL giat_la</text>
+  <text transform="translate(800.0000 1100.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">6 bảng: users, laundry_services, pickup_slots,</text>
+  <text transform="translate(800.0000 1144.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">service_orders, order_items, order_histories</text>
+</svg>
