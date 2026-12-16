@@ -158,12 +158,12 @@ export default function StaffOrders() {
       <div className="row" style={{ gap: 20 }}>
         {/* Bảng đơn */}
         <div className="ff-tablewrap col-main" style={{ overflowX: 'auto', display: 'block' }}>
-          <table className="ff-table" style={{ minWidth: 760 }}>
+          {/* nowrap: chữ trong ô không xuống dòng; bảng hẹp thì cuộn ngang */}
+          <table className="ff-table nowrap">
             <thead>
               <tr>
                 <th>Mã đơn</th>
                 <th>Khách hàng</th>
-                <th>Dịch vụ</th>
                 <th>Nhận đồ</th>
                 <th>Trạng thái</th>
                 <th className="num">Tổng</th>
@@ -178,10 +178,6 @@ export default function StaffOrders() {
                     <button className="link-btn" onClick={() => selectOrder(o.id)}><code>{o.code}</code></button>
                   </td>
                   <td>{o.customer.fullName}<small>{o.customer.phone}</small></td>
-                  <td>
-                    {o.items[0].serviceName}
-                    <small>{o.items.map((i) => formatNumber(i.quantity) + ' ' + i.unit).join(' · ')}</small>
-                  </td>
                   <td>{formatDate(o.slot.date)}<small>{formatTime(o.slot.startTime)} – {formatTime(o.slot.endTime)}</small></td>
                   <td><StatusBadge status={o.status} label={o.statusLabel} /></td>
                   <td className="num">{formatMoney(o.totalAmount)}</td>
@@ -201,7 +197,7 @@ export default function StaffOrders() {
         </div>
 
         {/* Chi tiết đơn đang chọn */}
-        <aside className="col-side ff-card ff-card--flat">
+        <aside className="col-side ff-card ff-card--flat" style={{ flex: '1 1 300px', maxWidth: 360 }}>
           {!selected && <p className="muted">Bấm vào mã đơn để xem chi tiết.</p>}
 
           {selected && (

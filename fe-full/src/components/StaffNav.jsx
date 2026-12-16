@@ -70,7 +70,7 @@ export default function StaffNav() {
         </span>
         <span style={{ flex: 1, minWidth: 0 }}>
           <span style={{ display: 'block', fontSize: 14, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{user.fullName}</span>
-          <span style={{ display: 'block', fontSize: 12, color: 'var(--Navy-200)' }}>Nhân viên cửa hàng</span>
+          <span style={{ display: 'block', fontSize: 12, color: 'var(--Navy-200)' }}>Nhân viên</span>
         </span>
         <button className="icon-btn" onClick={handleLogout} title="Đăng xuất" aria-label="Đăng xuất"><IconLogout /></button>
       </div>

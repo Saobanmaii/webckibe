@@ -430,7 +430,7 @@ Chụp từ web đang chạy (BE 8080, FE 5173, dữ liệu `giat_la.sql`), màn
 
 ### 7.1. Chiến lược kiểm thử
 Ba cách, đều chạy trên ứng dụng thật (BE + MySQL), ngày 16/12/2026:
-1. **Kiểm thử API tự động** (script Node.js gọi 20 API, tạo dữ liệu thử riêng rồi dọn sạch): **75 tình huống, 75 đạt**, bao phủ R1–R23.
+1. **Kiểm thử API tự động** (script Node.js gọi 20 API, tạo dữ liệu thử riêng rồi dọn sạch): **76 tình huống, 76 đạt**, bao phủ R1–R23.
 2. **Kiểm thử giao diện** (Chrome không giao diện bấm như người dùng: đặt lịch → xem → hủy; nhân viên chuyển trạng thái, đóng/mở khung…): **29 tình huống, 29 đạt, 0 lỗi JavaScript**.
 3. **Kiểm tra toàn vẹn dữ liệu** bằng 17 câu SQL (số đã đặt = số đơn chưa hủy, tổng tiền = tổng dòng, trạng thái = dòng lịch sử cuối, mật khẩu đã băm…): **17/17 đúng**.
 4. Thủ công: file `api-test.http` (IntelliJ) chạy lần lượt từng request.
@@ -465,13 +465,13 @@ Ba cách, đều chạy trên ứng dụng thật (BE + MySQL), ngày 16/12/2026
 | Nhóm kiểm thử | Số tình huống | Đạt | Thất bại |
 |---|---|---|---|
 | API – xác thực, đăng xuất, hồ sơ, định dạng lỗi | 17 | 17 | 0 |
-| API – dịch vụ, khung nhận đồ (gồm đóng/mở, trùng giờ) | 26 | 26 | 0 |
+| API – dịch vụ, tìm kiếm, khung nhận đồ (đóng/mở, trùng giờ) | 27 | 27 | 0 |
 | API – đặt đơn, trạng thái, hủy, lọc, thống kê | 32 | 32 | 0 |
 | Giao diện (bấm thật trên trình duyệt) | 29 | 29 | 0 |
 | Toàn vẹn dữ liệu (SQL) | 17 | 17 | 0 |
-| **Tổng** | **121** | **121** | **0** |
+| **Tổng** | **122** | **122** | **0** |
 
-Hình 7.1: ảnh màn hình kết quả chạy kiểm thử (terminal "KẾT QUẢ: 75/75 đạt").
+Hình 7.1: ảnh màn hình kết quả chạy kiểm thử (terminal "KẾT QUẢ: 76/76 đạt").
 
 ---
 

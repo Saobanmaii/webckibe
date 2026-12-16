@@ -35,3 +35,7 @@ out/
 
 ### VS Code ###
 .vscode/
+
+# Kiểm thử: file sinh ra khi chạy
+tests/chrome-*/
+tests/don-du-lieu-thu.sql

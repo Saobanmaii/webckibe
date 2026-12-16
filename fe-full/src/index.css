@@ -143,6 +143,9 @@ p { margin: 0; }
 .bar__fill { height: 100%; background: var(--Pink); }
 .bar__fill.full { background: var(--Navy); }
 
+/* Bảng không cho chữ xuống dòng (VD bảng đơn của nhân viên) */
+.ff-table.nowrap th, .ff-table.nowrap td { white-space: nowrap; }
+
 /* Dòng đang chọn trong bảng */
 .ff-table tr.selected td { background: var(--Sun-100); }
 
