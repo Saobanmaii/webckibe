@@ -3,10 +3,11 @@ package com.kiettran.cuoikiweb.service;
 import com.kiettran.cuoikiweb.dto.SlotRequest;
 import com.kiettran.cuoikiweb.dto.SlotResponse;
 import com.kiettran.cuoikiweb.entity.PickupSlot;
-import com.kiettran.cuoikiweb.exception.ApiException;
+import com.kiettran.cuoikiweb.exception.BadRequestException;
+import com.kiettran.cuoikiweb.exception.ConflictException;
+import com.kiettran.cuoikiweb.exception.NotFoundException;
 import com.kiettran.cuoikiweb.repository.PickupSlotRepository;
 import com.kiettran.cuoikiweb.repository.ServiceOrderRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,7 +37,7 @@ public class SlotService {
             to = from.plusDays(7);
         }
         if (to.isBefore(from)) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "Ngày kết thúc phải sau ngày bắt đầu");
+            throw new BadRequestException("Ngày kết thúc phải sau ngày bắt đầu");
         }
 
         List<SlotResponse> result = new ArrayList<>();
@@ -63,8 +64,7 @@ public class SlotService {
 
         // R10: không giảm số đơn tối đa xuống thấp hơn số đơn đã đặt
         if (request.getMaxOrders() < slot.getBookedCount()) {
-            throw new ApiException(HttpStatus.CONFLICT,
-                    "Số đơn tối đa không được nhỏ hơn số đơn đã đặt (" + slot.getBookedCount() + ")");
+            throw new ConflictException("Số đơn tối đa không được nhỏ hơn số đơn đã đặt (" + slot.getBookedCount() + ")");
         }
 
         copyFromRequest(slot, request);
@@ -77,14 +77,14 @@ public class SlotService {
     public void delete(Long id) {
         PickupSlot slot = getOrThrow(id);
         if (orderRepository.existsBySlotId(id)) {
-            throw new ApiException(HttpStatus.CONFLICT, "Khung đã có đơn đặt, không thể xóa");
+            throw new ConflictException("Khung đã có đơn đặt, không thể xóa");
         }
         slotRepository.delete(slot);
     }
 
     public PickupSlot getOrThrow(Long id) {
         return slotRepository.findById(id)
-                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Không tìm thấy khung nhận đồ"));
+                .orElseThrow(() -> new NotFoundException("Không tìm thấy khung nhận đồ"));
     }
 
     /**
@@ -95,7 +95,7 @@ public class SlotService {
     public void reserve(Long slotId) {
         int updated = slotRepository.reserve(slotId);
         if (updated == 0) {
-            throw new ApiException(HttpStatus.CONFLICT, "Khung giờ này đã đủ số đơn, vui lòng chọn khung khác");
+            throw new ConflictException("Khung giờ này đã đủ số đơn, vui lòng chọn khung khác");
         }
     }
 
@@ -107,10 +107,10 @@ public class SlotService {
     // R8: giờ kết thúc > giờ bắt đầu, không tạo khung cho ngày đã qua, không trùng giờ khung khác cùng ngày
     private void validate(SlotRequest request, Long currentId) {
         if (!request.getEndTime().isAfter(request.getStartTime())) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "Giờ kết thúc phải sau giờ bắt đầu");
+            throw new BadRequestException("Giờ kết thúc phải sau giờ bắt đầu");
         }
         if (request.getDate().isBefore(LocalDate.now())) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "Không thể tạo khung cho ngày đã qua");
+            throw new BadRequestException("Không thể tạo khung cho ngày đã qua");
         }
 
         // 2 khoảng giờ TRÙNG nhau khi: đầu khung này < cuối khung kia VÀ đầu khung kia < cuối khung này
@@ -122,8 +122,7 @@ public class SlotService {
             boolean overlap = request.getStartTime().isBefore(other.getEndTime())
                     && other.getStartTime().isBefore(request.getEndTime());
             if (overlap) {
-                throw new ApiException(HttpStatus.CONFLICT,
-                        "Trùng giờ với khung " + other.getStartTime() + " – " + other.getEndTime() + " cùng ngày");
+                throw new ConflictException("Trùng giờ với khung " + other.getStartTime() + " – " + other.getEndTime() + " cùng ngày");
             }
         }
     }

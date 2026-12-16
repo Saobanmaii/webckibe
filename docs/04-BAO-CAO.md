@@ -317,7 +317,7 @@ int reserve(@Param("id") Long id);
 
 // SlotService.reserve
 int updated = slotRepository.reserve(slotId);
-if (updated == 0) throw new ApiException(HttpStatus.CONFLICT,
+if (updated == 0) throw new ConflictException(
         "Khung giờ này đã đủ số đơn, vui lòng chọn khung khác");
 ```
 Nguồn: `repository/PickupSlotRepository.java`, `service/SlotService.java`, gọi trong `OrderService.createOrder`.
@@ -342,7 +342,7 @@ sequenceDiagram
 #### 5.2.2. Lưu đơn giá tại thời điểm đặt
 - **Vấn đề:** đơn đặt lúc giá 25.000₫/kg; tuần sau cửa hàng tăng lên 30.000₫. Nếu đơn chỉ lưu `service_id` rồi lấy giá từ bảng dịch vụ thì tổng tiền đơn cũ tự đổi.
 - **Giải pháp:** mỗi dòng `order_items` **chụp lại** tên, đơn vị, đơn giá hiện hành lúc đặt; `line_total = đơn giá × số lượng` (làm tròn VNĐ); `total_amount` = tổng các dòng. Tạm tính (`/orders/estimate`) dùng chung hàm `buildItems` nên giá tạm tính = giá lưu vào đơn.
-- **Hiện thực:** `OrderService.buildItems` – `item.setUnitPrice(service.getUnitPrice()); item.setLineTotal(service.getUnitPrice().multiply(r.quantity()).setScale(0, HALF_UP));`
+- **Hiện thực:** `OrderService.buildItems` – `item.setUnitPrice(service.getUnitPrice()); item.setLineTotal(service.getUnitPrice().multiply(r.getQuantity()).setScale(0, HALF_UP));`
 - **Kiểm chứng:** TC08 – đặt đơn giá 20.000 → đổi giá dịch vụ thành 99.000 → xem lại đơn vẫn 20.000, tổng 50.000.
 
 #### 5.2.3. Vòng đời đơn: chỉ đi đúng 1 bước, có lịch sử

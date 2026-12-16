@@ -3,9 +3,9 @@ package com.kiettran.cuoikiweb.service;
 import com.kiettran.cuoikiweb.dto.UpdateProfileRequest;
 import com.kiettran.cuoikiweb.dto.UserResponse;
 import com.kiettran.cuoikiweb.entity.User;
-import com.kiettran.cuoikiweb.exception.ApiException;
+import com.kiettran.cuoikiweb.exception.ConflictException;
+import com.kiettran.cuoikiweb.exception.NotFoundException;
 import com.kiettran.cuoikiweb.repository.UserRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,7 +31,7 @@ public class UserService {
 
         String phone = request.getPhone().trim();
         if (userRepository.existsByPhoneAndIdNot(phone, userId)) {
-            throw new ApiException(HttpStatus.CONFLICT, "Số điện thoại đã được tài khoản khác sử dụng");
+            throw new ConflictException("Số điện thoại đã được tài khoản khác sử dụng");
         }
 
         user.setPhone(phone);
@@ -43,6 +43,6 @@ public class UserService {
 
     private User findUser(Long userId) {
         return userRepository.findById(userId)
-                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Không tìm thấy người dùng"));
+                .orElseThrow(() -> new NotFoundException("Không tìm thấy người dùng"));
     }
 }

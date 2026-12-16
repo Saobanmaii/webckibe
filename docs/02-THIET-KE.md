@@ -192,12 +192,12 @@ com.kiettran.cuoikiweb
 ├── service/         AuthService, UserService, CatalogService, SlotService, OrderService, StatsService
 ├── controller/      AuthController, UserController, CatalogController, SlotController,
 │                    OrderController (khách), StaffOrderController, StatsController (nhân viên)
-└── exception/       ApiException, GlobalExceptionHandler
+└── exception/       BadRequest, Unauthorized, Forbidden, NotFound, ConflictException, GlobalExceptionHandler
 ```
 
 **Nguyên tắc để dễ thêm chức năng:**
 1. Controller chỉ nhận request rồi gọi Service. **Mọi quy tắc nghiệp vụ nằm trong Service.**
-2. Vi phạm quy tắc thì `throw new ApiException(HttpStatus.XXX, "Lý do bằng tiếng Việt")`. Handler chung tự trả JSON, FE chỉ việc hiện `message`.
+2. Vi phạm quy tắc thì ném exception đúng loại, VD `throw new ConflictException("Lý do bằng tiếng Việt")` (400 BadRequest, 401 Unauthorized, 403 Forbidden, 404 NotFound, 409 Conflict). Handler chung tự trả JSON, FE chỉ việc hiện `message`.
 3. Phân quyền theo URL **chỉ khai báo trong `SecurityConfig`**.
 4. Giữ chỗ / trả chỗ của khung đều gọi qua `SlotService.reserve()` / `release()`. Đặt đơn, hủy đơn, đổi khung đều dùng lại 2 hàm này.
 5. Trạng thái đơn và bước kế tiếp khai báo trong enum `OrderStatus`.

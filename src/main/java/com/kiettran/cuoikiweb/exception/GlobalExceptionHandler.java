@@ -22,17 +22,37 @@ import java.util.Map;
  * Bắt lỗi cho TẤT CẢ controller ở 1 chỗ, rồi đổi thành JSON dạng ApiError.
  *
  * Nhờ class này, Controller/Service không cần try-catch:
- * cứ "throw new ApiException(...)" là FE nhận được JSON có lý do rõ ràng.
+ * cứ "throw new ConflictException("...")" (hoặc NotFound, Forbidden...) là FE nhận được JSON có lý do rõ ràng.
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-    // 1. Lỗi nghiệp vụ mình tự ném (trùng SĐT, khung đầy, không có quyền xem đơn...)
-    @ExceptionHandler(ApiException.class)
-    public ResponseEntity<ApiError> handleApiException(ApiException e) {
-        return build(e.getStatus(), e.getMessage(), null);
+    // 1. Các lỗi nghiệp vụ mình tự ném trong Service – mỗi loại 1 mã HTTP
+    @ExceptionHandler(BadRequestException.class)
+    public ResponseEntity<ApiError> handleBadRequest(BadRequestException e) {
+        return build(HttpStatus.BAD_REQUEST, e.getMessage(), null);          // 400
+    }
+
+    @ExceptionHandler(UnauthorizedException.class)
+    public ResponseEntity<ApiError> handleUnauthorized(UnauthorizedException e) {
+        return build(HttpStatus.UNAUTHORIZED, e.getMessage(), null);         // 401
+    }
+
+    @ExceptionHandler(ForbiddenException.class)
+    public ResponseEntity<ApiError> handleForbidden(ForbiddenException e) {
+        return build(HttpStatus.FORBIDDEN, e.getMessage(), null);            // 403
+    }
+
+    @ExceptionHandler(NotFoundException.class)
+    public ResponseEntity<ApiError> handleNotFoundData(NotFoundException e) {
+        return build(HttpStatus.NOT_FOUND, e.getMessage(), null);            // 404
+    }
+
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity<ApiError> handleConflict(ConflictException e) {
+        return build(HttpStatus.CONFLICT, e.getMessage(), null);             // 409
     }
 
     // 2. Lỗi kiểm tra dữ liệu (@Valid + @NotBlank, @Pattern... trong DTO)

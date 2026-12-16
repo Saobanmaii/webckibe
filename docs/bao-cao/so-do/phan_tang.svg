@@ -63,7 +63,7 @@
   <rect x="1097" y="120" width="229" height="49" rx="0" fill="#dfedf3" stroke="#323a41" stroke-width="2.4" />
   <text transform="translate(1211.5000 156.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="bold" fill="#171c21" xml:space="preserve">exception</text>
   <text transform="translate(1317.0000 231.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">GlobalExceptionHandler</text>
-  <text transform="translate(1317.0000 284.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">– bắt ApiException</text>
+  <text transform="translate(1317.0000 284.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">– bắt các exception</text>
   <text transform="translate(1317.0000 337.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">→ JSON lỗi</text>
   <text transform="translate(1317.0000 390.5750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">{status, message, errors}</text>
   <rect x="1097" y="650" width="479" height="425" rx="0" fill="#ffffff" stroke="#323a41" stroke-width="2.4" />
@@ -196,7 +196,7 @@
   <polyline points="1072.0,393.0 1080.0,393.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
   <polyline points="1089.0,393.0 1097.0,393.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
   <polyline points="1081.0,400.04 1097,393 1081.0,385.96" fill="none" stroke="#323a41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" />
-  <text transform="translate(1201.1729 496.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">ném ApiException</text>
+  <text transform="translate(1201.1729 496.0750) scale(1.000000 1)" x="0" y="0" text-anchor="middle" font-size="35" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">ném exception</text>
   <polyline points="955.0,736.0 964.875,736.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
   <polyline points="973.875,736.0 983.75,736.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
   <polyline points="992.75,736.0 1002.625,736.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />

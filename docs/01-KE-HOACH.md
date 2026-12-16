@@ -56,7 +56,7 @@
 | ✅ 0 | Cấu hình + 4 entity đầu | `application.properties`, `Role`, `User`, `LaundryService`, `PickupSlot` | – | `@Entity`, `@Column`, enum |
 | ✅ 1 | 4 entity còn lại | `OrderStatus`, `ServiceOrder`, `OrderItem`, `OrderHistory` | Chạy app → MySQL tự tạo **6 bảng** | `@ManyToOne`, `@OneToMany`, `cascade`, enum có hàm `next()` |
 | ✅ 2 | Repository | 4 interface `...Repository` | Biên dịch được | Đặt tên hàm để Spring tự sinh query, `@Query`, `@Modifying` (giữ chỗ khung) |
-| ✅ 3 | Xử lý lỗi chung | `ApiException`, `ApiError`, `GlobalExceptionHandler` | Biên dịch được | `@RestControllerAdvice`, cách trả lỗi có lý do |
+| ✅ 3 | Xử lý lỗi chung | 5 exception (`BadRequestException`, `NotFoundException`, `ConflictException`…), `ApiError`, `GlobalExceptionHandler` | Biên dịch được | `@RestControllerAdvice`, cách trả lỗi có lý do |
 | ✅ 4 | Bảo mật JWT | `JwtService`, `JwtAuthFilter`, `SecurityConfig` | Gọi API không có token → **401 dạng JSON** | Tạo/đọc JWT, filter, phân quyền theo URL, CORS, BCrypt |
 | ✅ 5 | Đăng ký, đăng nhập, đăng xuất, hồ sơ | DTO auth/user, `AuthService`, `UserService`, 2 controller, `DataInitializer` (tài khoản mẫu), `api-test.http` | Đăng ký → đăng nhập lấy token → `/me` → đăng xuất → token cũ **401** | DTO + validation, luồng Controller → Service → Repository |
 | ✅ 6 | Dịch vụ (bảng giá) | DTO, `CatalogService`, `CatalogController` | Khách thêm dịch vụ → **403**; nhân viên thêm được | CRUD trọn vẹn, kiểm tra trùng mã |
@@ -73,7 +73,7 @@ Bước 4, 5 và 8 là quan trọng nhất, cần đọc kỹ.
 1. **Cấu trúc tầng**: `controller` (nhận request) → `service` (quy tắc nghiệp vụ) → `repository` (truy vấn DB) → `entity` (bảng).
 2. **Entity & JPA**: `@Entity`, `@Id`, `@ManyToOne`, `@OneToMany`, enum lưu dạng chuỗi.
 3. **DTO + Validation**: vì sao không trả thẳng entity ra API; `@NotBlank`, `@Pattern`, `@Positive`, `@Valid`.
-4. **Xử lý lỗi chung**: `ApiException` + `@RestControllerAdvice` → mọi lỗi trả cùng 1 dạng JSON có lý do.
+4. **Xử lý lỗi chung**: các exception riêng theo mã lỗi + `@RestControllerAdvice` → mọi lỗi trả cùng 1 dạng JSON có lý do.
 5. **Bảo mật**:
    - Đăng ký: băm mật khẩu bằng `BCryptPasswordEncoder`.
    - Đăng nhập: kiểm tra mật khẩu → tạo JWT.

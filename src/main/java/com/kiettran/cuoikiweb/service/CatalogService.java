@@ -3,9 +3,9 @@ package com.kiettran.cuoikiweb.service;
 import com.kiettran.cuoikiweb.dto.ServiceRequest;
 import com.kiettran.cuoikiweb.dto.ServiceResponse;
 import com.kiettran.cuoikiweb.entity.LaundryService;
-import com.kiettran.cuoikiweb.exception.ApiException;
+import com.kiettran.cuoikiweb.exception.ConflictException;
+import com.kiettran.cuoikiweb.exception.NotFoundException;
 import com.kiettran.cuoikiweb.repository.LaundryServiceRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -56,7 +56,7 @@ public class CatalogService {
     public ServiceResponse create(ServiceRequest request) {
         String code = request.getCode().trim();
         if (serviceRepository.existsByCode(code)) {
-            throw new ApiException(HttpStatus.CONFLICT, "Mã dịch vụ đã tồn tại");
+            throw new ConflictException("Mã dịch vụ đã tồn tại");
         }
 
         LaundryService service = new LaundryService();
@@ -72,7 +72,7 @@ public class CatalogService {
 
         String code = request.getCode().trim();
         if (serviceRepository.existsByCodeAndIdNot(code, id)) {
-            throw new ApiException(HttpStatus.CONFLICT, "Mã dịch vụ đã tồn tại");
+            throw new ConflictException("Mã dịch vụ đã tồn tại");
         }
 
         copyFromRequest(service, request);
@@ -83,7 +83,7 @@ public class CatalogService {
     /** Dùng chung cho các Service khác (VD OrderService cần lấy dịch vụ theo id). */
     public LaundryService getOrThrow(Long id) {
         return serviceRepository.findById(id)
-                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Không tìm thấy dịch vụ"));
+                .orElseThrow(() -> new NotFoundException("Không tìm thấy dịch vụ"));
     }
 
     private void copyFromRequest(LaundryService service, ServiceRequest request) {

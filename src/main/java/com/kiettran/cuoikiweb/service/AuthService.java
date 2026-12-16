@@ -6,10 +6,11 @@ import com.kiettran.cuoikiweb.dto.RegisterRequest;
 import com.kiettran.cuoikiweb.dto.UserResponse;
 import com.kiettran.cuoikiweb.entity.Role;
 import com.kiettran.cuoikiweb.entity.User;
-import com.kiettran.cuoikiweb.exception.ApiException;
+import com.kiettran.cuoikiweb.exception.ConflictException;
+import com.kiettran.cuoikiweb.exception.NotFoundException;
+import com.kiettran.cuoikiweb.exception.UnauthorizedException;
 import com.kiettran.cuoikiweb.repository.UserRepository;
 import com.kiettran.cuoikiweb.security.JwtService;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,7 +35,7 @@ public class AuthService {
     public UserResponse register(RegisterRequest request) {
         // R1: không trùng số điện thoại
         if (userRepository.existsByPhone(request.getPhone())) {
-            throw new ApiException(HttpStatus.CONFLICT, "Số điện thoại đã được đăng ký");
+            throw new ConflictException("Số điện thoại đã được đăng ký");
         }
 
         User user = new User();
@@ -56,7 +57,7 @@ public class AuthService {
         // matches(): băm mật khẩu vừa nhập rồi so với chuỗi đã băm trong DB.
         // Không báo riêng "sai SĐT" hay "sai mật khẩu" để kẻ xấu không dò được SĐT nào đã đăng ký.
         if (user == null || !passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-            throw new ApiException(HttpStatus.UNAUTHORIZED, "Số điện thoại hoặc mật khẩu không đúng");
+            throw new UnauthorizedException("Số điện thoại hoặc mật khẩu không đúng");
         }
 
         String token = jwtService.generateToken(user);
@@ -67,7 +68,7 @@ public class AuthService {
     @Transactional
     public void logout(Long userId) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Không tìm thấy người dùng"));
+                .orElseThrow(() -> new NotFoundException("Không tìm thấy người dùng"));
         user.setTokenVersion(user.getTokenVersion() + 1);
         userRepository.save(user);
     }

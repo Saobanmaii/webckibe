@@ -2,10 +2,12 @@ package com.kiettran.cuoikiweb.service;
 
 import com.kiettran.cuoikiweb.dto.*;
 import com.kiettran.cuoikiweb.entity.*;
-import com.kiettran.cuoikiweb.exception.ApiException;
+import com.kiettran.cuoikiweb.exception.BadRequestException;
+import com.kiettran.cuoikiweb.exception.ConflictException;
+import com.kiettran.cuoikiweb.exception.ForbiddenException;
+import com.kiettran.cuoikiweb.exception.NotFoundException;
 import com.kiettran.cuoikiweb.repository.ServiceOrderRepository;
 import com.kiettran.cuoikiweb.repository.UserRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -58,15 +60,15 @@ public class OrderService {
     @Transactional
     public OrderResponse createOrder(Long customerId, CreateOrderRequest request) {
         User customer = userRepository.findById(customerId)
-                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Không tìm thấy người dùng"));
+                .orElseThrow(() -> new NotFoundException("Không tìm thấy người dùng"));
 
         // R15: khung phải tồn tại và chưa bắt đầu
         PickupSlot slot = slotService.getOrThrow(request.getSlotId());
         if (!slot.isActive()) {
-            throw new ApiException(HttpStatus.CONFLICT, "Khung giờ này đã đóng, vui lòng chọn khung khác");
+            throw new ConflictException("Khung giờ này đã đóng, vui lòng chọn khung khác");
         }
         if (slot.isStarted()) {
-            throw new ApiException(HttpStatus.CONFLICT, "Khung giờ này đã qua, vui lòng chọn khung khác");
+            throw new ConflictException("Khung giờ này đã qua, vui lòng chọn khung khác");
         }
 
         // R14 + R17: kiểm tra dịch vụ và chụp lại đơn giá lúc đặt
@@ -111,7 +113,7 @@ public class OrderService {
         boolean isCustomer = currentUser.getRole() == Role.CUSTOMER;
         boolean isOwner = order.getCustomer().getId().equals(currentUser.getId());
         if (isCustomer && !isOwner) {
-            throw new ApiException(HttpStatus.FORBIDDEN, "Bạn không có quyền xem đơn này");
+            throw new ForbiddenException("Bạn không có quyền xem đơn này");
         }
         return OrderResponse.from(order);
     }
@@ -122,10 +124,10 @@ public class OrderService {
         ServiceOrder order = getOrThrow(orderId);
 
         if (!order.getCustomer().getId().equals(customerId)) {
-            throw new ApiException(HttpStatus.FORBIDDEN, "Bạn không có quyền hủy đơn này");
+            throw new ForbiddenException("Bạn không có quyền hủy đơn này");
         }
         if (order.getStatus() != OrderStatus.PENDING) {
-            throw new ApiException(HttpStatus.CONFLICT, "Chỉ được hủy đơn khi đơn đang ở trạng thái Chờ nhận đồ");
+            throw new ConflictException("Chỉ được hủy đơn khi đơn đang ở trạng thái Chờ nhận đồ");
         }
 
         order.setStatus(OrderStatus.CANCELLED);
@@ -160,18 +162,16 @@ public class OrderService {
     public OrderResponse updateStatus(Long orderId, Long staffId, UpdateStatusRequest request) {
         ServiceOrder order = getOrThrow(orderId);
         User staff = userRepository.findById(staffId)
-                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Không tìm thấy người dùng"));
+                .orElseThrow(() -> new NotFoundException("Không tìm thấy người dùng"));
 
         OrderStatus current = order.getStatus();
         OrderStatus next = current.next();
 
         if (next == null) {
-            throw new ApiException(HttpStatus.CONFLICT,
-                    "Đơn đang ở trạng thái \"" + current.getLabel() + "\", không thể chuyển tiếp");
+            throw new ConflictException("Đơn đang ở trạng thái \"" + current.getLabel() + "\", không thể chuyển tiếp");
         }
         if (request.getStatus() != next) {
-            throw new ApiException(HttpStatus.CONFLICT,
-                    "Không thể chuyển từ \"" + current.getLabel() + "\" sang \"" + request.getStatus().getLabel()
+            throw new ConflictException("Không thể chuyển từ \"" + current.getLabel() + "\" sang \"" + request.getStatus().getLabel()
                             + "\". Bước tiếp theo hợp lệ: \"" + next.getLabel() + "\"");
         }
 
@@ -194,7 +194,7 @@ public class OrderService {
 
     private ServiceOrder getOrThrow(Long orderId) {
         return orderRepository.findById(orderId)
-                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Không tìm thấy đơn"));
+                .orElseThrow(() -> new NotFoundException("Không tìm thấy đơn"));
     }
 
     /**
@@ -210,13 +210,12 @@ public class OrderService {
         for (OrderItemRequest r : requests) {
             // Set.add trả về false nếu id đã có trong set → bị chọn trùng
             if (!chosenServiceIds.add(r.getServiceId())) {
-                throw new ApiException(HttpStatus.BAD_REQUEST, "Mỗi dịch vụ chỉ được chọn một lần trong đơn");
+                throw new BadRequestException("Mỗi dịch vụ chỉ được chọn một lần trong đơn");
             }
 
             LaundryService service = catalogService.getOrThrow(r.getServiceId());
             if (!service.isActive()) {
-                throw new ApiException(HttpStatus.CONFLICT,
-                        "Dịch vụ \"" + service.getName() + "\" hiện đã ngừng cung cấp");
+                throw new ConflictException("Dịch vụ \"" + service.getName() + "\" hiện đã ngừng cung cấp");
             }
 
             OrderItem item = new OrderItem();

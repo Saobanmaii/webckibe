@@ -560,7 +560,7 @@
   <polyline points="752.4285714285714,1054.0 742.0,1054.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
   <polyline points="758.0,1046.96 742,1054 758.0,1061.04" fill="none" stroke="#323a41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" />
   <text transform="translate(873.5000 1002.6950)" x="0" y="0" text-anchor="middle" font-size="31" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">throw</text>
-  <text transform="translate(873.5000 1038.6950)" x="0" y="0" text-anchor="middle" font-size="31" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">ApiException(409)</text>
+  <text transform="translate(873.5000 1038.6950)" x="0" y="0" text-anchor="middle" font-size="31" font-family="Arial, Segoe UI Symbol, sans-serif" font-weight="normal" fill="#171c21" xml:space="preserve">ConflictException</text>
   <polyline points="724.0,1064.0 713.8461538461538,1064.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
   <polyline points="704.8461538461538,1064.0 694.6923076923077,1064.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
   <polyline points="685.6923076923077,1064.0 675.5384615384615,1064.0" fill="none" stroke="#323a41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
