@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <g id="bubble">
+      <circle r="23" fill="#cfe0ff"/>
+      <path fill="#ffffff" stroke="none" d="M-19 4a19 19 0 0 0 36 4Q-1 20-19 4"/>
+      <path d="M-14-4q2-8 11-10" fill="none" stroke="#1b2a6b" stroke-width="3"/>
+      <circle cx="6" cy="-14" r="3" fill="#ffffff" stroke="none"/>
+    </g>
+    <path id="spark" d="M0-19C3-6 4-4 15 0 4 3 3 6 0 19-3 6-4 3-15 0-4-4-3-6 0-19Z"/>
+    <g id="washer">
+      <rect width="144" height="132" rx="12" fill="#ffffff"/>
+      <path d="M0 29h144"/>
+      <rect x="11" y="10" width="32" height="9" rx="3" fill="#cfe0ff" stroke-width="3"/>
+      <circle cx="72" cy="15" r="8" stroke-width="3"/>
+      <rect x="101" y="10" width="31" height="10" rx="4" fill="#1b2a6b" stroke="none"/>
+      <circle cx="107" cy="15" r="2.5" fill="#ffe14d" stroke="none"/>
+      <circle cx="115" cy="15" r="2.5" fill="#ffffff" stroke="none"/>
+      <circle cx="72" cy="80" r="42"/>
+      <circle cx="72" cy="80" r="35" fill="#ffffff"/>
+      <path d="M37 80c25-23 43 15 70-3a35 35 0 0 1-70 3Z" fill="#cfe0ff" stroke-width="3"/>
+      <g fill="#ffffff" stroke-width="3">
+        <circle cx="58" cy="87" r="6"/>
+        <circle cx="75" cy="98" r="4"/>
+        <circle cx="88" cy="65" r="5"/>
+      </g>
+      <path d="M52 63q4-6 13-8" fill="none" stroke-width="3"/>
+      <path d="M15 114h10m-10 7h10" stroke-width="3"/>
+    </g>
+    <g id="towel" stroke-width="3">
+      <rect width="90" height="15" rx="7.5"/>
+      <path d="M10 7.5h15"/>
+    </g>
+    <g id="wheel">
+      <circle r="41" fill="#1b2a6b"/>
+      <circle r="29" fill="#ffffff"/>
+      <circle r="19" fill="#cfe0ff"/>
+      <circle r="7" fill="#ffe14d"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="600" fill="#ffe3ef"/>
+  <g stroke="#1b2a6b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#fffbea">
+    <g stroke-width="3.5">
+      <use href="#bubble" x="57" y="78"/>
+      <circle cx="92" cy="40" r="9" fill="#ffffff"/>
+      <use href="#spark" x="198" y="38" fill="#ffe14d"/>
+      <use href="#spark" x="588" y="36" fill="#ffffff"/>
+      <use href="#bubble" x="713" y="49"/>
+      <circle cx="752" cy="87" r="11" fill="#ffffff"/>
+      <use href="#spark" x="766" y="236" fill="#ffe14d"/>
+      <circle cx="741" cy="285" r="11" fill="#cfe0ff"/>
+      <use href="#bubble" x="42" y="278"/>
+      <circle cx="67" cy="241" r="8" fill="#ffffff"/>
+      <use href="#spark" x="27" y="338" fill="#ffffff"/>
+    </g>
+    <path d="M-4 455h808v149H-4Z"/>
+
+    <!-- Shop front -->
+    <rect x="96" y="137" width="618" height="347" rx="6" fill="#1b2a6b"/>
+    <rect x="89" y="130" width="618" height="346" rx="6"/>
+    <path d="M89 450h618v21q0 5-5 5H94q-5 0-5-5Z" fill="#ffe14d"/>
+    <path d="M148 460h27m12 0h9m78 0h42m62 0h21" stroke-width="3"/>
+    <rect x="117" y="175" width="369" height="244" rx="7" fill="#ff6fae"/>
+    <rect x="129" y="187" width="345" height="223" fill="#cfe0ff"/>
+    <path d="M131 247l32-41h16l-48 62Zm0 28 55-69h7l-62 79Zm286 9 55-71v27l-34 44Z" fill="#ffffff" stroke="none"/>
+
+    <!-- Folded laundry and soap -->
+    <use href="#towel" x="191" y="255" fill="#ff6fae"/>
+    <use href="#towel" x="196" y="240" fill="#fffbea"/>
+    <use href="#towel" x="190" y="225" fill="#ffe14d"/>
+    <use href="#towel" x="286" y="255" fill="#ffe14d"/>
+    <use href="#towel" x="290" y="240" fill="#ffe3ef"/>
+    <g stroke-width="3.5">
+      <rect x="399" y="222" width="17" height="13" rx="3" fill="#ffe14d"/>
+      <path d="M392 270v-22q0-9 7-11v-5h17v5q12 3 12 16v17Z" fill="#ff6fae"/>
+      <circle cx="409" cy="254" r="8" fill="#ffffff"/>
+    </g>
+    <rect x="173" y="270" width="269" height="11" rx="5" fill="#ffe14d"/>
+    <use href="#washer" x="150" y="288" fill="#ff6fae"/>
+    <use href="#washer" transform="translate(453 288) scale(-1 1)" fill="#ffe14d"/>
+    <rect x="111" y="418" width="383" height="14" rx="6" fill="#1b2a6b"/>
+    <rect x="107" y="412" width="383" height="15" rx="6" fill="#ffe14d"/>
+
+    <!-- Entrance -->
+    <rect x="513" y="184" width="166" height="292" fill="#1b2a6b"/>
+    <rect x="520" y="184" width="152" height="287" fill="#ff6fae"/>
+    <rect x="535" y="222" width="122" height="147" rx="9" fill="#cfe0ff"/>
+    <path d="M537 307l64-83h24l-88 114Zm0 43 97-126h11L537 364Z" fill="#ffffff" stroke="none"/>
+    <rect x="535" y="398" width="122" height="56" rx="8" fill="#ffe3ef"/>
+    <rect x="545" y="301" width="14" height="51" rx="7" fill="#ffe14d"/>
+    <rect x="501" y="469" width="190" height="16" rx="5"/>
+
+    <!-- Canopy -->
+    <rect x="108" y="72" width="584" height="60" rx="17" fill="#ff6fae"/>
+    <path d="M125 85h550" fill="none" stroke-width="3"/>
+    <path d="M89 171h618v41c-9 0-17-4-19-12-12 21-53 21-64 0-11 21-53 21-64 0-11 21-53 21-64 0-11 21-53 21-64 0-11 21-53 21-64 0-11 21-53 21-64 0-11 21-53 21-64 0-11 21-53 21-64 0-11 21-53 21-64 0q-6 12-23 13Z" fill="#1b2a6b"/>
+    <g fill="#ffe14d">
+      <path d="M103 102h594l55 72H48Z"/>
+      <path d="M157 102h54l-35 72h-64Zm108 0h54l-15 72h-64Zm108 0h54l5 72h-64Zm108 0h54l25 72h-64Zm108 0h54l45 72h-64Z" fill="#ffffff"/>
+      <path d="M48 174h64v7c0 35-64 35-64 0Zm128 0h64v7c0 35-64 35-64 0Zm128 0h64v7c0 35-64 35-64 0Zm128 0h64v7c0 35-64 35-64 0Zm128 0h64v7c0 35-64 35-64 0Zm128 0h64v7c0 35-64 35-64 0Z"/>
+      <path d="M112 174h64v7c0 35-64 35-64 0Zm128 0h64v7c0 35-64 35-64 0Zm128 0h64v7c0 35-64 35-64 0Zm128 0h64v7c0 35-64 35-64 0Zm128 0h64v7c0 35-64 35-64 0Z" fill="#ffffff"/>
+    </g>
+
+    <!-- Smiling shirt sign -->
+    <path d="M316 56l-17-9m29-8-11-16m167 33 17-9m-29-8 11-16" fill="none"/>
+    <circle cx="404" cy="88" r="66" fill="#1b2a6b"/>
+    <circle cx="400" cy="81" r="66" fill="#ffe14d"/>
+    <circle cx="400" cy="81" r="55" fill="#ff6fae" stroke-width="3"/>
+    <path d="M385 49q15 6 30 0l16 8 13 18-16 11-6-8v33q0 4-4 4h-36q-4 0-4-4V78l-6 8-16-11 13-18Z" fill="#ffffff"/>
+    <path d="M385 49c2 19 28 19 30 0q-15 5-30 0Z" fill="#ffe3ef"/>
+    <path d="M390 82v4m20-4v4m-16 7q6 8 12 0" fill="none" stroke-width="3.5"/>
+    <g fill="#ff6fae" stroke="none">
+      <ellipse cx="386" cy="92" rx="4" ry="3"/>
+      <ellipse cx="414" cy="92" rx="4" ry="3"/>
+    </g>
+
+    <!-- Flower pot -->
+    <path d="M47 505h96m-112 0h5"/>
+    <g fill="#cfe0ff">
+      <path d="M87 436q-49 1-58-49 46-4 58 49Z"/>
+      <path d="M87 438q-15-14-22-46t8-51q37 24 14 97Z"/>
+      <path d="M87 437q-1-52 46-56 4 46-46 56Z"/>
+    </g>
+    <path d="M51 404l31 32m-7-65 12 67m26-38-25 37m2-6 20-78" fill="none" stroke-width="3"/>
+    <path d="M98 343c-3-20 24-20 22 0 20-7 25 18 7 21 13 16-11 29-18 11-10 17-31 2-18-12-19-5-10-29 7-20Z" fill="#ff6fae"/>
+    <circle cx="109" cy="356" r="10" fill="#ffe14d"/>
+    <path d="M48 442h81l-10 53q-2 9-10 9H68q-8 0-10-9Z" fill="#ffe14d"/>
+    <rect x="40" y="429" width="97" height="19" rx="8" fill="#fffbea"/>
+    <path d="M74 469v4m29-4v4m-21 6q6 8 13 0" fill="none"/>
+    <path d="M162 492h50m12 0h11m86 16h32"/>
+
+    <!-- Delivery scooter -->
+    <path d="M428 557h322m12 0h11m-367 0h9" fill="none"/>
+    <use href="#wheel" x="509" y="514"/>
+    <use href="#wheel" x="702" y="514"/>
+    <path d="M661 433l49 78q4 8-4 12-7 3-12-4l-50-78Z" fill="#ffe14d"/>
+    <path d="M649 484c13-46 84-47 108 7q2 7-6 6c-39-12-68-5-93 7q-15 6-9-20Z" fill="#ff6fae"/>
+    <path d="M692 464q22-4 39 12" fill="none" stroke-width="3"/>
+    <path d="M653 393q1-35-22-48" fill="none"/>
+    <ellipse cx="622" cy="339" rx="16" ry="12" transform="rotate(29 622 339)" fill="#cfe0ff"/>
+    <path d="M657 392c15 22 25 52 19 68l-24 46q-5 11-18 11h-76l-59-71h72l17 37h44q22-28-3-82Z" fill="#ff6fae"/>
+    <path d="M572 483h60" fill="none"/>
+    <path d="M636 501h-46" stroke-width="3"/>
+    <path d="M629 376l39-7q9 0 9 10v23q0 10-10 9l-39-9q-14-13 1-26Z" fill="#ff6fae"/>
+    <ellipse cx="675" cy="390" rx="12" ry="21" fill="#ffe14d"/>
+    <path d="M636 389h-19"/>
+    <rect x="591" y="383" width="34" height="13" rx="6" fill="#1b2a6b"/>
+    <ellipse cx="677" cy="384" rx="3" ry="7" fill="#ffffff" stroke="none"/>
+    <rect x="434" y="456" width="25" height="27" rx="9" fill="#ffe14d"/>
+    <path d="M445 486q13-49 72-49h50l20 54q7 26-21 26H451q-15 0-6-31Z" fill="#ff6fae"/>
+    <path d="M463 492q11-34 54-34h15q24 0 29 33 2 9-8 9h-84q-9 0-6-8Z" fill="#ffe3ef"/>
+    <path d="M505 474h31m-36 12h31" stroke-width="3.5"/>
+    <rect x="428" y="423" width="118" height="15" rx="7" fill="#ffe14d"/>
+    <path d="M530 417h44q18 0 17 17-1 10-13 10h-56q-14 0-12-12 3-15 20-15Z" fill="#1b2a6b"/>
+
+    <!-- Tied laundry bag -->
+    <path d="M469 358l-12-18q-5-10 7-9l13 4q6-17 16-7l3 8 13-4q9 1 4 10l-14 17Z" fill="#ffffff"/>
+    <path d="M470 357c-15 10-31 28-31 48q0 18 21 18h48q22 0 22-18c0-18-17-39-32-48Z" fill="#ffffff"/>
+    <path d="M478 359l-8 12m21-12 5 8" fill="none" stroke-width="3"/>
+    <rect x="465" y="350" width="38" height="10" rx="5" fill="#ffe14d"/>
+    <path d="M484 409c-6-5-20-14-17-23 2-8 12-10 17-2 6-8 16-6 18 2 2 9-12 19-18 23Z" fill="#ff6fae" stroke-width="3.5"/>
+  </g>
+</svg>

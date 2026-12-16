@@ -33,9 +33,12 @@ export default function Layout() {
   }
 
   return (
-    <div className="ff">
+    // site-layout: trang ngắn thì phần giữa tự giãn ra → footer luôn nằm sát đáy màn hình
+    <div className="ff site-layout">
       <Header />
-      <Outlet />
+      <div className="site-content">
+        <Outlet />
+      </div>
       <Footer />
     </div>
   )

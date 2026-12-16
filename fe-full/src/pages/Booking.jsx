@@ -17,7 +17,7 @@ function dayOfWeek(dateText) {
 
 // Dòng chữ nhỏ dưới giờ của 1 khung
 function slotText(slot) {
-  if (!slot.active) return 'Đã đóng'
+  if (!slot.active) return 'Đã đóng · trống ' + slot.remaining + '/' + slot.maxOrders
   if (slot.available && slot.remaining <= 2) return 'Chỉ còn ' + slot.remaining + ' chỗ'
   if (slot.available) return 'Còn ' + slot.remaining + '/' + slot.maxOrders + ' chỗ'
   if (slot.remaining === 0) return 'Hết chỗ'

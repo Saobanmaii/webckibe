@@ -110,7 +110,10 @@ p { margin: 0; }
 .ff-range { width: 100%; accent-color: var(--Pink); height: 26px; cursor: pointer; }
 .pill-link { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 16px 22px; border: 0; border-radius: 999px; background: var(--Navy); color: var(--White); font: inherit; cursor: pointer; text-decoration: none; }
 .info-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--Line); }
-.shop-picture { width: 100%; aspect-ratio: 4 / 3; border: 2px solid var(--Navy); border-radius: 28px; box-shadow: 10px 10px 0 var(--Sun); background: var(--Pink-100); display: grid; place-items: center; align-content: center; gap: 8px; }
+.shop-picture { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 2px solid var(--Navy); border-radius: 28px; box-shadow: 10px 10px 0 var(--Sun); background: var(--Pink-100); }
+/* Footer luôn ở đáy: khung trang cao tối thiểu 1 màn hình, phần nội dung giãn ra */
+.site-layout { min-height: 100vh; display: flex; flex-direction: column; }
+.site-content { flex: 1 0 auto; }
 .quote-card { margin: 0 10px 0 0; background: var(--Sun); border: 2px solid var(--Navy); border-radius: 28px; box-shadow: 10px 10px 0 var(--Pink); padding: 44px 48px; display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
 .quote-mark { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--White); border: 2px solid var(--Navy); display: grid; place-items: center; font-family: var(--font-display); font-size: 34px; color: var(--Pink); line-height: 1; }
 .cta-box { position: relative; overflow: hidden; margin: 40px 10px 0 0; background: var(--Navy); color: var(--White); border-radius: 32px; box-shadow: 10px 10px 0 var(--Pink); padding: 64px 56px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: center; }

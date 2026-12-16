@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import api from '../api'
+import shopImage from '../assets/shop.svg' // ảnh minh họa cửa hàng (vẽ bằng Codex)
 import { IconArrow, IconCheck } from '../components/Icons'
 import { formatDate, formatMoney, formatNumber, formatTime, saveCart, SHOP_ADDRESS, SHOP_HOURS, SHOP_PHONE, toInputDate } from '../utils'
 
@@ -120,7 +121,8 @@ export default function Home() {
   // Gom dịch vụ theo nhóm: { "Giặt sấy": [...], "Chăn ga gối": [...] }
   const groups = {}
   for (const s of services) {
-    const name = s.category || 'Dịch vụ khác'
+    // Dịch vụ chưa có nhóm → tự xếp theo đơn vị tính (kg / cái)
+    const name = s.category || (s.unit === 'kg' ? 'Giặt theo ký' : 'Đồ tính theo cái')
     if (!groups[name]) groups[name] = []
     groups[name].push(s)
   }
@@ -263,12 +265,16 @@ export default function Home() {
               <h3 className="title" style={{ marginTop: 8 }}>{groupName}</h3>
               {/* Thẻ đầu (nổi bật): giá to của dịch vụ đầu tiên */}
               {index === 0 && (
-                <div><span className="number-l" style={{ fontSize: 44 }}>{formatMoney(list[0].unitPrice)}</span> <span>/ {list[0].unit}</span></div>
+                <div style={{ whiteSpace: 'nowrap' }}><span className="number-l" style={{ fontSize: 38 }}>{formatMoney(list[0].unitPrice)}</span> <span>/ {list[0].unit}</span></div>
               )}
+              {/* Dòng mô tả ngắn như design: nhóm có mấy dịch vụ, tính theo đơn vị nào */}
+              <p className="body-s" style={{ margin: 0, color: index === 0 ? undefined : '#4b5384' }}>
+                {list.length} dịch vụ · tính theo {[...new Set(list.map((s) => s.unit))].join(', ')}
+              </p>
               <ul className="ff-pricelist">
                 {list.map((s) => (
                   <li key={s.id}>
-                    <span>{s.name}<small>{s.code} · xử lý khoảng {s.processingHours} giờ</small></span>
+                    <span>{s.name}<small>Xong sau ~{s.processingHours} giờ</small></span>
                     <span style={{ whiteSpace: 'nowrap' }}>{formatMoney(s.unitPrice)} / {s.unit}</span>
                   </li>
                 ))}
@@ -318,11 +324,8 @@ export default function Home() {
       <section id="gio" style={{ background: 'var(--Cream)' }}>
         <div className="home-wrap" style={{ display: 'flex', flexWrap: 'wrap', gap: 64, alignItems: 'center' }}>
           <div style={{ flex: '1 1 480px', minWidth: 0, position: 'relative', marginRight: 10 }}>
-            {/* Ô ảnh cửa hàng (chưa có ảnh thật → khối màu + logo) */}
-            <div className="shop-picture">
-              <svg width="120" height="120" viewBox="0 0 28 28" aria-hidden="true"><circle cx="11" cy="16" r="9" fill="#ffe14d" stroke="#1b2a6b" strokeWidth="1" /><circle cx="21" cy="8" r="5" fill="#ff6fae" stroke="#1b2a6b" strokeWidth="1" /></svg>
-              <span className="display-m">FreshFold</span>
-            </div>
+            {/* Ảnh minh họa cửa hàng */}
+            <img className="shop-picture" src={shopImage} alt="Cửa hàng giặt là FreshFold" />
             <span className="ff-badge" style={{ position: 'absolute', left: 16, bottom: 16, padding: '6px 14px' }}>Cửa hàng tại {SHOP_ADDRESS}</span>
           </div>
           <div className="stack" style={{ flex: '1 1 420px', minWidth: 0, gap: 20, alignItems: 'flex-start' }}>
