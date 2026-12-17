@@ -190,6 +190,45 @@ public class OrderService {
         return OrderResponse.from(order);
     }
 
+    @Transactional
+    public OrderResponse updateQuantity(
+            Long orderId,
+            OrderItemRequest request) {
+
+        ServiceOrder order = getOrThrow(orderId);
+
+        if (order.getStatus() != OrderStatus.RECEIVED) {
+            throw new ConflictException(
+                    "Chỉ được cập nhật số lượng khi đã nhận đồ"
+            );
+        }
+
+        for (OrderItem item : order.getItems()) {
+
+            if (item.getService().getId().equals(request.getServiceId())) {
+
+                item.setQuantity(request.getQuantity());
+
+                item.setLineTotal(
+                        item.getUnitPrice()
+                                .multiply(request.getQuantity())
+                                .setScale(0, RoundingMode.HALF_UP)
+                );
+
+                order.setTotalAmount(sumTotal(order.getItems()));
+
+                orderRepository.save(order);
+
+                return OrderResponse.from(order);
+            }
+        }
+
+        throw new NotFoundException(
+                "Không tìm thấy dịch vụ trong đơn hàng"
+        );
+    }
+
+
     // ======================== HÀM DÙNG CHUNG ========================
 
     private ServiceOrder getOrThrow(Long orderId) {

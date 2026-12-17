@@ -7,8 +7,9 @@ import './styles/bundle.css'
 import './index.css'
 import App from './App.jsx'
 
-createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById('root')).render( // render có nghĩa là yc react hiển thị giao diê
+    // diện cho thằng root
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>, // hiểu đơn giản chỗ này là tìm thẻ root rồi hieện thị app vào trong đó
 )

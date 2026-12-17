@@ -17,6 +17,9 @@ export default function StaffOrders() {
   const [orders, setOrders] = useState([])
   const [services, setServices] = useState([]) // cho ô chọn "Dịch vụ"
   const [selectedId, setSelectedId] = useState(null)
+  const [editingId, setEditingId] = useState(null) // ID dịch vụ đang sửa trong đơn đã chọn
+  const [quantity, setQuantity] = useState('')
+  const [savingQuantity, setSavingQuantity] = useState(false)
   const [note, setNote] = useState('') // ghi chú khi chuyển trạng thái
   const [message, setMessage] = useState('')
   const [success, setSuccess] = useState('')
@@ -62,6 +65,7 @@ export default function StaffOrders() {
 
   function selectOrder(id) {
     setSelectedId(id)
+    setEditingId(null)
     setNote('')
     setMessage('')
     setSuccess('')
@@ -106,6 +110,50 @@ export default function StaffOrders() {
       // VD 409 "Không thể chuyển từ ... sang ..."
       const fieldErrors = getFieldErrors(error)
       setMessage(fieldErrors.note || getErrorMessage(error))
+    }
+  }
+
+  function startEdit(item) {
+    setEditingId(item.serviceId)
+    setQuantity(item.quantity)
+    setMessage('')
+    setSuccess('')
+  }
+
+  async function updateQuantity(order, item) {
+    setMessage('')
+    setSuccess('')
+    const newQuantity = Number(quantity)
+    if (!Number.isFinite(newQuantity) || newQuantity <= 0) {
+      setMessage('Số lượng phải lớn hơn 0')
+      return
+    }
+
+    setSavingQuantity(true)
+    try {
+      const res = await api.put('/staff/orders/' + order.id + '/quantity', {
+        serviceId: item.serviceId,
+        quantity: newQuantity,
+      })
+
+      // Thay đúng đơn vừa sửa bằng đơn đã được BE tính lại tiền.
+      setOrders((currentOrders) => {
+        const danhSachMoi = []
+        for (const o of currentOrders) {
+          if (o.id === order.id) {
+            danhSachMoi.push(res.data)
+          } else {
+            danhSachMoi.push(o)
+          }
+        }
+        return danhSachMoi
+      })
+      setEditingId(null)
+      setSuccess('Đã cập nhật số lượng ' + item.serviceName + ' cho đơn ' + order.code)
+    } catch (error) {
+      setMessage(getFieldErrors(error).quantity || getErrorMessage(error))
+    } finally {
+      setSavingQuantity(false)
     }
   }
 
@@ -184,7 +232,7 @@ export default function StaffOrders() {
                   <td>
                     {/* Hết bước (Hoàn thành / Đã hủy) thì nextStatus = null → ẩn nút */}
                     {o.nextStatus && (
-                      <button className="ff-btn ff-btn--secondary ff-btn--sm" onClick={() => changeStatus(o, '')}>
+                      <button className="ff-btn ff-btn--secondary ff-btn--sm" disabled={savingQuantity} onClick={() => changeStatus(o, '')}>
                         → {o.nextStatusLabel}
                       </button>
                     )}
@@ -219,9 +267,39 @@ export default function StaffOrders() {
 
               <ul className="ff-pricelist" style={{ margin: 0 }}>
                 {selected.items.map((item) => (
-                  <li key={item.serviceId}>
-                    <span>{item.serviceName}<small>{formatNumber(item.quantity)} {item.unit} × {formatMoney(item.unitPrice)}</small></span>
-                    <span>{formatMoney(item.lineTotal)}</span>
+                  <li key={item.serviceId} style={{ flexDirection: 'column', gap: 8 }}>
+                    <div className="between">
+                      <span>{item.serviceName}<small>{formatNumber(item.quantity)} {item.unit} × {formatMoney(item.unitPrice)}</small></span>
+                      <span>{formatMoney(item.lineTotal)}</span>
+                    </div>
+
+                    {selected.status === 'RECEIVED' && editingId !== item.serviceId && (
+                      <button className="link-btn" style={{ alignSelf: 'flex-start' }}
+                        disabled={savingQuantity} onClick={() => startEdit(item)}>
+                        Sửa số lượng
+                      </button>
+                    )}
+
+                    {selected.status === 'RECEIVED' && editingId === item.serviceId && (
+                      <div className="stack" style={{ gap: 8 }}>
+                        <label className="ff-field">
+                          <span className="ff-label">Số lượng thực tế ({item.unit})</span>
+                          <input className="ff-input" type="number" min="0.01" step="0.01"
+                            value={quantity} onChange={(e) => setQuantity(e.target.value)}
+                            disabled={savingQuantity} />
+                        </label>
+                        <div className="between">
+                          <button className="ff-btn ff-btn--primary ff-btn--sm"
+                            disabled={savingQuantity} onClick={() => updateQuantity(selected, item)}>
+                            {savingQuantity ? 'Đang lưu…' : 'Cập nhật'}
+                          </button>
+                          <button className="link-btn" disabled={savingQuantity}
+                            onClick={() => { setEditingId(null); setMessage('') }}>
+                            Bỏ qua
+                          </button>
+                        </div>
+                      </div>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -236,7 +314,7 @@ export default function StaffOrders() {
               {selected.nextStatus && (
                 <div className="stack" style={{ gap: 10 }}>
                   <input className="ff-input" placeholder="Ghi chú (VD: đã nhận 2 túi đồ)" value={note} onChange={(e) => setNote(e.target.value)} />
-                  <button className="ff-btn ff-btn--primary" onClick={() => changeStatus(selected, note)}>
+                  <button className="ff-btn ff-btn--primary" disabled={savingQuantity} onClick={() => changeStatus(selected, note)}>
                     Chuyển sang “{selected.nextStatusLabel}”
                   </button>
                 </div>

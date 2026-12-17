@@ -1,5 +1,6 @@
 package com.kiettran.cuoikiweb.controller;
 
+import com.kiettran.cuoikiweb.dto.OrderItemRequest;
 import com.kiettran.cuoikiweb.dto.OrderResponse;
 import com.kiettran.cuoikiweb.dto.UpdateStatusRequest;
 import com.kiettran.cuoikiweb.entity.OrderStatus;
@@ -41,5 +42,13 @@ public class StaffOrderController {
                                       @AuthenticationPrincipal User currentUser,
                                       @Valid @RequestBody UpdateStatusRequest request) {
         return orderService.updateStatus(id, currentUser.getId(), request);
+    }
+
+    @PutMapping("/{id}/quantity")
+    public OrderResponse updateQuantity(
+            @PathVariable Long id,
+            @Valid @RequestBody OrderItemRequest request) {
+
+        return orderService.updateQuantity(id, request);
     }
 }
